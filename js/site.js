@@ -85,6 +85,27 @@
     syncSwap();
   }
 
+  /* mobile menu panel: button toggles a full-width index under header */
+  var menuBtn = document.querySelector(".menu-btn");
+  var menuPanel = document.getElementById("site-menu");
+  if (menuBtn && menuPanel) {
+    function setMenu(open) {
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      menuBtn.setAttribute("aria-label", open ? "Close site menu" : "Open site menu");
+      menuPanel.hidden = !open;
+    }
+    menuBtn.addEventListener("click", function () { setMenu(menuPanel.hidden); });
+    document.addEventListener("click", function (ev) {
+      if (!menuPanel.hidden && !ev.target.closest(".site-head")) setMenu(false);
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && !menuPanel.hidden) { setMenu(false); menuBtn.focus(); }
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth >= 900 && !menuPanel.hidden) setMenu(false);
+    });
+  }
+
   /* footer year */
   var yr = document.getElementById("yr");
   if (yr) yr.textContent = new Date().getFullYear();
