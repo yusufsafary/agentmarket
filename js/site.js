@@ -1,0 +1,91 @@
+/* AGENT MARKET · shared page behaviour: gallery filter, checkers, swap guard.
+   Checkers validate input shape only while contracts are unpublished, and
+   answer with a launch state instead of invented registry data. */
+(function () {
+  var cfg = window.AGM_CONFIG || {};
+  var contracts = cfg.contracts || {};
+  var live = Boolean(contracts.certificate);
+
+  /* gallery filter */
+  var filterBtns = document.querySelectorAll("[data-filter]");
+  if (filterBtns.length) {
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        filterBtns.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+        btn.setAttribute("aria-pressed", "true");
+        var want = btn.getAttribute("data-filter");
+        document.querySelectorAll("[data-class]").forEach(function (card) {
+          var show = want === "all" || card.getAttribute("data-class") === want;
+          card.classList.toggle("hide", !show);
+        });
+      });
+    });
+  }
+
+  function looksLikeAddress(v) { return /^0x[0-9a-fA-F]{40}$/.test(v); }
+
+  function wireChecker(formId, kind) {
+    var form = document.getElementById(formId);
+    if (!form) return;
+    var input = form.querySelector("input");
+    var result = form.querySelector(".result");
+    var msg = form.querySelector(".msg");
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var v = (input.value || "").trim();
+      msg.textContent = "";
+      msg.classList.remove("err");
+      result.classList.remove("show");
+      if (kind === "wallet" && !looksLikeAddress(v)) {
+        msg.textContent = "Enter a full wallet address, starting 0x, 42 characters long.";
+        msg.classList.add("err");
+        return;
+      }
+      if (kind === "serial") {
+        var n = Number(v);
+        if (!/^\d+$/.test(v) || n < 1 || n > cfg.series.supply) {
+          msg.textContent = "Enter a certificate number from 1 to " + cfg.series.supply + ".";
+          msg.classList.add("err");
+          return;
+        }
+      }
+      if (!live) {
+        result.classList.add("show");
+        msg.textContent = "Registry lookup activates at launch. Series I opens soon, and no certificate has been issued yet.";
+        return;
+      }
+      result.classList.add("show");
+    });
+  }
+  wireChecker("mint-check", "wallet");
+  wireChecker("claim-check", "serial");
+
+  /* swap console guard: AGX pairs stay closed while pool status reads soon */
+  var swapForm = document.getElementById("swap-form");
+  if (swapForm) {
+    var fromSel = document.getElementById("swap-from");
+    var toSel = document.getElementById("swap-to");
+    var swapBtn = document.getElementById("swap-btn");
+    var swapNote = document.getElementById("swap-note");
+    function syncSwap() {
+      var agxInPair = fromSel.value === "AGX" || toSel.value === "AGX";
+      if (agxInPair && cfg.swap && cfg.swap.agxPool === "soon") {
+        swapBtn.disabled = true;
+        swapBtn.textContent = "AGX pool soon";
+        swapNote.textContent = "An AGX pool opens after Series I. BNB and USDT routing activates at launch.";
+      } else {
+        swapBtn.disabled = true;
+        swapBtn.textContent = "Trading activates at launch";
+        swapNote.textContent = "Console preview only while Series I is pending. No wallet connection is requested on this page.";
+      }
+    }
+    fromSel.addEventListener("change", syncSwap);
+    toSel.addEventListener("change", syncSwap);
+    swapForm.addEventListener("submit", function (ev) { ev.preventDefault(); });
+    syncSwap();
+  }
+
+  /* footer year */
+  var yr = document.getElementById("yr");
+  if (yr) yr.textContent = new Date().getFullYear();
+})();
