@@ -67,6 +67,7 @@ a:hover{color:var(--gold)}
 .head-in{display:flex;align-items:center;gap:16px;padding:14px 0 10px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
 .brand svg{flex:none}
+.brand-logo{flex:none;display:block;border-radius:50%;box-shadow:0 0 0 1px rgba(160,125,44,.55)}
 .brand-name{font-family:var(--disp);font-weight:800;font-size:23px;letter-spacing:.14em;line-height:1;color:var(--ink);white-space:nowrap}
 .brand-sub{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-faint);margin-top:4px}
 .head-status{margin-left:auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);display:flex;align-items:center;gap:8px}
@@ -236,6 +237,7 @@ ul.ledger-list li::before{content:"◆";color:var(--gold);font-size:9px;flex:non
 .foot-grid a{color:var(--cream);text-decoration:none}
 .foot-grid a:hover{color:var(--gold-pale)}
 .foot-grid .addr{font-family:var(--mono);font-size:12px;color:#cbbd93;overflow-wrap:anywhere}
+.foot-logo{display:block;border-radius:50%;box-shadow:0 0 0 1px rgba(195,154,63,.6);margin-bottom:12px}
 .foot-brand{font-family:var(--disp);font-size:24px;font-weight:800;letter-spacing:.12em}
 .foot-tag{font-size:16.5px;color:#cfc39e;margin-top:8px;max-width:30ch}
 .foot-base{border-top:1px solid rgba(217,188,114,.3);margin-top:22px;padding:15px 0 20px;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#b7ab84}
