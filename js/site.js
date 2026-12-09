@@ -135,6 +135,22 @@
     });
   }
 
+  /* scroll reveals: sections rise gently as they enter view. Hidden state is
+     applied by CSS only under html.js, and every path here ends visible. */
+  var rvEls = document.querySelectorAll(".rv");
+  if (rvEls.length) {
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      rvEls.forEach(function (el) { el.classList.add("in"); });
+    } else {
+      var rio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { entry.target.classList.add("in"); rio.unobserve(entry.target); }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+      rvEls.forEach(function (el) { rio.observe(el); });
+    }
+  }
+
   var stamp = document.querySelector(".seal-stamp");
   if (stamp) {
     if (reduceMotion || !("IntersectionObserver" in window)) {
