@@ -24,21 +24,48 @@
 
   function looksLikeAddress(v) { return /^0x[0-9a-fA-F]{40}$/.test(v); }
 
-  /* Live registry reads for checkers, same RPC pattern as board.js.
+  /* Live registry reads for checkers, same RPC race as board.js: every
+     read races all configured endpoints in parallel with a 4s timeout
+     per endpoint and takes first success, so one slow or unreachable
+     endpoint cannot starve a lookup.
      Selectors: freeClaimed(address) 61c0b6a0, mintedByWallet(address)
      0d758111, totalMinted() a2309ff8, classOf(uint256) 4324aa21,
      claimedById(uint256) 4c80ee12. */
-  function rpcCall(to, data) {
-    return fetch(cfg.network.rpc, {
+  var RPCS = (cfg.network && cfg.network.rpcs && cfg.network.rpcs.length)
+    ? cfg.network.rpcs : [cfg.network && cfg.network.rpc];
+  function fetchRpc(url, payload) {
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 4000) : null;
+    function done() { if (timer) clearTimeout(timer); }
+    return fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        jsonrpc: "2.0", id: 1, method: "eth_call",
-        params: [{ to: to, data: data }, "latest"]
-      })
+      body: payload,
+      signal: ctrl ? ctrl.signal : undefined
     }).then(function (r) { return r.json(); }).then(function (j) {
+      done();
       if (!j.result) throw new Error("rpc read failed");
       return BigInt(j.result);
+    }).catch(function (e) { done(); throw e; });
+  }
+  function rpcCall(to, data) {
+    var payload = JSON.stringify({
+      jsonrpc: "2.0", id: 1, method: "eth_call",
+      params: [{ to: to, data: data }, "latest"]
+    });
+    return new Promise(function (resolve, reject) {
+      var left = RPCS.length, settled = false;
+      RPCS.forEach(function (url) {
+        fetchRpc(url, payload).then(function (v) {
+          if (!settled) { settled = true; resolve(v); }
+        }).catch(function () {
+          left -= 1;
+          if (!left && !settled) {
+            settled = true;
+            reject(new Error("all rpc endpoints failed"));
+          }
+        });
+      });
     });
   }
   function padAddr(a) { return "000000000000000000000000" + a.replace(/^0x/, ""); }

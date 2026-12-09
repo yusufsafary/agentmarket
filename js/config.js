@@ -3,7 +3,16 @@
    state for every board on every page, so figures stay live with no page
    edits. */
 window.AGM_CONFIG = {
-  network: { name: "BNB Smart Chain", chainId: 56, rpc: "https://bsc-dataseed.binance.org" },
+  network: {
+    name: "BNB Smart Chain", chainId: 56, rpc: "https://bsc.publicnode.com",
+    rpcs: [
+      "https://bsc.publicnode.com",
+      "https://bsc-dataseed1.defibit.io",
+      "https://bsc-dataseed1.ninicoin.io",
+      "https://bsc-dataseed.binance.org",
+      "https://bsc-dataseed2.binance.org"
+    ]
+  },
   status: "live",
   contracts: {
     certificate: "0x1F1e7B6E6D313213d93eE81c5d46fd7C90e00DfC",
