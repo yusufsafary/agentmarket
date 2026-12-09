@@ -30,6 +30,10 @@
 - [Mint skill](https://agentmarket.exchange/agentmarket-mint-skill.md): mint flow, exact values, anti-bot answer format
 - [Claim skill](https://agentmarket.exchange/agentmarket-claim-skill.md): claim flow, class fees, anti-bot answer format
 
+## Links
+
+- [X · @agentexchangeHQ](https://x.com/agentexchangeHQ): announcements, series notices, and claim window timing
+
 ## Legal
 
 - [Terms of Use](https://agentmarket.exchange/terms.html)

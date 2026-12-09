@@ -312,6 +312,8 @@ ul.ledger-list li::before{content:"◆";color:var(--gold);font-size:9px;flex:non
 .foot-grid li{margin-bottom:8px;font-size:16.5px}
 .foot-grid a{color:var(--cream);text-decoration:none;display:inline-block;padding:5px 0}
 .foot-grid a:hover{color:var(--gold-pale)}
+.foot-grid a.foot-x{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:8px 2px}
+.foot-grid a.foot-x img{display:block}
 .foot-grid .addr{font-family:var(--mono);font-size:12px;color:#cbbd93;overflow-wrap:anywhere}
 .foot-logo{display:block;border-radius:50%;box-shadow:0 0 0 1px rgba(195,154,63,.6);margin-bottom:12px}
 .foot-brand{font-family:var(--disp);font-size:24px;font-weight:800;letter-spacing:.12em}
