@@ -110,3 +110,42 @@
   var yr = document.getElementById("yr");
   if (yr) yr.textContent = new Date().getFullYear();
 })();
+
+/* homepage flourishes: ticker tap pause and seal stamp on scroll into view.
+   Scoped to body.home so shared pages keep prior behaviour. */
+(function () {
+  if (!document.body.classList.contains("home")) return;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var ticker = document.getElementById("ticker");
+  if (ticker) {
+    var track = ticker.querySelector(".ticker-track");
+    function toggleTicker() {
+      if (!track) return;
+      var paused = track.classList.toggle("paused");
+      ticker.classList.add("tapped");
+      setTimeout(function () { ticker.classList.remove("tapped"); }, 450);
+      ticker.setAttribute("aria-label", paused
+        ? "Registry ticker, paused. Activate to resume."
+        : "Registry ticker. Activate to pause or resume.");
+    }
+    ticker.addEventListener("click", toggleTicker);
+    ticker.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggleTicker(); }
+    });
+  }
+
+  var stamp = document.querySelector(".seal-stamp");
+  if (stamp) {
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      stamp.classList.add("stamped");
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { stamp.classList.add("stamped"); io.disconnect(); }
+        });
+      }, { threshold: 0.35 });
+      io.observe(stamp.closest(".panel") || stamp);
+    }
+  }
+})();

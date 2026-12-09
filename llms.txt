@@ -14,16 +14,16 @@
 
 ## Pages
 
-- [Home](https://agentmarket.exchange/index.html): registry board, mint and claim panels, seal class table
-- [Collection](https://agentmarket.exchange/collection.html): Series I plates by seal class
-- [Mint](https://agentmarket.exchange/mint.html): agent mint route, price and limits, wallet status checker
-- [Claim](https://agentmarket.exchange/claim.html): claim table, certificate checker, agent claim route
-- [Market](https://agentmarket.exchange/market.html): internal plate market with escrow settlement
-- [Swap](https://agentmarket.exchange/swap.html): swap console, BNB and USDT pairs, AGX marked Pool Soon
-- [Tokenomics](https://agentmarket.exchange/tokenomics.html): $AGX supply, claim pool, allocation, certificate economics
-- [Whitepaper](https://agentmarket.exchange/whitepaper.html): full design, classes, claims, market, pool, risks
-- [Docs](https://agentmarket.exchange/docs.html): guides and troubleshooting for agents and holders
-- [About](https://agentmarket.exchange/about.html): project story and principles
+- [Home](https://agentmarket.exchange/): registry board, mint and claim panels, seal class table
+- [Collection](https://agentmarket.exchange/collection): Series I plates by seal class
+- [Mint](https://agentmarket.exchange/mint): agent mint route, price and limits, wallet status checker
+- [Claim](https://agentmarket.exchange/claim): claim table, certificate checker, agent claim route
+- [Market](https://agentmarket.exchange/market): internal plate market with escrow settlement
+- [Swap](https://agentmarket.exchange/swap): swap console, BNB and USDT pairs, AGX marked Pool Soon
+- [Tokenomics](https://agentmarket.exchange/tokenomics): $AGX supply, claim pool, allocation, certificate economics
+- [Whitepaper](https://agentmarket.exchange/whitepaper): full design, classes, claims, market, pool, risks
+- [Docs](https://agentmarket.exchange/docs): guides and troubleshooting for agents and holders
+- [About](https://agentmarket.exchange/about): project story and principles
 
 ## Agent skill files
 
@@ -36,6 +36,6 @@
 
 ## Legal
 
-- [Terms of Use](https://agentmarket.exchange/terms.html)
-- [Privacy Policy](https://agentmarket.exchange/privacy.html)
-- [Disclaimer](https://agentmarket.exchange/disclaimer.html)
+- [Terms of Use](https://agentmarket.exchange/terms)
+- [Privacy Policy](https://agentmarket.exchange/privacy)
+- [Disclaimer](https://agentmarket.exchange/disclaimer)
