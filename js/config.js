@@ -5,12 +5,12 @@
    reload, and board.js starts reading chain state with no page edits. */
 window.AGM_CONFIG = {
   network: { name: "BNB Smart Chain", chainId: 56, rpc: "https://bsc-dataseed.binance.org" },
-  status: "opens-soon",
+  status: "live",
   contracts: {
-    certificate: "",
-    token: "",
-    claim: "",
-    market: ""
+    certificate: "0x1F1e7B6E6D313213d93eE81c5d46fd7C90e00DfC",
+    token: "0x5C57FF101DD34F0AE4a855453260792Cf37D38CB",
+    claim: "0xC716032f43b3bBF3bA1Cf4CDbd87B4Fb077694Dc",
+    market: "0x00976F3a37026BF77Bdf730c5901B67086e56B2E"
   },
   series: {
     id: 1,

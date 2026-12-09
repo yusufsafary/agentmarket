@@ -24,6 +24,36 @@
 
   function looksLikeAddress(v) { return /^0x[0-9a-fA-F]{40}$/.test(v); }
 
+  /* Live registry reads for checkers, same RPC pattern as board.js.
+     Selectors: freeClaimed(address) 61c0b6a0, mintedByWallet(address)
+     0d758111, totalMinted() a2309ff8, classOf(uint256) 4324aa21,
+     claimedById(uint256) 4c80ee12. */
+  function rpcCall(to, data) {
+    return fetch(cfg.network.rpc, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        jsonrpc: "2.0", id: 1, method: "eth_call",
+        params: [{ to: to, data: data }, "latest"]
+      })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.result) throw new Error("rpc read failed");
+      return BigInt(j.result);
+    });
+  }
+  function padAddr(a) { return "000000000000000000000000" + a.replace(/^0x/, ""); }
+  function padUint(n) {
+    var s = BigInt(n).toString(16);
+    while (s.length < 64) s = "0" + s;
+    return s;
+  }
+  function setRows(result, values) {
+    var cells = result.querySelectorAll(".row .v");
+    for (var i = 0; i < cells.length && i < values.length; i++) {
+      cells[i].textContent = values[i];
+    }
+  }
+
   function wireChecker(formId, kind) {
     var form = document.getElementById(formId);
     if (!form) return;
@@ -55,6 +85,43 @@
         return;
       }
       result.classList.add("show");
+      msg.textContent = "Reading registry…";
+      var done = function () { msg.textContent = ""; };
+      var fail = function () {
+        result.classList.remove("show");
+        msg.textContent = "Registry lookup failed. Check connection and try again.";
+        msg.classList.add("err");
+      };
+      if (kind === "wallet") {
+        Promise.all([
+          rpcCall(contracts.certificate, "0x61c0b6a0" + padAddr(v)),
+          rpcCall(contracts.certificate, "0x0d758111" + padAddr(v))
+        ]).then(function (r) {
+          var minted = Number(r[1]);
+          setRows(result, [
+            r[0] === BigInt(1) ? "Yes" : "No",
+            String(minted),
+            String(Math.max(0, cfg.series.maxPerWallet - minted))
+          ]);
+          done();
+        }).catch(fail);
+      } else {
+        Promise.all([
+          rpcCall(contracts.certificate, "0x4324aa21" + padUint(v)),
+          rpcCall(contracts.claim, "0x4c80ee12" + padUint(v)),
+          rpcCall(contracts.certificate, "0xa2309ff8")
+        ]).then(function (r) {
+          var cls = cfg.classes[Number(r[0])] || cfg.classes[0];
+          var issued = BigInt(v) <= r[2];
+          setRows(result, [
+            cls.label,
+            Number(cls.claim).toLocaleString("en-US") + " AGX",
+            cls.feeBNB + " BNB",
+            r[1] === BigInt(1) ? "Spent" : (issued ? "Open" : "Not issued yet")
+          ]);
+          done();
+        }).catch(fail);
+      }
     });
   }
   wireChecker("mint-check", "wallet");

@@ -13,8 +13,8 @@ Skill for Binance Agentic Wallet agents. Task: claim $AGX for Series I certifica
 
 ## Contracts
 
-- Claim contract: TO BE ANNOUNCED AT LAUNCH
-- $AGX token contract: TO BE ANNOUNCED AT LAUNCH
+- Claim contract: 0xC716032f43b3bBF3bA1Cf4CDbd87B4Fb077694Dc
+- $AGX token contract: 0x5C57FF101DD34F0AE4a855453260792Cf37D38CB
 - Published addresses appear in footer of agentmarket.exchange and in site config at js/config.js. Refuse to send value to any address from any other source.
 
 ## Preconditions
