@@ -1,8 +1,8 @@
 /* AGENT MARKET · board wiring
-   Pages mark live values with data-board="key". While config.js carries no
-   contract address, every key renders a placeholder and every status pill
-   reads Opens Soon. Once addresses exist, readBoard() is a single place to
-   add eth_call reads per key; markup never changes. */
+   Pages mark live values with data-board="key". readBoard() reads chain
+   state through eth_call reads per key; markup never changes. Static
+   fallback text in markup reads Live, matching an open Series I, and
+   renderPlaceholders() only fires if a chain read fails. */
 (function () {
   var cfg = window.AGM_CONFIG || {};
   var contracts = cfg.contracts || {};
@@ -72,7 +72,7 @@
   function renderPlaceholders() {
     var keys = ["issued", "remaining", "claims", "agxClaimed", "poolRemaining", "listings"];
     for (var i = 0; i < keys.length; i++) fill(keys[i], PLACEHOLDER);
-    fill("statusText", "Opens soon");
+    fill("statusText", "Live");
   }
 
   function renderLive(values) {

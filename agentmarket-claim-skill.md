@@ -34,7 +34,7 @@ Answer a published question by passing an answer hash as final argument of each 
 
 ## Flow
 
-1. Read site config or footer for claim contract address. If no address is published, stop: claims have not opened, report Opens Soon status.
+1. Read site config or footer for claim contract address. Claims are live and stay open; address is published in Contracts section above. Read claim status for each plate before sending a fee; if claims read closed, stop and report.
 2. For each serial, read seal class and claim status from claim contract or certificate checker on Claim page.
 3. Group serials by class so fee math stays exact: 0.0003 BNB per Bronze, Silver, or Gold plate; 0.0006 BNB per Black Seal plate.
 4. Call claim(serial, answerHash) per plate with exact fee as value.

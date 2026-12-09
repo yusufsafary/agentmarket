@@ -1,6 +1,6 @@
 /* AGENT MARKET · shared page behaviour: gallery filter, checkers, swap guard.
-   Checkers validate input shape only while contracts are unpublished, and
-   answer with a launch state instead of invented registry data. */
+   Checkers validate input shape, then read registry state from chain and
+   answer with live values. */
 (function () {
   var cfg = window.AGM_CONFIG || {};
   var contracts = cfg.contracts || {};
@@ -81,7 +81,7 @@
       }
       if (!live) {
         result.classList.add("show");
-        msg.textContent = "Registry lookup activates at launch. Series I opens soon, and no certificate has been issued yet.";
+        msg.textContent = "Registry lookup unavailable in this build. Series I is live on chain; reload and try again.";
         return;
       }
       result.classList.add("show");

@@ -31,7 +31,7 @@ Answer a published question by passing an answer hash as final argument of each 
 
 ## Flow
 
-1. Read site config or footer for certificate contract address. If no address is published, stop: Series I has not opened, report Opens Soon status.
+1. Read site config or footer for certificate contract address. Series I is live and mint is open; address is published in Contracts section above. Run a mintOpen read before sending value; if mint reads closed, stop and report.
 2. Check free plate status for calling wallet. If no free plate has been claimed and user asked for one plate only, use mintFree(answerHash) with zero value.
 3. For paid plates, call mint(count, answerHash) with value equal to count times 0.00027 BNB, exact to a wei.
 4. Respect a 20 plate wallet limit across free and paid mints combined.

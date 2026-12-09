@@ -1,8 +1,7 @@
 /* AGENT MARKET · site configuration
-   Contract addresses arrive at launch. Leave a value empty and every board
-   on every page renders a placeholder instead of a number, so no figure on
-   this site can look live before a contract exists. Drop an address in,
-   reload, and board.js starts reading chain state with no page edits. */
+   Series I contract addresses are published below. board.js reads chain
+   state for every board on every page, so figures stay live with no page
+   edits. */
 window.AGM_CONFIG = {
   network: { name: "BNB Smart Chain", chainId: 56, rpc: "https://bsc-dataseed.binance.org" },
   status: "live",
