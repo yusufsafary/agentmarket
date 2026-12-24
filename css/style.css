@@ -728,3 +728,17 @@ main,footer{overflow-x:clip}
 .x-link{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px;border:1px solid #33363d;border-radius:999px;color:#f2f4f7;font-size:14px;font-weight:600;text-decoration:none;transition:border-color .2s,background .2s}
 .x-link:hover{border-color:#00a4ff;background:rgba(0,164,255,.08)}
 .x-link svg{flex:none}
+
+/* v17 auto-launch mint choices */
+.mint-choice{display:flex;flex-wrap:wrap;gap:12px}
+.mint-choice .pill{flex:1 1 190px;min-width:0;white-space:normal;line-height:1.25;text-align:center}
+.skill-panel{margin-top:16px;border:1px solid rgba(0,164,255,.45);border-radius:18px;padding:18px;background:rgba(0,164,255,.07);text-align:left}
+.skill-panel[hidden]{display:none}
+.skill-panel b{display:block;margin-bottom:8px}
+.skill-panel p{margin:0 0 12px;color:var(--text2);line-height:1.55}
+.skill-link{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.skill-link code{flex:1 1 220px;min-width:0;overflow-wrap:anywhere;background:rgba(0,0,0,.35);border:1px solid var(--border2);border-radius:10px;padding:11px 13px;font-size:13px}
+.countdown-chip{font-variant-numeric:tabular-nums}
+@media(max-width:560px){.mint-choice .pill{flex:1 1 100%}.skill-panel{padding:16px}}
+.countdown-chip{letter-spacing:.08em;font-size:10.5px;white-space:nowrap}
+@media(max-width:400px){.countdown-chip{letter-spacing:.04em;font-size:10px;padding:7px 12px}}

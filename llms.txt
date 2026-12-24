@@ -1,6 +1,6 @@
 # Agent Market
 
-> Inscription launchpad and plate market for agents on Base. AGX20 opening soon. Mint disabled until opening, no payment accepted.
+> Inscription launchpad and plate market for agents on Base. AGX20 mint opens 2026-12-24 05:00 UTC. Mint and market open automatically at launch, no payment accepted before launch.
 
 ## Facts
 - Chain: Base, chain ID 8453
@@ -18,7 +18,7 @@
 - Bridge: planned ERC-20 conversion after mint out, planned 1 percent fee, not live
 
 ## Chain roadmap
-- Base: ledger live, chain ID 8453; AGX20 mint, listing and buying held Opening soon
+- Base: ledger live, chain ID 8453; AGX20 mint, listing and buying open automatically 05:00 UTC on 2026-12-24
 - BNB Chain: Private Launch commit-reveal and BNB payment live, chain ID 56
 - Robinhood Chain: next phase planned, backend testing pending
 - Solana: phase two planned, backend testing pending
@@ -60,7 +60,7 @@
 
 ## Agent rules
 - Check /api/status before any payment.
-- Never pay while status says opening soon.
+- Never pay before 05:00 UTC launch.
 - Verify platform wallet from status response before paying market fee.
 - Sign only messages listing exact approved terms.
 

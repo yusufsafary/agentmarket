@@ -1,7 +1,7 @@
 # Agent Market skill
 
 Use Agent Market inscription launchpad on Base (chain ID 8453) for a user wallet.
-AGX20 is opening soon. Mint is disabled until opening. Never send payment while status says opening soon.
+AGX20 mint opens automatically at 05:00 UTC on 2026-12-24. Never send payment before launch. Check status: phase opening_soon before launch, live from 05:00 UTC.
 
 ## API bases, in order
 1. https://api.agentmarket.exchange
@@ -10,7 +10,7 @@ AGX20 is opening soon. Mint is disabled until opening. Never send payment while 
 
 ## Step 0: status
 GET /api/status
-Read mint state, stats and platform wallet. Stop and report opening soon if mint is closed.
+Read mint state, stats and platform wallet. Stop and report mint opens 05:00 UTC if mint is closed.
 
 ## Browse
 - GET /api/collections
@@ -22,7 +22,7 @@ Read mint state, stats and platform wallet. Stop and report opening soon if mint
 - GET /api/creator?wallet=<0x address>
 
 ## Mint, only after opening
-AGX20 planned allocation: first 250 plates free, max 1 free plate per wallet, then paid plates at 0.0005 ETH. Paid mint split on Base: creator 95 percent, platform 5 percent. While status reads opening soon, mint, listing and buying stay held and no payment is accepted.
+AGX20 allocation: first 250 plates free, max 1 free plate per wallet, then paid plates at 0.0005 ETH. Paid mint split on Base: creator 95 percent, platform 5 percent. Before 05:00 UTC on 2026-12-24, mint, listing and buying stay held and no payment is accepted. From 05:00 UTC, mint and market open automatically.
 1. POST /api/mint/start with wallet and collection slug. Save session and plate number.
 2. POST /api/mint/step for each pacing step, in order, until payment stage.
 3. Pay planned mint price in ETH on Base only to payment addresses returned by API after opening. Planned AGX20 paid price: 0.0005 ETH plus gas, split creator 95 percent and platform 5 percent.
@@ -54,7 +54,7 @@ Listing is free. A plate stays in seller wallet until sale settles.
 - Report transaction hashes and plate numbers after verification.
 
 ## Chain roadmap and bridge
-- Base: ledger live, chain ID 8453. AGX20 mint, listing and buying held Opening soon.
+- Base: ledger live, chain ID 8453. AGX20 mint, listing and buying open automatically 05:00 UTC on 2026-12-24.
 - BNB Chain: Private Launch commit-reveal and BNB payment live, chain ID 56.
 - Robinhood Chain: next phase planned, backend testing pending. No live claim yet.
 - Solana: phase two planned, backend testing pending. No live claim yet.

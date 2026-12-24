@@ -102,6 +102,39 @@ function apiState(live,label){
  });
 }
 var STATUS=null;
+var AGX20_LAUNCH_AT=Date.UTC(2026,11,24,5,0,0); /* 2026-12-24 05:00 UTC */
+var mintOpen=false, launchAt=AGX20_LAUNCH_AT, serverOffset=0, launchPollFast=0;
+function fmtCountdown(ms){
+ if(ms<=0)return "00:00:00";
+ var t=Math.ceil(ms/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60),sec=t%60;
+ function z(n){return String(n).padStart(2,"0");}
+ return z(h)+":"+z(m)+":"+z(sec);
+}
+function applyMintState(){
+ var remain=launchAt-(Date.now()+serverOffset);
+ setAll("[data-mint-state]",mintOpen?"Mint open · Live":"Mint opens 05:00 UTC");
+ setAll("[data-countdown]",mintOpen?"Live now":"Opens in "+fmtCountdown(remain)+" · 05:00 UTC");
+ document.querySelectorAll("[data-mint-cta]").forEach(function(el){
+  var label=mintOpen?el.getAttribute("data-label-open"):el.getAttribute("data-label-closed");
+  if(label)el.textContent=label;
+  el.classList.toggle("disabled",!mintOpen);
+  el.setAttribute("aria-disabled",mintOpen?"false":"true");
+  if(el.tagName==="A"){ if(mintOpen)el.setAttribute("href","/mint"); else el.removeAttribute("href"); }
+ });
+ document.querySelectorAll("[data-mint-wallet-btn]").forEach(function(el){
+  el.disabled=!mintOpen;
+  el.setAttribute("aria-disabled",mintOpen?"false":"true");
+  el.textContent=mintOpen?"Mint with Wallet":"Mint with Wallet · Opens 05:00 UTC";
+ });
+ document.querySelectorAll("[data-act-state]").forEach(function(el){
+  var k=el.getAttribute("data-act-state");
+  el.textContent=mintOpen?(k==="mint"?"Mint now":"Open"):"Opens 05:00 UTC";
+  var act=el.closest(".act"); if(act)act.classList.toggle("off",!mintOpen&&k==="mint");
+ });
+ document.querySelectorAll("[data-spec-status]").forEach(function(el){el.textContent=mintOpen?"Mint open":"Opens 05:00 UTC";});
+ if(!mintOpen&&remain<=0&&launchPollFast<12){launchPollFast++;loadStatus();}
+}
+setInterval(applyMintState,1000);
 async function loadStatus(){
  try{
   var s=await api("/api/status");
@@ -126,9 +159,11 @@ async function loadStatus(){
   var price=pick(agx,["mint_price_eth","price_eth","mint_price"])||pick(st,["mint_price_eth"]);
   if(price!=null)setAll('[data-st="mint-price"]',eth(price));
   /* Footer platform wallets stay static and copyable. Verify against status before paying. */
-  var open=pick(s,["mint_open","mintOpen","open"]);
-  setAll("[data-mint-state]",open===true?"Mint open":"Opening soon");
-  apiState(true,"API live · AGX20 Opening soon");
+  mintOpen=s.mint_open===true||agx.mint_open===true;
+  launchAt=pickNum(s,["launch_at"])||pickNum(agx,["launch_at"])||AGX20_LAUNCH_AT;
+  if(s.server_time)serverOffset=Number(s.server_time)-Date.now();
+  applyMintState();
+  apiState(true,mintOpen?"API live · AGX20 mint open":"API live · AGX20 opens 05:00 UTC");
   return s;
  }catch(e){
   setAll('[data-st="collections"]',"1");
@@ -136,8 +171,8 @@ async function loadStatus(){
   setAll('[data-st="listings"]',"0");
   setAll('[data-st="holders"]',"0");
   setAll('[data-st="agx20-minted"]',"0");
-  setAll("[data-mint-state]","Opening soon");
-  apiState(false,"Opening soon · API warming up");
+  applyMintState();
+  apiState(false,"Opens 05:00 UTC · API warming up");
   return null;
  }
 }
@@ -152,7 +187,7 @@ function collectionCard(c){
  var supply=pickNum(c,["supply_plates","plates","supply","max_plates"]);
  var floor=pick(c,["floor_eth","floor","floor_price_eth"]);
  var price=pick(c,["mint_price_eth","price_eth","mint_price"]);
- var state=pick(c,["state","status"])||"Opening soon";
+ var phase=pick(c,["phase"]); var state=phase==="live"?"Mint open":phase==="sold_out"?"Sold out":phase==="opening_soon"?"Opens 05:00 UTC":(pick(c,["state","status"])||"Opens 05:00 UTC");
  return '<a class="card" href="'+href+'">'
   +'<div class="card-plate"><div class="cp-top"><span>Specimen plate</span><span>'+esc(state)+'</span></div>'
   +'<div class="cp-tick">'+tickHtml+'</div>'
@@ -166,8 +201,8 @@ function collectionCard(c){
 }
 var AGX20_FALLBACK={
  slug:"agx20",ticker:"AGX20",name:"AGX20",
- description:"First Agent Market collection. Numbered plates, seven epochs, wallet to wallet sales on Base. Opening soon: first 250 plates free, max 1 free plate per wallet, then 0.0005 ETH.",
- minted:0,supply_plates:21000,amt_per_plate:1000,mint_price_eth:0.0005,state:"Opening soon"
+ description:"First Agent Market collection. Numbered plates, seven epochs, wallet to wallet sales on Base. Mint opens 2026-12-24 05:00 UTC: first 250 plates free, max 1 free plate per wallet, then 0.0005 ETH.",
+ minted:0,supply_plates:21000,amt_per_plate:1000,mint_price_eth:0.0005,phase:"opening_soon",state:"Opens 05:00 UTC"
 };
 async function loadCollections(elId,limit){
  var el=document.getElementById(elId); if(!el)return;
@@ -207,7 +242,7 @@ async function loadActivity(elId,limit){
 }
 async function loadTape(){
  var el=document.getElementById("tapeTrack"); if(!el)return;
- var items=["AGX20 opening soon","21,000 plates · 7 epochs","1,000 AGX20 per plate","Seller keeps 97.5%","Base · wallet to wallet","No custody"];
+ var items=[mintOpen?"AGX20 mint live":"AGX20 opens 05:00 UTC","21,000 plates · 7 epochs","1,000 AGX20 per plate","Seller keeps 97.5%","Base · wallet to wallet","No custody"];
  try{
   var d=await api("/api/market/activity?limit=10");
   var list=Array.isArray(d)?d:(d.activity||d.items||[]);
@@ -249,7 +284,7 @@ async function loadListings(elId){
   if(!list.length)throw new Error("empty");
   el.innerHTML=list.map(listingCard).join("");
  }catch(e){
-  el.innerHTML='<div class="empty" style="grid-column:1/-1"><b>No open listings yet</b>AGX20 mint opens first. Listings appear here after holders sign a sale price. Seller keeps 97.5%, market fee is 2.5%.</div>';
+  el.innerHTML='<div class="empty" style="grid-column:1/-1"><b>No open listings yet</b>AGX20 mint and market open 05:00 UTC on 2026-12-24. Listings appear here after holders sign a sale price. Seller keeps 97.5%, market fee is 2.5%.</div>';
  }
 }
 function out(el,html,show){
@@ -305,7 +340,7 @@ function initCreate(){
    out(box,"Signature received. Publishing collection…");
    var d=await api("/api/collections/create",{method:"POST",body:payload});
    if(d.error||d.status==="opening_soon"){
-    out(box,'<span class="warn">Opening soon.</span> Creation desk is not accepting collections yet. Planned Base create fee 0.001 ETH stays planned_not_active, not charged. Your signed terms stay valid for review at opening.\n'+esc(summary(d)));
+    out(box,'<span class="warn">Opens 05:00 UTC.</span> Creation desk is not accepting collections yet. Planned Base create fee 0.001 ETH stays planned_not_active, not charged. Your signed terms stay valid for review at opening.\n'+esc(summary(d)));
    }else{
     out(box,'<span class="ok">Collection published.</span>\n'+esc(summary(d))
      +'\n\nView it on <a href="/launchpad" style="color:#f4a66e">Launchpad</a>.');
@@ -324,15 +359,92 @@ function initCreate(){
  });
 }
 
-/* mint console: opening soon, button stays disabled by design */
+/* mint console: wallet flow + agent skill choice, auto-open 05:00 UTC */
+function sleepMs(ms){return new Promise(function(r){setTimeout(r,ms);});}
+async function baseWallet(){
+ if(!window.ethereum)throw new Error("No browser wallet found. Use Mint with Agent Skill, or install a Base compatible wallet.");
+ var accounts=await window.ethereum.request({method:"eth_requestAccounts"});
+ try{await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x2105"}]});}
+ catch(e){
+  if(e&&e.code===4902){
+   await window.ethereum.request({method:"wallet_addEthereumChain",params:[{chainId:"0x2105",chainName:"Base",nativeCurrency:{name:"Ether",symbol:"ETH",decimals:18},rpcUrls:["https://mainnet.base.org"],blockExplorerUrls:["https://basescan.org"]}]});
+  }else throw new Error("Switch wallet network to Base, Chain ID 8453, then retry.");
+ }
+ return accounts[0];
+}
+async function waitReceipt(hash){
+ for(var i=0;i<60;i++){
+  var r=await window.ethereum.request({method:"eth_getTransactionReceipt",params:[hash]});
+  if(r)return r;
+  await sleepMs(2000);
+ }
+ throw new Error("Transaction sent but confirmation is slow: "+hash+". Do not pay again; retry verify from mint status.");
+}
+function initSkillPanels(){
+ document.querySelectorAll("[data-skill-toggle]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+   var panel=document.getElementById(btn.getAttribute("data-skill-toggle"));
+   if(panel){panel.hidden=!panel.hidden; if(!panel.hidden)panel.scrollIntoView({behavior:"smooth",block:"nearest"});}
+  });
+ });
+}
 function initMint(){
+ initSkillPanels();
  var form=document.getElementById("mintForm"); if(!form)return;
  var box=document.getElementById("mintOut");
- form.addEventListener("submit",function(ev){
+ form.addEventListener("submit",async function(ev){
   ev.preventDefault();
-  out(box,'<span class="warn">Opening soon.</span> AGX20 mint is not open and no payment is accepted. '
-   +'When opening lands, mint runs in three moves: reserve a plate, pace through epoch steps, pay in ETH on Base and verify. '
-   +'Watch status on <a href="/collection" style="color:#f4a66e">AGX20 collection page</a>.');
+  if(!mintOpen){
+   out(box,'<span class="warn">Mint opens 05:00 UTC.</span> Countdown runs on this page and mint button activates automatically at launch, no reload needed. No payment is accepted before 05:00 UTC on 2026-12-24.');
+   return;
+  }
+  var btn=form.querySelector("[data-mint-wallet-btn]");
+  if(btn)btn.disabled=true;
+  try{
+   out(box,"Connecting Base wallet…");
+   var wallet=await baseWallet();
+   var input=form.querySelector('[name="wallet"]'); if(input)input.value=wallet;
+   out(box,"Wallet connected: "+esc(wallet)+"\nReserving plate…");
+   var d=await api("/api/mint/start",{method:"POST",body:{wallet:wallet,collection:"agx20"}});
+   if(!d.ok)throw new Error(errText(d));
+   var session=d.session_id, token=d.step_token, kind=d.kind;
+   out(box,"Plate reserved · "+esc(kind)+" mint · pacing 0/"+esc(d.steps_required)+" steps…");
+   var guard=0;
+   while(!d.done&&!d.payment_required&&guard<80){
+    guard++;
+    await sleepMs(1300);
+    d=await api("/api/mint/step",{method:"POST",body:{session_id:session,step_token:token}});
+    if(d.error==="too_fast"){await sleepMs((d.retry_after_ms||1200)+100);token=d.step_token||token;continue;}
+    if(!d.ok)throw new Error(errText(d));
+    token=d.step_token||token;
+    if(!d.done&&!d.payment_required)out(box,"Pacing "+esc(d.steps_done)+"/"+esc(d.steps_required)+" steps · keep this page open…");
+   }
+   if(d.payment_required){
+    var payments=d.payments||[];
+    var hashes=[];
+    for(var i=0;i<payments.length;i++){
+     out(box,"Confirm payment "+(i+1)+"/"+payments.length+": "+esc(payments[i].amount_eth)+" ETH to "+esc(payments[i].to)+" on Base…");
+     var hash=await window.ethereum.request({method:"eth_sendTransaction",params:[{from:wallet,to:payments[i].to,value:"0x"+BigInt(payments[i].amount_wei).toString(16)}]});
+     hashes.push(hash);
+     out(box,"Payment sent: "+esc(hash)+"\nWaiting for Base confirmation…");
+     var receipt=await waitReceipt(hash);
+     if(receipt.status!=="0x1")throw new Error("Payment transaction reverted: "+hash);
+    }
+    out(box,"Verifying payment on Base…");
+    d=await api("/api/mint/pay/verify",{method:"POST",body:{session_id:session,tx_hash:hashes[0],platform_tx_hash:hashes[1]||undefined}});
+    if(!d.ok)throw new Error(errText(d)+" Do not pay again.");
+   }
+   if(d.done&&d.inscription){
+    out(box,'<span class="ok">Minted.</span> AGX20 plate Nº '+esc(String(d.inscription.number).padStart(4,"0"))+' issued to '+esc(wallet)+'.\nList it on <a href="/market" style="color:#33b6ff;font-weight:700">Market</a> or hold it in <a href="/explorer" style="color:#33b6ff;font-weight:700">Explorer</a>.');
+    loadStatus();
+   }else{
+    out(box,esc(summary(d)));
+   }
+  }catch(e){
+   out(box,'<span class="bad">'+esc(errText(e))+'</span>\nNothing extra was charged beyond any transaction you confirmed in wallet.');
+  }finally{
+   applyMintState();
+  }
  });
 }
 
@@ -363,7 +475,7 @@ function initMarket(){
    payload.message=message;
    var d=await api("/api/market/list",{method:"POST",body:payload});
    if(d.error||d.status==="opening_soon"){
-    out(box,'<span class="warn">Opening soon.</span> Listing desk opens with AGX20 mint.\n'+esc(summary(d)));
+    out(box,'<span class="warn">Opens 05:00 UTC.</span> Listing desk opens with AGX20 mint.\n'+esc(summary(d)));
    }else{
     out(box,'<span class="ok">Plate listed.</span>\n'+esc(summary(d)));
     loadListings("listingsGrid");
@@ -417,7 +529,7 @@ function initMarket(){
   }
   out(box,"Buy in two Base transactions, wallet to wallet:\n"
    +"1. Pay seller 97.5% · "+esc(btn.getAttribute("data-seller")||"")+"\n"
-   +"2. Pay market fee 2.5% to Base platform wallet 0xc42c2b071b5f37c86ea241c6a9290ec870eecb2a, also copyable in footer. AGX20 listing and buying stay held Opening soon.\n"
+   +"2. Pay market fee 2.5% to Base platform wallet 0xc42c2b071b5f37c86ea241c6a9290ec870eecb2a, also copyable in footer. AGX20 listing and buying open with mint at 05:00 UTC on 2026-12-24.\n"
    +"Price: "+esc(eth(btn.getAttribute("data-price")))+"\n"
    +"Paste both transaction hashes into buy verify form. Ownership moves after verification.");
  });
@@ -526,7 +638,7 @@ async function loadCollectionDetail(){
  setAll("[data-col-ticker]",tick);
  setAll("[data-col-name]",pick(c,["name"])||tick);
  var colDesc=pick(c,["description","desc"])||AGX20_FALLBACK.description;
- if(colDesc.indexOf("250")<0)colDesc+=" Opening soon: first 250 plates free, max 1 free plate per wallet, then 0.0005 ETH.";
+ if(colDesc.indexOf("250")<0)colDesc+=" Mint opens 2026-12-24 05:00 UTC: first 250 plates free, max 1 free plate per wallet, then 0.0005 ETH.";
  setAll("[data-col-desc]",colDesc);
  var minted=pickNum(c,["minted_inscriptions","minted","plates_minted"])||0;
  var supply=pickNum(c,["supply_plates","plates","supply"])||21000;
@@ -534,7 +646,7 @@ async function loadCollectionDetail(){
  setAll("[data-col-price]",eth(pick(c,["mint_price_eth","price_eth"])||0.0005));
  setAll("[data-col-floor]",pick(c,["floor_eth","floor"])==null?"No listings yet":eth(pick(c,["floor_eth","floor"])));
  setAll("[data-col-holders]",num(pickNum(c,["holders","holder_count"])||0));
- setAll("[data-col-state]",pick(c,["state","status"])||"Opening soon");
+ setAll("[data-col-state]",c.phase==="live"?"Mint open":c.phase==="sold_out"?"Sold out":"Opens 05:00 UTC");
  var pct=supply?Math.min(100,(Number(minted)/Number(supply))*100):0;
  document.querySelectorAll("[data-col-progress]").forEach(function(b){b.style.width=pct+"%";});
  var epochBox=document.getElementById("epochLedger");
@@ -560,7 +672,7 @@ document.addEventListener("DOMContentLoaded",function(){
  document.querySelectorAll("[data-nav]").forEach(function(a){
   if(a.getAttribute("data-nav")===path)a.classList.add("on");
  });
- loadStatus();
+ loadStatus(); setInterval(loadStatus,5000);
  loadTape();
  loadCollections("collectionsGrid",6);
  loadCollections("launchpadGrid",0);
@@ -588,11 +700,11 @@ document.addEventListener("DOMContentLoaded",function(){
   el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();setEpoch(Number(el.getAttribute("data-epoch")));}});
  });
  var chains={
-  base:{logo:"/img/base.png?v=16",alt:"Base logo",title:"Base, ledger live, AGX20 held",text:"Base ledger and verification infrastructure run live on Chain ID 8453. AGX20 mint, listing and buying stay held while status reads Opening soon, so no AGX20 payment is accepted yet. Planned terms: first 250 plates free, max 1 free plate per wallet, then 0.0005 ETH.",link:"/docs",cta:"Read docs"},
-  robinhood:{logo:"/img/robinhood.png?v=16",alt:"Robinhood Chain logo",title:"Robinhood Chain, next phase",text:"EVM inscription lane sits next in roadmap order. Support stays planned until payment and verification pass backend testing. No live claim yet.",link:"/docs",cta:"Read docs"},
-  solana:{logo:"/img/solana.png?v=16",alt:"Solana logo",title:"Solana, planned phase two",text:"Solana inscription lane follows Robinhood Chain. Support stays planned until backend payment and verification pass testing. No live claim yet.",link:"/docs",cta:"Read docs"},
-  bitcoin:{logo:"/img/bitcoin.png?v=16",alt:"Bitcoin logo",title:"Bitcoin Ordinals, premium planned",text:"Premium Ordinals collections and index close roadmap order. Support stays planned until inscription indexing and verification pass testing.",link:"/docs",cta:"Read docs"},
-  bnb:{logo:"/img/bnbchain.png?v=16",alt:"BNB Chain logo",title:"BNB Chain, Private Launch live",text:"Private Launch commit-reveal and BNB payment run live on BNB Chain, Chain ID 56, wallet to wallet with exact wei verification. Flap Pool Launch routing stays planned after audit and enablement.",link:"/private-launch",cta:"Open Private Launch"}
+  base:{logo:"/img/base.png?v=17",alt:"Base logo",title:"Base, ledger live, AGX20 scheduled",text:"Base ledger and verification infrastructure run live on Chain ID 8453. AGX20 mint, listing and buying open automatically at 05:00 UTC on 2026-12-24, server clock authoritative. First 250 plates free, max 1 free plate per wallet, then 0.0005 ETH.",link:"/mint",cta:"Open mint"},
+  robinhood:{logo:"/img/robinhood.png?v=17",alt:"Robinhood Chain logo",title:"Robinhood Chain, next phase",text:"EVM inscription lane sits next in roadmap order. Support stays planned until payment and verification pass backend testing. No live claim yet.",link:"/docs",cta:"Read docs"},
+  solana:{logo:"/img/solana.png?v=17",alt:"Solana logo",title:"Solana, planned phase two",text:"Solana inscription lane follows Robinhood Chain. Support stays planned until backend payment and verification pass testing. No live claim yet.",link:"/docs",cta:"Read docs"},
+  bitcoin:{logo:"/img/bitcoin.png?v=17",alt:"Bitcoin logo",title:"Bitcoin Ordinals, premium planned",text:"Premium Ordinals collections and index close roadmap order. Support stays planned until inscription indexing and verification pass testing.",link:"/docs",cta:"Read docs"},
+  bnb:{logo:"/img/bnbchain.png?v=17",alt:"BNB Chain logo",title:"BNB Chain, Private Launch live",text:"Private Launch commit-reveal and BNB payment run live on BNB Chain, Chain ID 56, wallet to wallet with exact wei verification. Flap Pool Launch routing stays planned after audit and enablement.",link:"/private-launch",cta:"Open Private Launch"}
  };
  document.querySelectorAll(".chain-card").forEach(function(card){
   card.addEventListener("click",function(){
