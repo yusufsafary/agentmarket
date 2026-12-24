@@ -278,7 +278,9 @@ function listingCard(l){
   +'<div class="kv"><span>Seller receives</span><b>'+esc(pick(l,["seller_eth"])||"·")+(pick(l,["seller_eth"])?" ETH":"")+'</b></div>'
   +'<div class="kv"><span>Market fee</span><b>'+esc(pick(l,["fee_eth"])||"·")+(pick(l,["fee_eth"])?" ETH":"")+'</b></div>'
   +'<p style="margin-top:16px"><button class="pill solid small" data-buy="'+esc(id==null?"":id)
-  +'" data-price="'+esc(price==null?"":price)+'" data-seller="'+esc(seller||"")+'">Buy plate</button></p>'
+  +'" data-price="'+esc(price==null?"":price)+'" data-seller="'+esc(seller||"")
+  +'" data-seller-eth="'+esc(pick(l,["seller_eth"])||"")+'" data-fee-eth="'+esc(pick(l,["fee_eth"])||"")
+  +'" data-seller-wei="'+esc(pick(l,["seller_wei"])||"")+'" data-fee-wei="'+esc(pick(l,["fee_wei"])||"")+'">Buy plate</button></p>'
   +'</div></div>';
 }
 function renderDepth(list){
@@ -327,48 +329,59 @@ function out(el,html,show){
 function skeleton(el,n){
  if(el)el.innerHTML='<div class="skeleton" aria-label="Loading">'+Array(n||3).fill("<i></i>").join("")+"</div>";
 }
+function walletErr(e,action){
+ var code=e&&e.code, msg=String((e&&e.message)||e||"");
+ if(code===4001||/user rejected|rejected request|denied/i.test(msg))return new Error(action+" cancelled in wallet. Nothing was sent. Retry when ready.");
+ if(code===-32002||/already pending/i.test(msg))return new Error("Wallet request already pending. Open wallet, finish or reject pending request, then retry.");
+ if(/insufficient funds/i.test(msg))return new Error("Insufficient ETH on Base for price plus gas. Top up Base ETH, then retry. Session stays reserved; do not pay a leg twice.");
+ return e instanceof Error?e:new Error(msg||"Wallet request failed. Retry in a moment.");
+}
 async function connectWallet(){
  if(!window.ethereum)throw new Error("No browser wallet found. Install a Base compatible wallet, or send a prompt to your agent instead.");
- var accounts=await window.ethereum.request({method:"eth_requestAccounts"});
- return accounts[0];
+ try{
+  var accounts=await window.ethereum.request({method:"eth_requestAccounts"});
+  if(!accounts||!accounts[0])throw new Error("Wallet returned no account. Unlock wallet, then retry.");
+  return accounts[0];
+ }catch(e){throw walletErr(e,"Wallet connection");}
 }
 async function signMessage(wallet,message){
  var hex="0x"+Array.from(new TextEncoder().encode(message)).map(function(b){
   return b.toString(16).padStart(2,"0");}).join("");
- return window.ethereum.request({method:"personal_sign",params:[hex,wallet]});
+ try{return await window.ethereum.request({method:"personal_sign",params:[hex,wallet]});}
+ catch(e){throw walletErr(e,"Signature");}
 }
 function validWallet(w){return /^0x[0-9a-fA-F]{40}$/.test(String(w||"").trim());}
 
 /* creator studio: product per chain, live plate preview, signed publish */
 var CREATE_CHAINS={
- base:{key:"base",name:"Base",logo:"/img/base.png?v=22",product:"Base Public Inscription",currency:"ETH",type:"public",
+ base:{key:"base",name:"Base",logo:"/img/base.png?v=23",product:"Base Public Inscription",currency:"ETH",type:"public",
   result:"Public collection, numbered plates, mint and market live",
   live:"Mint, market, explorer, ETH split 95 / 5",planned:"ERC-20 bridge after mint out; create fee planned",
   feeNow:"0 ETH to create",next:"Sign terms. Collection publishes as draft or scheduled, mint opens at opening time.",
   walletLabel:"Creator wallet · Base",walletHint:"Signature proves creator control and costs no gas.",placeholder:"0x…",
   priceHint:"Paid mint split: creator 95%, platform 5%.",publish:"Sign and publish",connect:"Connect Base wallet"},
- bnb:{key:"bnb",name:"BNB Chain",logo:"/img/bnbchain.png?v=22",product:"BNB Private Launch",currency:"BNB",type:"private",
+ bnb:{key:"bnb",name:"BNB Chain",logo:"/img/bnbchain.png?v=23",product:"BNB Private Launch",currency:"BNB",type:"private",
   result:"Private sale window, hidden demand until reveal",
   live:"Commit, reveal, BNB payment, private market",planned:"Flap routing pending audit and enablement",
   feeNow:"0.001 BNB creator fee",next:"Pay creator fee, sign terms, commit window opens until commit close.",
   walletLabel:"Creator wallet · BNB Chain",walletHint:"Creator fee payment and signature must come from same wallet.",placeholder:"0x…",
   priceHint:"Unit price in BNB. Paid commit split: creator 95%, platform 5%, reveal fee 1%.",publish:"Sign and publish private launch",connect:"Connect BNB wallet",
   platformWallet:"0x6729f9f533776075e605c888a36d96c63965fa34",feeAmount:"0.001",feeCurrency:"BNB"},
- robinhood:{key:"robinhood",name:"Robinhood Chain",logo:"/img/robinhood.png?v=22",product:"Robinhood Registry",currency:"ETH",type:"public",
+ robinhood:{key:"robinhood",name:"Robinhood Chain",logo:"/img/robinhood.png?v=23",product:"Robinhood Registry",currency:"ETH",type:"public",
   result:"Registered collection record, signed terms, mint later",
   live:"Registry and creator fee verification",planned:"Inscription mint and market",
   feeNow:"Optional 0.001 ETH creator fee",next:"Sign terms. Registry entry publishes now; mint and market stay planned.",
   walletLabel:"Creator wallet · Robinhood Chain",walletHint:"EVM signature proves creator control and costs no gas.",placeholder:"0x…",
   priceHint:"Planned mint price in ETH. Registry records price terms today.",publish:"Sign and publish registry entry",connect:"Connect EVM wallet",
   platformWallet:"0xc42c2b071b5f37c86ea241c6a9290ec870eecb2a",feeAmount:"0.001",feeCurrency:"ETH"},
- solana:{key:"solana",name:"Solana",logo:"/img/solana.png?v=22",product:"Solana Registry",currency:"SOL",type:"public",
+ solana:{key:"solana",name:"Solana",logo:"/img/solana.png?v=23",product:"Solana Registry",currency:"SOL",type:"public",
   result:"Registered collection record, Solana-signed terms, mint later",
   live:"Registry, Ed25519 signature, SOL creator fee",planned:"Inscription mint and market",
   feeNow:"Optional 0.01 SOL creator fee",next:"Sign terms with a Solana wallet. Registry entry publishes now; mint and market stay planned.",
   walletLabel:"Creator wallet · Solana",walletHint:"Connect Phantom or paste a Solana public key, then sign with signMessage.",placeholder:"Solana public key",
   priceHint:"Planned mint price in SOL. Registry records price terms today.",publish:"Sign and publish registry entry",connect:"Connect Solana wallet",
   platformWallet:"8TW49KBBqbgxzMiYFCDdRniKLZdaVhB1KFrKym85mr7W",feeAmount:"0.01",feeCurrency:"SOL"},
- bitcoin:{key:"bitcoin",name:"Bitcoin Ordinals",logo:"/img/bitcoin.png?v=22",product:"Bitcoin Ordinals Premium",currency:"BTC",type:"public",
+ bitcoin:{key:"bitcoin",name:"Bitcoin Ordinals",logo:"/img/bitcoin.png?v=23",product:"Bitcoin Ordinals Premium",currency:"BTC",type:"public",
   result:"Premium registry record for an existing inscription",
   live:"Premium registry and BTC creator fee",planned:"PSBT market and inscription transfer",
   feeNow:"Optional 0.0001 BTC creator fee",next:"Enter inscription ID. Reveal transaction verifies, then registry record publishes.",
@@ -750,13 +763,23 @@ function initCreate(){
 function sleepMs(ms){return new Promise(function(r){setTimeout(r,ms);});}
 async function baseWallet(){
  if(!window.ethereum)throw new Error("No browser wallet found. Use Mint with Agent Skill, or install a Base compatible wallet.");
- var accounts=await window.ethereum.request({method:"eth_requestAccounts"});
+ var accounts;
+ try{accounts=await window.ethereum.request({method:"eth_requestAccounts"});}
+ catch(e){throw walletErr(e,"Wallet connection");}
+ if(!accounts||!accounts[0])throw new Error("Wallet returned no account. Unlock wallet, then retry.");
  try{await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x2105"}]});}
  catch(e){
   if(e&&e.code===4902){
-   await window.ethereum.request({method:"wallet_addEthereumChain",params:[{chainId:"0x2105",chainName:"Base",nativeCurrency:{name:"Ether",symbol:"ETH",decimals:18},rpcUrls:["https://mainnet.base.org"],blockExplorerUrls:["https://basescan.org"]}]});
-  }else throw new Error("Switch wallet network to Base, Chain ID 8453, then retry.");
+   try{
+    await window.ethereum.request({method:"wallet_addEthereumChain",params:[{chainId:"0x2105",chainName:"Base",nativeCurrency:{name:"Ether",symbol:"ETH",decimals:18},rpcUrls:["https://mainnet.base.org"],blockExplorerUrls:["https://basescan.org"]}]});
+    await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x2105"}]});
+   }catch(e2){throw walletErr(e2,"Base network switch");}
+  }else if(e&&e.code===4001)throw walletErr(e,"Base network switch");
+  else throw new Error("Switch wallet network to Base, Chain ID 8453, then retry.");
  }
+ var chainId=null;
+ try{chainId=await window.ethereum.request({method:"eth_chainId"});}catch(e){}
+ if(chainId&&String(chainId).toLowerCase()!=="0x2105")throw new Error("Wallet is not on Base yet. Switch network to Base, Chain ID 8453, then retry. Nothing was sent.");
  return accounts[0];
 }
 async function waitReceipt(hash){
@@ -765,7 +788,7 @@ async function waitReceipt(hash){
   if(r)return r;
   await sleepMs(2000);
  }
- throw new Error("Transaction sent but confirmation is slow: "+hash+". Do not pay again; retry verify from mint status.");
+ return null; /* slow confirmation: caller still attempts server verify, hash stays saved */
 }
 function initSkillPanels(){
  document.querySelectorAll("[data-skill-toggle]").forEach(function(btn){
@@ -795,7 +818,7 @@ function initMint(){
    var d=await api("/api/mint/start",{method:"POST",body:{wallet:wallet,collection:"agx20"}});
    if(!d.ok)throw new Error(errText(d));
    var session=d.session_id, token=d.step_token, kind=d.kind;
-   out(box,"Plate reserved · "+esc(kind)+" mint · pacing 0/"+esc(d.steps_required)+" steps…");
+   out(box,"Plate reserved · "+esc(kind)+" mint · pacing 0/"+esc(d.steps_required)+" steps…"+(kind==="paid"?"\nPaid mint: free plate already claimed by this wallet or free allocation is gone. Price is 0.0005 ETH plus gas for AGX20.":""));
    var guard=0;
    while(!d.done&&!d.payment_required&&guard<80){
     guard++;
@@ -815,16 +838,29 @@ function initMint(){
     for(var i=0;i<payments.length;i++){
      if(hashes[i])continue;
      out(box,"Confirm payment "+(i+1)+"/"+payments.length+": "+esc(payments[i].amount_eth)+" ETH to "+esc(payments[i].to)+" on Base…");
-     var hash=await window.ethereum.request({method:"eth_sendTransaction",params:[{from:wallet,to:payments[i].to,value:"0x"+BigInt(payments[i].amount_wei).toString(16)}]});
+     var hash;
+     try{hash=await window.ethereum.request({method:"eth_sendTransaction",params:[{from:wallet,to:payments[i].to,value:"0x"+BigInt(payments[i].amount_wei).toString(16)}]});}
+     catch(e){throw walletErr(e,"Payment "+(i+1)+"/"+payments.length);}
      hashes[i]=hash;
      try{localStorage.setItem(storeKey,JSON.stringify(hashes));}catch(e){}
      out(box,"Payment sent: "+esc(hash)+"\nWaiting for Base confirmation…");
      var receipt=await waitReceipt(hash);
-     if(receipt.status!=="0x1")throw new Error("Payment transaction reverted: "+hash);
+     if(receipt&&receipt.status!=="0x1"){
+      hashes[i]=null;
+      try{localStorage.setItem(storeKey,JSON.stringify(hashes));}catch(e){}
+      throw new Error("Payment transaction reverted: "+hash+". Saved hash cleared. Click Mint with Wallet again to resume session and pay this leg once more.");
+     }
+     if(!receipt)out(box,"Confirmation is slow for "+esc(hash)+". Verifying on server now. Do not pay again…");
     }
     out(box,"Verifying payment on Base…");
     d=await api("/api/mint/pay/verify",{method:"POST",body:{session_id:session,tx_hash:hashes[0],platform_tx_hash:hashes[1]||undefined}});
-    if(!d.ok)throw new Error(errText(d)+" Do not pay again. Saved hashes stay on this device for resume verify.");
+    if(!d.ok){
+     if(["tx_reverted","tx_amount_mismatch","tx_to_mismatch","tx_from_mismatch","tx_too_old"].indexOf(d.error)>=0){
+      try{localStorage.removeItem(storeKey);}catch(e){}
+      throw new Error(errText(d)+" Saved payment hashes cleared because a leg cannot verify. Click Mint with Wallet again to resume session before paying a corrected leg.");
+     }
+     throw new Error(errText(d)+" Do not pay again. Saved hashes stay on this device for resume verify: click Mint with Wallet again.");
+    }
     try{localStorage.removeItem(storeKey);}catch(e){}
    }
    if(d.done&&d.inscription){
@@ -918,8 +954,10 @@ function initMarket(){
    out(box,'<span class="bad">'+esc(errText(e))+'</span>\nOwnership moves only after seller payment and market fee both verify on Base.');
   }
  });
+ var selectedListing=null;
  document.addEventListener("click",function(ev){
   var btn=ev.target.closest("[data-buy]"); if(!btn)return;
+  selectedListing={id:btn.getAttribute("data-buy"),seller:btn.getAttribute("data-seller"),sellerWei:btn.getAttribute("data-seller-wei"),feeWei:btn.getAttribute("data-fee-wei"),sellerEth:btn.getAttribute("data-seller-eth"),feeEth:btn.getAttribute("data-fee-eth")};
   var desk=document.getElementById("buyDesk");
   if(desk){
    desk.scrollIntoView({behavior:"smooth"});
@@ -930,7 +968,60 @@ function initMarket(){
    +"1. Pay seller "+esc(btn.getAttribute("data-seller-eth")||"97.5%")+" ETH to "+esc(btn.getAttribute("data-seller")||"")+"\n"
    +"2. Pay market fee "+esc(btn.getAttribute("data-fee-eth")||"2.5%")+" ETH to platform wallet 0xc42c2b071b5f37c86ea241c6a9290ec870eecb2a.\n"
    +"Total price: "+esc(eth(btn.getAttribute("data-price")))+"\n"
-   +"Paste both transaction hashes into buy verify form. Ownership moves after verification. Do not pay twice.");
+   +"Use Pay with Wallet below, or paste both transaction hashes into buy verify form. Ownership moves after verification. Do not pay twice.");
+ });
+ var payBuyBtn=document.getElementById("payBuyBtn");
+ if(payBuyBtn)payBuyBtn.addEventListener("click",async function(){
+  try{
+   var idInput=document.querySelector('#buyForm [name="listing_id"]');
+   var listingId=Number(idInput&&idInput.value);
+   if(!Number.isInteger(listingId)||listingId<1)throw new Error("Pick a listing first with Buy plate, then pay with wallet.");
+   var listing=selectedListing&&Number(selectedListing.id)===listingId?selectedListing:null;
+   if(!listing||!listing.sellerWei||!listing.feeWei){
+    out(box,"Reading listing amounts from API…");
+    var d0=await api("/api/market/listings?limit=100");
+    var found=(d0.listings||[]).filter(function(l){return Number(l.listing_id||l.id)===listingId;})[0];
+    if(!found)throw new Error("Listing is no longer open. Refresh market before paying anything.");
+    listing={id:String(listingId),seller:found.seller,sellerWei:found.seller_wei,feeWei:found.fee_wei,sellerEth:found.seller_eth,feeEth:found.fee_eth};
+   }
+   out(box,"Connecting Base wallet…");
+   var buyer=(await baseWallet()).toLowerCase();
+   if(buyer===String(listing.seller).toLowerCase())throw new Error("Buyer and seller must differ. Switch wallet before paying.");
+   var buyerInput=document.querySelector('#buyForm [name="buyer"]'); if(buyerInput)buyerInput.value=buyer;
+   var storeKey="am-buy-"+listingId+"-"+buyer, hashes=[];
+   try{hashes=JSON.parse(localStorage.getItem(storeKey)||"[]");if(!Array.isArray(hashes))hashes=[];}catch(e){hashes=[];}
+   var legs=[{to:listing.seller,wei:listing.sellerWei,label:"seller "+listing.sellerEth+" ETH"},{to:"0xc42c2b071b5f37c86ea241c6a9290ec870eecb2a",wei:listing.feeWei,label:"market fee "+listing.feeEth+" ETH"}];
+   for(var i=0;i<legs.length;i++){
+    if(hashes[i])continue;
+    out(box,"Confirm payment "+(i+1)+"/2: "+esc(legs[i].label)+" to "+esc(legs[i].to)+" on Base…");
+    var hash;
+    try{hash=await window.ethereum.request({method:"eth_sendTransaction",params:[{from:buyer,to:legs[i].to,value:"0x"+BigInt(legs[i].wei).toString(16)}]});}
+    catch(e){throw walletErr(e,"Payment "+(i+1)+"/2");}
+    hashes[i]=hash;
+    try{localStorage.setItem(storeKey,JSON.stringify(hashes));}catch(e){}
+    var receipt=await waitReceipt(hash);
+    if(receipt&&receipt.status!=="0x1"){
+     hashes[i]=null; try{localStorage.setItem(storeKey,JSON.stringify(hashes));}catch(e){}
+     throw new Error("Payment transaction reverted: "+hash+". Saved hash cleared; pay this leg again only after checking listing is still open.");
+    }
+   }
+   var stx=document.querySelector('#buyForm [name="seller_tx"]'); if(stx)stx.value=hashes[0]||"";
+   var ftx=document.querySelector('#buyForm [name="fee_tx"]'); if(ftx)ftx.value=hashes[1]||"";
+   out(box,"Verifying both Base transactions…");
+   var d=await api("/api/market/buy/verify",{method:"POST",body:{listing_id:listingId,buyer:buyer,tx_hash:hashes[0],fee_tx_hash:hashes[1]}});
+   if(!d.ok){
+    if(["tx_reverted","tx_amount_mismatch","tx_to_mismatch","tx_from_mismatch","tx_too_old"].indexOf(d.error)>=0){
+     try{localStorage.removeItem(storeKey);}catch(e){}
+     throw new Error(errText(d)+" Saved hashes cleared because a leg cannot verify. Check listing is still open before paying a corrected leg.");
+    }
+    throw new Error(errText(d)+" Do not pay again. Saved hashes stay on this device; click Pay with Wallet again to resume verify.");
+   }
+   try{localStorage.removeItem(storeKey);}catch(e){}
+   out(box,'<span class="ok">Purchase verified.</span>\n'+esc(summary(d)));
+   loadListings("listingsGrid"); loadActivity("activityBox",12);
+  }catch(e){
+   out(box,'<span class="bad">'+esc(errText(e))+'</span>\nOwnership moves only after seller payment and market fee both verify on Base.');
+  }
  });
 }
 
@@ -1120,11 +1211,11 @@ document.addEventListener("DOMContentLoaded",function(){
   el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();setEpoch(Number(el.getAttribute("data-epoch")));}});
  });
  var chains={
-  base:{logo:"/img/base.png?v=22",alt:"Base logo",title:"Base, ledger live, AGX20 scheduled",text:"Base ledger and verification infrastructure run live on Chain ID 8453. AGX20 mint, listing and buying open automatically at 05:00 UTC on 2026-12-24, server clock authoritative. First 250 plates free, max 1 free plate per wallet, then 0.0005 ETH.",link:"/mint",cta:"Open mint"},
-  robinhood:{logo:"/img/robinhood.png?v=22",alt:"Robinhood Chain logo",title:"Robinhood Chain, registry live",text:"Registry and creator fee payment verification run live on Chain ID 4663, wallet to wallet. Inscription mint and market stay planned on Robinhood Chain.",link:"/docs",cta:"Read docs"},
-  solana:{logo:"/img/solana.png?v=22",alt:"Solana logo",title:"Solana, registry live",text:"Registry, Ed25519 signature check and SOL creator fee payment verification run live on mainnet-beta. Inscription mint and market stay planned on Solana.",link:"/docs",cta:"Read docs"},
-  bitcoin:{logo:"/img/bitcoin.png?v=22",alt:"Bitcoin logo",title:"Bitcoin Ordinals, premium registry live",text:"Ordinals premium registry and BTC creator fee payment verification run live. PSBT marketplace and inscription transfer stay planned.",link:"/docs",cta:"Read docs"},
-  bnb:{logo:"/img/bnbchain.png?v=22",alt:"BNB Chain logo",title:"BNB Chain, Private Launch live",text:"Private Launch commit-reveal and BNB payment run live on BNB Chain, Chain ID 56, wallet to wallet with exact wei verification. Flap Pool Launch routing stays planned after audit and enablement.",link:"/private-launch",cta:"Open Private Launch"}
+  base:{logo:"/img/base.png?v=23",alt:"Base logo",title:"Base, ledger live, AGX20 scheduled",text:"Base ledger and verification infrastructure run live on Chain ID 8453. AGX20 mint, listing and buying open automatically at 05:00 UTC on 2026-12-24, server clock authoritative. First 250 plates free, max 1 free plate per wallet, then 0.0005 ETH.",link:"/mint",cta:"Open mint"},
+  robinhood:{logo:"/img/robinhood.png?v=23",alt:"Robinhood Chain logo",title:"Robinhood Chain, registry live",text:"Registry and creator fee payment verification run live on Chain ID 4663, wallet to wallet. Inscription mint and market stay planned on Robinhood Chain.",link:"/docs",cta:"Read docs"},
+  solana:{logo:"/img/solana.png?v=23",alt:"Solana logo",title:"Solana, registry live",text:"Registry, Ed25519 signature check and SOL creator fee payment verification run live on mainnet-beta. Inscription mint and market stay planned on Solana.",link:"/docs",cta:"Read docs"},
+  bitcoin:{logo:"/img/bitcoin.png?v=23",alt:"Bitcoin logo",title:"Bitcoin Ordinals, premium registry live",text:"Ordinals premium registry and BTC creator fee payment verification run live. PSBT marketplace and inscription transfer stay planned.",link:"/docs",cta:"Read docs"},
+  bnb:{logo:"/img/bnbchain.png?v=23",alt:"BNB Chain logo",title:"BNB Chain, Private Launch live",text:"Private Launch commit-reveal and BNB payment run live on BNB Chain, Chain ID 56, wallet to wallet with exact wei verification. Flap Pool Launch routing stays planned after audit and enablement.",link:"/private-launch",cta:"Open Private Launch"}
  };
  document.querySelectorAll(".chain-card").forEach(function(card){
   card.addEventListener("click",function(){

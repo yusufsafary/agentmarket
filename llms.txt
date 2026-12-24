@@ -9,7 +9,7 @@
 - Epochs: 7 epochs, 3,000 plates each
 - Free allocation: first 250 AGX20 plates free, max 1 free plate per wallet
 - Planned paid mint price: 0.0005 ETH on Base, final terms confirm at opening
-- Paid mint split on Base: creator 95 percent, platform 5 percent
+- AGX20 paid mint: one single 0.0005 ETH transaction to platform wallet, creator is platform wallet; payments array from API is authoritative. Other Base collections split creator 95 percent, platform 5 percent
 - Create fee on Base: planned 0.001 ETH, status planned_not_active, not charged yet
 - Market fee: 2.5 percent, seller keeps 97.5 percent
 - Platform wallet Base: 0xc42c2b071b5f37c86ea241c6a9290ec870eecb2a

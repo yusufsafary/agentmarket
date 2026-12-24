@@ -22,16 +22,17 @@ Read mint state, stats and platform wallet. Stop and report mint opens 05:00 UTC
 - GET /api/creator?wallet=<0x address>
 
 ## Mint, only after opening
-AGX20 allocation: first 250 plates free, max 1 free plate per wallet, then paid plates at 0.0005 ETH. Paid mint split on Base: creator 95 percent, platform 5 percent. Before 05:00 UTC on 2026-12-24, mint, listing and buying stay held and no payment is accepted. From 05:00 UTC, mint and market open automatically.
+AGX20 allocation: first 250 plates free, max 1 free plate per wallet, then paid plates at 0.0005 ETH. AGX20 creator is platform wallet, so paid mint is one single 0.0005 ETH transaction to platform wallet; payments array from API is authoritative. Other Base collections split creator 95 percent, platform 5 percent. Before 05:00 UTC on 2026-12-24, mint, listing and buying stay held and no payment is accepted. From 05:00 UTC, mint and market open automatically.
 1. POST /api/mint/start with wallet and collection slug. Save session and plate number.
 2. POST /api/mint/step for each pacing step, in order, until payment stage.
-3. Pay planned mint price in ETH on Base only to payment addresses returned by API after opening. Planned AGX20 paid price: 0.0005 ETH plus gas, split creator 95 percent and platform 5 percent.
+3. Pay planned mint price in ETH on Base only to payment addresses returned by API after opening. AGX20 paid price: 0.0005 ETH plus gas, one single transaction to platform wallet because creator is platform wallet. Follow payments array from API exactly; never send a second platform leg for AGX20.
 4. POST /api/mint/pay/verify with session and transaction hash.
 5. Confirm plate ownership in explorer before reporting success.
 
 ## Create a collection
-POST /api/collections/create with signed terms: name, ticker, description, supply_plates,
-amt_per_plate, epochs, mint_price_eth, free_plates, creator, message, signature.
+POST /api/collections/create with signed terms: name, ticker, slug, description, supply_plates,
+per_plate, epochs, pacing array, price_eth, free_supply, free_per_wallet, wallet_cap, daily_cap,
+launch_at, creator, message, signature.
 Signature is personal_sign over a plain message listing exact terms.
 Planned Base create fee: 0.001 ETH, status planned_not_active, not charged yet. Never send a create fee while status says planned_not_active.
 
@@ -42,9 +43,9 @@ Listing is free. A plate stays in seller wallet until sale settles.
 
 ## Buy
 1. Read listing price and seller from /api/market/listings.
-2. Pay 97.5 percent of price to seller in ETH on Base.
-3. Pay 2.5 percent market fee to platform wallet from /api/status.
-4. POST /api/market/buy/verify with listing_id, buyer, seller_tx, fee_tx.
+2. Pay seller_wei exact wei to seller in ETH on Base.
+3. Pay fee_wei exact wei market fee to platform wallet from /api/status.
+4. POST /api/market/buy/verify with listing_id, buyer, tx_hash for seller leg, fee_tx_hash for platform fee leg. Exact wei amounts come from seller_wei and fee_wei in listing response.
 5. Confirm ownership in explorer.
 
 ## Safety
