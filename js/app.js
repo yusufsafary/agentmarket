@@ -5,36 +5,68 @@ var API_BASES=[
  "https://agentmarket-api.houseartbase.workers.dev"
 ];
 var apiBase=null;
-function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
- return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function scalar(v){
+ if(v==null||typeof v==="object"||typeof v==="boolean")return null;
+ if(typeof v==="number"&&!isFinite(v))return null;
+ var s=String(v).trim();
+ return s===""||s==="undefined"||s==="null"||s==="[object Object]"?null:s;
+}
+function esc(s){
+ var v=scalar(s); if(v==null)return "";
+ return v.replace(/[&<>"']/g,function(c){
+ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});
+}
+function errText(e){
+ var v=e&&typeof e==="object"?scalar(e.message):scalar(e);
+ return v||"Request failed. Retry in a moment.";
+}
+function summary(d){
+ if(!d||typeof d!=="object"||Array.isArray(d))return "Response received. Check status in docs before paying anything.";
+ var lines=[];
+ var msg=scalar(d.message)||scalar(d.error);
+ if(msg)lines.push(msg);
+ var st=scalar(d.status)||scalar(d.state);
+ if(st)lines.push("Status: "+st.replace(/_/g," "));
+ var fields=[["collection","Collection"],["slug","Collection"],["ticker","Ticker"],["listing_id","Listing"],["inscription_id","Plate"],["plate","Plate"],["order_id","Order"],["service_id","Service"],["strategy_id","Strategy"],["guard_id","Guard"],["allocation","Allocation"],["units","Units"]];
+ fields.forEach(function(f){
+  var v=d[f[0]];
+  if(v&&typeof v==="object")v=scalar(v.slug)||scalar(v.ticker)||scalar(v.id);
+  v=scalar(v);
+  if(v!=null)lines.push(f[1]+": "+v);
+ });
+ if(d.ok===true&&!lines.length)lines.push("Done. Record verified by API.");
+ if(!lines.length)lines.push("Response received. Check status in docs before paying anything.");
+ return lines.join("\n");
+}
 function num(v){
- if(v==null||v===""||typeof v==="object")return null;
+ if(v==null||v===""||typeof v==="object"||typeof v==="boolean")return null;
  var n=Number(v); if(!isFinite(n))return null;
  return n.toLocaleString("en-US");
 }
 function pickNum(o,keys){
  if(!o)return null;
- for(var i=0;i<keys.length;i++){var v=o[keys[i]];if(v!=null&&v!==""&&typeof v!=="object"&&isFinite(Number(v)))return Number(v);}
+ for(var i=0;i<keys.length;i++){var v=o[keys[i]];if(v!=null&&v!==""&&typeof v!=="object"&&typeof v!=="boolean"&&isFinite(Number(v)))return Number(v);}
  return null;
 }
 function pick(o,keys){
- if(!o)return null;
- for(var i=0;i<keys.length;i++){if(o[keys[i]]!=null&&o[keys[i]]!=="")return o[keys[i]];}
+ if(!o||typeof o!=="object")return null;
+ for(var i=0;i<keys.length;i++){var v=scalar(o[keys[i]]);if(v!=null)return v;}
  return null;
 }
 function shortAddr(a){
- a=String(a||""); if(a.length<14)return a;
+ a=scalar(a); if(a==null)return "·";
+ if(a.length<14)return a;
  return a.slice(0,6)+"…"+a.slice(-4);
 }
 function eth(v){
- if(v==null||v==="")return "·";
- var n=Number(v); if(!isFinite(n))return String(v);
+ if(v==null||v===""||typeof v==="object"||typeof v==="boolean")return "·";
+ var n=Number(v); if(!isFinite(n))return "·";
  return (Math.round(n*1000000)/1000000).toString()+" ETH";
 }
 function when(ts){
- if(!ts)return "·";
+ if(ts==null||ts===""||typeof ts==="object"||typeof ts==="boolean")return "·";
  var d=new Date(typeof ts==="number"&&ts<1e12?ts*1000:ts);
- if(isNaN(d))return String(ts);
+ if(isNaN(d))return "·";
  return d.toISOString().slice(0,16).replace("T"," ")+" UTC";
 }
 async function api(path,opts){
@@ -93,16 +125,10 @@ async function loadStatus(){
   if(agxMinted!=null)setAll('[data-st="agx20-minted"]',num(agxMinted));
   var price=pick(agx,["mint_price_eth","price_eth","mint_price"])||pick(st,["mint_price_eth"]);
   if(price!=null)setAll('[data-st="mint-price"]',eth(price));
-  var wallet=pick(s,["platform_wallet","treasury","fee_wallet","project_wallet"]);
-  if(wallet){
-   document.querySelectorAll("[data-platform-wallet]").forEach(function(el){
-    el.textContent=wallet;
-    var a=el.closest("a"); if(a)a.href="https://basescan.org/address/"+wallet;
-   });
-  }
+  /* Footer platform wallets stay static and copyable. Verify against status before paying. */
   var open=pick(s,["mint_open","mintOpen","open"]);
   setAll("[data-mint-state]",open===true?"Mint open":"Opening soon");
-  apiState(true,"API live · Base");
+  apiState(true,"API live · AGX20 Opening soon");
   return s;
  }catch(e){
   setAll('[data-st="collections"]',"1");
@@ -123,7 +149,7 @@ function collectionCard(c){
  var slug=pick(c,["slug","id"])||tick.toLowerCase();
  var href=slug==="agx20"?"/collection":"/collection?c="+encodeURIComponent(slug);
  var minted=pickNum(c,["minted_inscriptions","minted","plates_minted","minted_count"]);
- var supply=pick(c,["supply_plates","plates","supply","max_plates"]);
+ var supply=pickNum(c,["supply_plates","plates","supply","max_plates"]);
  var floor=pick(c,["floor_eth","floor","floor_price_eth"]);
  var price=pick(c,["mint_price_eth","price_eth","mint_price"]);
  var state=pick(c,["state","status"])||"Opening soon";
@@ -133,14 +159,14 @@ function collectionCard(c){
   +'<div class="cp-sub">'+esc(num(pick(c,["amt_per_plate","amount_per_plate"])||1000))+' '+esc(tick)+' per plate</div></div>'
   +'<div class="card-body"><h3>'+esc(name)+'</h3>'
   +'<p>'+esc(pick(c,["description","desc"])||"Numbered inscription plates on Base. Mint, list, sell. No custody.")+'</p>'
-  +'<div class="kv"><span>Minted</span><b>'+(minted==null?"0":num(minted))+(supply?" / "+num(supply):"")+'</b></div>'
+  +'<div class="kv"><span>Minted</span><b>'+(minted==null?"0":num(minted))+(supply!=null?" / "+num(supply):"")+'</b></div>'
   +'<div class="kv"><span>Mint price</span><b>'+(price==null?"At opening":eth(price))+'</b></div>'
   +'<div class="kv"><span>Floor</span><b>'+(floor==null?"No listings yet":eth(floor))+'</b></div>'
   +'</div></a>';
 }
 var AGX20_FALLBACK={
  slug:"agx20",ticker:"AGX20",name:"AGX20",
- description:"First Agent Market collection. Numbered plates, seven epochs, wallet to wallet sales on Base.",
+ description:"First Agent Market collection. Numbered plates, seven epochs, wallet to wallet sales on Base. Opening soon: first 500 plates free, max 1 free plate per wallet, then 0.0005 ETH.",
  minted:0,supply_plates:21000,amt_per_plate:1000,mint_price_eth:0.0005,state:"Opening soon"
 };
 async function loadCollections(elId,limit){
@@ -279,13 +305,13 @@ function initCreate(){
    out(box,"Signature received. Publishing collection…");
    var d=await api("/api/collections/create",{method:"POST",body:payload});
    if(d.error||d.status==="opening_soon"){
-    out(box,'<span class="warn">Opening soon.</span> Creation desk is not accepting collections yet. Your signed terms stay valid for review at opening.\n'+esc(JSON.stringify(d,null,2)));
+    out(box,'<span class="warn">Opening soon.</span> Creation desk is not accepting collections yet. Planned Base create fee 0.001 ETH stays planned_not_active, not charged. Your signed terms stay valid for review at opening.\n'+esc(summary(d)));
    }else{
-    out(box,'<span class="ok">Collection published.</span>\n'+esc(JSON.stringify(d,null,2))
+    out(box,'<span class="ok">Collection published.</span>\n'+esc(summary(d))
      +'\n\nView it on <a href="/launchpad" style="color:#f4a66e">Launchpad</a>.');
    }
   }catch(e){
-   out(box,'<span class="bad">'+esc(e.message||e)+'</span>\nNothing was published. Check fields and try again, or wait for opening if API is still warming up.');
+   out(box,'<span class="bad">'+esc(errText(e))+'</span>\nNothing was published. Check fields and try again, or wait for opening if API is still warming up.');
   }
  });
  var connectBtn=document.getElementById("createConnect");
@@ -294,7 +320,7 @@ function initCreate(){
    var w=await connectWallet();
    form.querySelector('[name="creator"]').value=w;
    out(box,'<span class="ok">Wallet connected:</span> '+esc(w));
-  }catch(e){out(box,'<span class="bad">'+esc(e.message||e)+'</span>');}
+  }catch(e){out(box,'<span class="bad">'+esc(errText(e))+'</span>');}
  });
 }
 
@@ -337,13 +363,13 @@ function initMarket(){
    payload.message=message;
    var d=await api("/api/market/list",{method:"POST",body:payload});
    if(d.error||d.status==="opening_soon"){
-    out(box,'<span class="warn">Opening soon.</span> Listing desk opens with AGX20 mint.\n'+esc(JSON.stringify(d,null,2)));
+    out(box,'<span class="warn">Opening soon.</span> Listing desk opens with AGX20 mint.\n'+esc(summary(d)));
    }else{
-    out(box,'<span class="ok">Plate listed.</span>\n'+esc(JSON.stringify(d,null,2)));
+    out(box,'<span class="ok">Plate listed.</span>\n'+esc(summary(d)));
     loadListings("listingsGrid");
    }
   }catch(e){
-   out(box,'<span class="bad">'+esc(e.message||e)+'</span>\nNo listing was created.');
+   out(box,'<span class="bad">'+esc(errText(e))+'</span>\nNo listing was created.');
   }
  });
  var cancelForm=document.getElementById("cancelForm");
@@ -358,9 +384,9 @@ function initMarket(){
    payload.signature=await signMessage(payload.seller,message);
    payload.message=message;
    var d=await api("/api/market/cancel",{method:"POST",body:payload});
-   out(box,esc(JSON.stringify(d,null,2)));
+   out(box,esc(summary(d)));
    loadListings("listingsGrid");
-  }catch(e){out(box,'<span class="bad">'+esc(e.message||e)+'</span>');}
+  }catch(e){out(box,'<span class="bad">'+esc(errText(e))+'</span>');}
  });
  var buyForm=document.getElementById("buyForm");
  if(buyForm)buyForm.addEventListener("submit",async function(ev){
@@ -375,10 +401,10 @@ function initMarket(){
   try{
    out(box,"Verifying both Base transactions…");
    var d=await api("/api/market/buy/verify",{method:"POST",body:payload});
-   out(box,esc(JSON.stringify(d,null,2)));
+   out(box,esc(summary(d)));
    loadListings("listingsGrid"); loadActivity("activityBox",12);
   }catch(e){
-   out(box,'<span class="bad">'+esc(e.message||e)+'</span>\nOwnership moves only after seller payment and market fee both verify on Base.');
+   out(box,'<span class="bad">'+esc(errText(e))+'</span>\nOwnership moves only after seller payment and market fee both verify on Base.');
   }
  });
  document.addEventListener("click",function(ev){
@@ -391,7 +417,7 @@ function initMarket(){
   }
   out(box,"Buy in two Base transactions, wallet to wallet:\n"
    +"1. Pay seller 97.5% · "+esc(btn.getAttribute("data-seller")||"")+"\n"
-   +"2. Pay market fee 2.5% to platform wallet shown in footer.\n"
+   +"2. Pay market fee 2.5% to Base platform wallet 0xc42c2b071b5f37c86ea241c6a9290ec870eecb2a, also copyable in footer. AGX20 listing and buying stay held Opening soon.\n"
    +"Price: "+esc(eth(btn.getAttribute("data-price")))+"\n"
    +"Paste both transaction hashes into buy verify form. Ownership moves after verification.");
  });
@@ -499,25 +525,28 @@ async function loadCollectionDetail(){
  var tick=String(pick(c,["ticker","tick"])||"AGX20").toUpperCase();
  setAll("[data-col-ticker]",tick);
  setAll("[data-col-name]",pick(c,["name"])||tick);
- setAll("[data-col-desc]",pick(c,["description","desc"])||AGX20_FALLBACK.description);
+ var colDesc=pick(c,["description","desc"])||AGX20_FALLBACK.description;
+ if(colDesc.indexOf("500")<0)colDesc+=" Opening soon: first 500 plates free, max 1 free plate per wallet, then 0.0005 ETH.";
+ setAll("[data-col-desc]",colDesc);
  var minted=pickNum(c,["minted_inscriptions","minted","plates_minted"])||0;
- var supply=pick(c,["supply_plates","plates","supply"])||21000;
+ var supply=pickNum(c,["supply_plates","plates","supply"])||21000;
  setAll("[data-col-minted]",num(minted)+" / "+num(supply));
  setAll("[data-col-price]",eth(pick(c,["mint_price_eth","price_eth"])||0.0005));
  setAll("[data-col-floor]",pick(c,["floor_eth","floor"])==null?"No listings yet":eth(pick(c,["floor_eth","floor"])));
- setAll("[data-col-holders]",num(pick(c,["holders","holder_count"])||0));
+ setAll("[data-col-holders]",num(pickNum(c,["holders","holder_count"])||0));
  setAll("[data-col-state]",pick(c,["state","status"])||"Opening soon");
  var pct=supply?Math.min(100,(Number(minted)/Number(supply))*100):0;
  document.querySelectorAll("[data-col-progress]").forEach(function(b){b.style.width=pct+"%";});
  var epochBox=document.getElementById("epochLedger");
  if(epochBox){
-  var epochs=c.epochs||null;
+  var epochs=Array.isArray(c.epochs)?c.epochs:null;
   var roman=["I","II","III","IV","V","VI","VII"];
   var per=Math.floor(Number(supply)/7);
   epochBox.innerHTML=roman.map(function(r,i){
    var e=epochs&&epochs[i]?epochs[i]:{};
-   var eMinted=pick(e,["minted"])!=null?Number(pick(e,["minted"]))
+   var eMinted=pickNum(e,["minted"])!=null?pickNum(e,["minted"])
     :Math.max(0,Math.min(per,Number(minted)-i*per));
+   if(!isFinite(eMinted)||eMinted<0)eMinted=0;
    var ePct=per?Math.min(100,(eMinted/per)*100):0;
    return '<div class="epoch"><span class="rn">'+r+'</span>'
     +'<div><b>Epoch '+r+'</b><span>'+num(eMinted)+' / '+num(per)+' plates</span></div>'
@@ -559,11 +588,11 @@ document.addEventListener("DOMContentLoaded",function(){
   el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();setEpoch(Number(el.getAttribute("data-epoch")));}});
  });
  var chains={
-  base:{logo:"/img/base.png?v=13",alt:"Base logo",title:"Base, live now",text:"AGX20 plates, creator collections, wallet to wallet sales, and ledger verification all settle on Base in ETH. Opening soon status still holds mint until launch.",link:"/docs",cta:"Read docs"},
-  robinhood:{logo:"/img/robinhood.png?v=13",alt:"Robinhood Chain logo",title:"Robinhood Chain, next phase",text:"EVM inscription lane sits next in roadmap order. Support stays planned until payment and verification pass backend testing. No live claim yet.",link:"/docs",cta:"Read docs"},
-  solana:{logo:"/img/solana.png?v=13",alt:"Solana logo",title:"Solana, planned phase two",text:"Solana inscription lane follows Robinhood Chain. Support stays planned until backend payment and verification pass testing. No live claim yet.",link:"/docs",cta:"Read docs"},
-  bitcoin:{logo:"/img/bitcoin.png?v=13",alt:"Bitcoin logo",title:"Bitcoin Ordinals, premium planned",text:"Premium Ordinals collections and index close roadmap order. Support stays planned until inscription indexing and verification pass testing.",link:"/docs",cta:"Read docs"},
-  bnb:{logo:"/img/bnbchain.png?v=13",alt:"BNB Chain logo",title:"BNB Chain, Private Launch live",text:"Private Launch commit-reveal and BNB payment run live on BNB Chain, Chain ID 56, wallet to wallet with exact wei verification. Flap Pool Launch routing stays planned after audit and enablement.",link:"/private-launch",cta:"Open Private Launch"}
+  base:{logo:"/img/base.png?v=14",alt:"Base logo",title:"Base, ledger live, AGX20 held",text:"Base ledger and verification infrastructure run live on Chain ID 8453. AGX20 mint, listing and buying stay held while status reads Opening soon, so no AGX20 payment is accepted yet. Planned terms: first 500 plates free, max 1 free plate per wallet, then 0.0005 ETH.",link:"/docs",cta:"Read docs"},
+  robinhood:{logo:"/img/robinhood.png?v=14",alt:"Robinhood Chain logo",title:"Robinhood Chain, next phase",text:"EVM inscription lane sits next in roadmap order. Support stays planned until payment and verification pass backend testing. No live claim yet.",link:"/docs",cta:"Read docs"},
+  solana:{logo:"/img/solana.png?v=14",alt:"Solana logo",title:"Solana, planned phase two",text:"Solana inscription lane follows Robinhood Chain. Support stays planned until backend payment and verification pass testing. No live claim yet.",link:"/docs",cta:"Read docs"},
+  bitcoin:{logo:"/img/bitcoin.png?v=14",alt:"Bitcoin logo",title:"Bitcoin Ordinals, premium planned",text:"Premium Ordinals collections and index close roadmap order. Support stays planned until inscription indexing and verification pass testing.",link:"/docs",cta:"Read docs"},
+  bnb:{logo:"/img/bnbchain.png?v=14",alt:"BNB Chain logo",title:"BNB Chain, Private Launch live",text:"Private Launch commit-reveal and BNB payment run live on BNB Chain, Chain ID 56, wallet to wallet with exact wei verification. Flap Pool Launch routing stays planned after audit and enablement.",link:"/private-launch",cta:"Open Private Launch"}
  };
  document.querySelectorAll(".chain-card").forEach(function(card){
   card.addEventListener("click",function(){
@@ -593,14 +622,24 @@ document.addEventListener("DOMContentLoaded",function(){
    if(d.open)document.querySelectorAll(".faq details").forEach(function(o){if(o!==d)o.open=false;});
   });
  });
+ var revealEls=document.querySelectorAll(".reveal");
+ function revealInView(){
+  revealEls.forEach(function(el){
+   var r=el.getBoundingClientRect();
+   if(r.top<window.innerHeight*1.08&&r.bottom>0)el.classList.add("in");
+  });
+ }
  if("IntersectionObserver" in window){
   var io=new IntersectionObserver(function(es){
    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});
-  },{threshold:.12});
-  document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+  },{threshold:.04,rootMargin:"0px 0px 8% 0px"});
+  revealEls.forEach(function(el){io.observe(el);});
+  revealInView();
+  window.addEventListener("hashchange",function(){setTimeout(revealInView,60);});
  }else{
-  document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in");});
+  revealEls.forEach(function(el){el.classList.add("in");});
  }
+ /* Inline head fallback also reveals all after 3.5s if app script stalls. */
  /* count-up stats once API values land */
  document.querySelectorAll("[data-st]").forEach(function(el){
   var done=false;
@@ -650,7 +689,7 @@ async function loadPrivateListings(){
  try{
   var d=await api("/api/private/market/listings");
   var rows=d.listings||[];
-  box.innerHTML=rows.length?rows.map(function(l){return '<article class="card"><p class="kicker">'+esc(l.collection)+' · BNB Chain</p><h3>'+num(l.units)+' units</h3><p>'+esc(l.price_bnb)+' BNB per unit · total '+esc(l.total_bnb)+' BNB</p><p class="sub">Seller '+esc(l.seller)+' · fee 2.5%</p></article>';}).join("")
+  box.innerHTML=rows.length?rows.map(function(l){return '<article class="card"><p class="kicker">'+esc(pick(l,["collection","slug"])||"Private")+' · BNB Chain</p><h3>'+(num(pickNum(l,["units"]))||"·")+' units</h3><p>'+esc(pick(l,["price_bnb"])||"·")+' BNB per unit · total '+esc(pick(l,["total_bnb"])||"·")+' BNB</p><p class="sub">Seller '+esc(shortAddr(pick(l,["seller","wallet"]))) +' · fee 2.5% live</p></article>';}).join("")
    :'<div class="empty"><b>No private listings yet.</b>Revealed allocations can list through signed API flow in docs.</div>';
  }catch(e){box.innerHTML='<div class="empty"><b>Private market warming up.</b>Retry in a moment.</div>';}
 }
@@ -658,16 +697,21 @@ async function loadPrivate(){
  var box=document.getElementById("privateCollections"); if(!box)return;
  try{
   var d=await api("/api/private/collections?limit=50");
-  var cols=(d.collections||[]).filter(function(c){return c.slug.indexOf("test-private-")!==0;});
+  var cols=(Array.isArray(d.collections)?d.collections:[]).filter(function(c){var s=pick(c,["slug"]);return s&&s.indexOf("test-private-")!==0;});
   if(!cols.length){box.innerHTML='<div class="empty"><b>No public private launch yet.</b>Creator desk below opens a first registry entry. Test entries stay hidden from public view.</div>';return;}
   box.innerHTML=cols.map(function(c){
-   return '<article class="card"><p class="kicker">'+esc(c.phase.replace(/_/g," "))+' · BNB Chain</p><h3>'+esc(c.name)+'</h3><p>'+esc(c.ticker)+' · supply '+num(c.supply)+' · '+esc(c.price_bnb)+' BNB</p><p>Commitments '+num(c.commitments)+' · revealed '+num(c.revealed)+'</p><p class="sub">Reveal '+esc(when(c.reveal_at))+'</p></article>';
+   return '<article class="card"><p class="kicker">'+esc((pick(c,["phase","status"])||"Private").replace(/_/g," "))+' · BNB Chain</p><h3>'+esc(pick(c,["name"])||pick(c,["slug"])||"Private launch")+'</h3><p>'+esc(pick(c,["ticker"])||"")+' · supply '+(num(pickNum(c,["supply"]))||"·")+' · '+esc(pick(c,["price_bnb"])||"·")+' BNB</p><p>Commitments '+(num(pickNum(c,["commitments"]))||"0")+' · revealed '+(num(pickNum(c,["revealed"]))||"0")+'</p><p class="sub">Reveal '+esc(when(pick(c,["reveal_at"]))) +'</p></article>';
   }).join("");
  }catch(e){box.innerHTML='<div class="empty"><b>Registry warming up.</b>Retry in a moment.</div>';}
 }
 document.addEventListener("DOMContentLoaded",function(){
  loadPrivate(); loadPrivateListings();
- document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){if(navigator.clipboard)navigator.clipboard.writeText(b.getAttribute("data-copy"));b.textContent="Copied "+b.getAttribute("data-copy");});});
+ document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){
+   var v=b.getAttribute("data-copy")||"";var old=b.textContent;
+   function done(){b.textContent="Copied";setTimeout(function(){b.textContent=old;},1400);}
+   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(done).catch(done);
+   else done();
+  });});
  var connect=document.getElementById("privateConnect");
  if(connect)connect.addEventListener("click",async function(){
   var out=document.getElementById("privateCreateOut");
@@ -686,7 +730,7 @@ document.addEventListener("DOMContentLoaded",function(){
    var hash=await bnbPay(from,BNB_PLATFORM,"1000000000000000");
    document.getElementById("pc-fee-tx").value=hash;
    out.textContent="Creator fee sent: "+hash+" · wait 3 confirmations, then sign and publish.";
-  }catch(e){out.textContent="Creator fee payment failed: "+(e.message||e);}
+  }catch(e){out.textContent="Creator fee payment failed: "+errText(e);}
  });
  var form=document.getElementById("privateCreateForm");
  if(form)form.addEventListener("submit",async function(ev){
@@ -713,7 +757,7 @@ document.addEventListener("DOMContentLoaded",function(){
    var d=await api("/api/private/collections/create",{method:"POST",body:{creator:creator,name:name,ticker:ticker,slug:slug,supply:supply,price_bnb:priceNorm,commit_close_at:close.toISOString(),reveal_at:reveal.toISOString(),creator_fee_tx_hash:feeTx,message:message,signature:signature}});
    out.textContent=d.ok?("Private launch published: "+d.collection.slug+" · creator fee verified · commit window open."):(d.message||"Publication failed.");
    loadPrivate();
-  }catch(e){out.textContent="Signature or publication failed: "+(e.message||e);}
+  }catch(e){out.textContent="Signature or publication failed: "+errText(e);}
  });
  var agentForm=document.getElementById("privateCommitForm");
  async function privateAgent(reveal){
@@ -736,7 +780,7 @@ document.addEventListener("DOMContentLoaded",function(){
     out.textContent=d2.ok?("Commitment recorded: "+commitment+" · BNB payment verified · aggregate "+d2.aggregate_commitments+" · save salt for reveal."):(d2.message||"Commit failed.");
    }
    loadPrivate();
-  }catch(e){out.textContent="Request failed: "+(e.message||e);}
+  }catch(e){out.textContent="Request failed: "+errText(e);}
  }
  async function privateQuote(){
   var slug=document.getElementById("pa-collection").value.trim().toLowerCase();
@@ -749,7 +793,7 @@ document.addEventListener("DOMContentLoaded",function(){
   return d;
  }
  var quoteBtn=document.getElementById("privateQuoteBtn");
- if(quoteBtn)quoteBtn.addEventListener("click",function(){privateQuote().catch(function(e){document.getElementById("privateQuoteOut").textContent="Quote failed: "+(e.message||e);});});
+ if(quoteBtn)quoteBtn.addEventListener("click",function(){privateQuote().catch(function(e){document.getElementById("privateQuoteOut").textContent="Quote failed: "+errText(e);});});
  var payCommit=document.getElementById("privatePayCommit");
  if(payCommit)payCommit.addEventListener("click",async function(){
   var out=document.getElementById("privateAgentOut");
@@ -759,7 +803,7 @@ document.addEventListener("DOMContentLoaded",function(){
     var hash=await bnbPay(from,leg.to,leg.amount_wei);
     document.getElementById(leg.field==="platform_tx_hash"?"pa-platform-tx":"pa-creator-tx").value=hash;}
    out.textContent="Commit split sent. Wait 3 confirmations, then commit hash.";
-  }catch(e){out.textContent="Commit payment failed: "+(e.message||e);}
+  }catch(e){out.textContent="Commit payment failed: "+errText(e);}
  });
  var payReveal=document.getElementById("privatePayReveal");
  if(payReveal)payReveal.addEventListener("click",async function(){
@@ -769,7 +813,7 @@ document.addEventListener("DOMContentLoaded",function(){
    var hash=await bnbPay(from,BNB_PLATFORM,d.commit_payment.reveal_fee_wei);
    document.getElementById("pa-reveal-tx").value=hash;
    out.textContent="Reveal fee sent: "+hash+" · wait 3 confirmations, then reveal allocation.";
-  }catch(e){out.textContent="Reveal fee payment failed: "+(e.message||e);}
+  }catch(e){out.textContent="Reveal fee payment failed: "+errText(e);}
  });
  if(agentForm)agentForm.addEventListener("submit",function(ev){ev.preventDefault();privateAgent(false);});
  var revealBtn=document.getElementById("privateRevealBtn");
@@ -794,8 +838,8 @@ async function loadDesk(){
  var feat=document.getElementById("deskFeatures"); if(!feat)return;
  try{
   var d=await api("/api/desk/status");
-  feat.innerHTML=(d.features||[]).map(function(f,i){
-   return '<article class="private-card"><span class="pno">0'+(i+1)+'</span><h3>'+esc(f.name)+'</h3><p>'+esc(f.revenue)+'</p><p class="sub">Status: '+esc(String(f.status).replace(/_/g," "))+'</p></article>';
+  feat.innerHTML=(Array.isArray(d.features)?d.features:[]).map(function(f,i){
+   return '<article class="private-card"><span class="pno">0'+(i+1)+'</span><h3>'+esc(pick(f,["name","title"])||"Desk tool")+'</h3><p>'+esc(pick(f,["revenue","description"])||"Registry tool.")+'</p><p class="fee-label">Planned fee · not charged yet</p><p class="sub">Status: '+esc((pick(f,["status"])||"registry live").replace(/_/g," "))+'</p></article>';
   }).join("");
   var t=d.totals||{};
   document.getElementById("deskTotals").innerHTML='<p><span>Private orders</span><b>'+num(t.private_orders||0)+' · matched '+num(t.matched_orders||0)+'</b></p><p><span>Strategies and guards</span><b>'+num((t.strategies||0)+(t.floor_guards||0))+'</b></p><p><span>Profiles and services</span><b>'+num((t.profiles||0)+(t.services||0))+'</b></p><p><span>Payment and escrow</span><b>Planned, no funds accepted yet</b></p>';
@@ -803,18 +847,19 @@ async function loadDesk(){
  try{
   var o=await api("/api/orders");
   var box=document.getElementById("ordersBox");
-  box.textContent=(o.orders&&o.orders.length)?o.orders.map(function(x){return "#"+x.id+" "+x.collection_slug+" "+x.side+" "+x.status;}).join(" · "):"No public private orders yet. Commit a hash to open order tape.";
+  box.textContent=(Array.isArray(o.orders)&&o.orders.length)?o.orders.map(function(x){return "#"+(pick(x,["id"])||"·")+" "+(pick(x,["collection_slug","collection"])||"")+" "+(pick(x,["side"])||"")+" "+(pick(x,["status"])||"");}).join(" · "):"No public private orders yet. Commit a hash to open order tape.";
  }catch(e){}
  try{
   var ix=await api("/api/index");
-  document.getElementById("indexBox").innerHTML=(ix.index||[]).map(function(c){
-   return '<article class="card"><p class="kicker">'+esc(c.phase.replace(/_/g," "))+'</p><h3>'+esc(c.ticker)+'</h3><p>Holders '+num(c.holders)+' · floor '+(c.floor_eth?esc(c.floor_eth)+" ETH":"none yet")+' · volume '+esc(c.volume_eth)+' ETH</p><p>Mint velocity 24h '+num(c.mint_velocity_24h)+' · 7d '+num(c.mint_velocity_7d)+'</p><p class="sub">Risk: '+esc((c.risk_flags||[]).join(", ")||"none flagged")+'</p></article>';
+  document.getElementById("indexBox").innerHTML=(Array.isArray(ix.index)?ix.index:[]).map(function(c){
+   var flags=Array.isArray(c.risk_flags)?c.risk_flags.map(function(x){return scalar(x);}).filter(Boolean):[];
+   return '<article class="card"><p class="kicker">'+esc((pick(c,["phase","status"])||"Index").replace(/_/g," "))+'</p><h3>'+esc(pick(c,["ticker","slug"])||"Collection")+'</h3><p>Holders '+(num(pickNum(c,["holders"]))||"0")+' · floor '+(pick(c,["floor_eth"])?esc(pick(c,["floor_eth"]))+" ETH":"none yet")+' · volume '+esc(pick(c,["volume_eth"])||"0")+' ETH</p><p>Mint velocity 24h '+(num(pickNum(c,["mint_velocity_24h"]))||"0")+' · 7d '+(num(pickNum(c,["mint_velocity_7d"]))||"0")+'</p><p class="sub">Risk: '+esc(flags.join(", ")||"none flagged")+'</p></article>';
   }).join("")||'<div class="empty"><b>No index data yet.</b>Collections appear after registry reads succeed.</div>';
  }catch(e){}
  try{
   var sv=await api("/api/services");
-  document.getElementById("servicesBox").innerHTML=(sv.services&&sv.services.length)?sv.services.map(function(s){
-   return '<article class="card"><p class="kicker">'+esc(s.category)+' · service #'+s.id+'</p><h3>'+esc(s.title)+'</h3><p>'+esc(s.description||"")+'</p><p>'+esc(s.price_eth)+' ETH · provider '+esc(shortAddr(s.provider))+'</p></article>';
+  document.getElementById("servicesBox").innerHTML=(Array.isArray(sv.services)&&sv.services.length)?sv.services.map(function(s){
+   return '<article class="card"><p class="kicker">'+esc(pick(s,["category"])||"Service")+' · service #'+esc(pick(s,["id"])||"·")+'</p><h3>'+esc(pick(s,["title","name"])||"Agent service")+'</h3><p>'+esc(pick(s,["description"])||"")+'</p><p>'+esc(pick(s,["price_eth"])||"·")+' ETH · provider '+esc(shortAddr(pick(s,["provider","wallet"]))) +' · fee planned</p></article>';
   }).join(""):'<div class="empty"><b>No open agent services yet.</b>List a service below. Escrow stays planned.</div>';
  }catch(e){}
 }
@@ -835,7 +880,7 @@ document.addEventListener("DOMContentLoaded",function(){
     out.textContent=d2.ok?("Order commitment recorded #"+d2.order_id+" · save salt for reveal."):(d2.message||"Commit failed.");
    }
    loadDesk();
-  }catch(e){out.textContent="Request failed: "+(e.message||e);}
+  }catch(e){out.textContent="Request failed: "+errText(e);}
  }
  if(orderForm)orderForm.addEventListener("submit",function(ev){ev.preventDefault();orderAction(false);});
  var orb=document.getElementById("orderRevealBtn"); if(orb)orb.addEventListener("click",function(){orderAction(true);});
@@ -850,12 +895,12 @@ document.addEventListener("DOMContentLoaded",function(){
    if(d.ok){var evd=await api("/api/desk/strategies/"+d.strategy_id+"/evaluate");out.textContent="Strategy #"+d.strategy_id+" active · matches "+evd.match_count+" · confirm explicitly before payment.";}
    else out.textContent=d.message||"Strategy failed.";
    loadDesk();
-  }catch(e){out.textContent="Failed: "+(e.message||e);}});
+  }catch(e){out.textContent="Failed: "+errText(e);}});
  var af=document.getElementById("assistantForm");
  if(af)af.addEventListener("submit",async function(ev){ev.preventDefault();var out=document.getElementById("assistantOut");
   try{var d=await api("/api/assistant/launch",{method:"POST",body:{name:deskVal("as-name"),ticker:deskVal("as-ticker").toUpperCase(),audience:Number(deskVal("as-audience")),goal:deskVal("as-goal"),chain:deskVal("as-chain")}});
    var r=d.recommendation;out.textContent=d.ok?(r.ticker+" · "+num(r.supply_plates)+" plates · "+r.epochs+" epochs · pacing "+r.pacing_steps.join("/")+" · free "+num(r.free_plates)+" · price "+r.price_eth+" ETH · reveal window "+r.reveal_window_hours+"h. "+r.copy.headline):(d.message||"Assistant failed.");
-  }catch(e){out.textContent="Failed: "+(e.message||e);}});
+  }catch(e){out.textContent="Failed: "+errText(e);}});
  var gf=document.getElementById("guardForm");
  if(gf)gf.addEventListener("submit",async function(ev){ev.preventDefault();var out=document.getElementById("guardOut");
   try{var slug=deskVal("gd-slug").toLowerCase(),numv=Number(deskVal("gd-num")),min=deskNormEth(deskVal("gd-min")),target=deskNormEth(deskVal("gd-target"));
@@ -866,12 +911,12 @@ document.addEventListener("DOMContentLoaded",function(){
    if(d.ok){var evd=await api("/api/guard/"+d.guard_id+"/evaluate");out.textContent="Guard #"+d.guard_id+" active · floor "+(evd.floor_eth?evd.floor_eth+" ETH":"none yet")+" · "+evd.suggestion;}
    else out.textContent=d.message||"Guard failed.";
    loadDesk();
-  }catch(e){out.textContent="Failed: "+(e.message||e);}});
+  }catch(e){out.textContent="Failed: "+errText(e);}});
  var rf=document.getElementById("repForm");
  if(rf)rf.addEventListener("submit",async function(ev){ev.preventDefault();var out=document.getElementById("repOut");
   try{var d=await api("/api/reputation/"+deskVal("rep-wallet").toLowerCase());
    out.textContent=d.ok?("Score "+d.score+"/100 · minted "+d.activity.minted+" · owned "+d.activity.owned+" · sales "+d.activity.sales+" · reveals "+d.activity.private_reveals+" · matched orders "+d.activity.orders_matched):(d.message||"Reputation failed.");
-  }catch(e){out.textContent="Failed: "+(e.message||e);}});
+  }catch(e){out.textContent="Failed: "+errText(e);}});
  var pf=document.getElementById("profileForm");
  if(pf)pf.addEventListener("submit",async function(ev){ev.preventDefault();var out=document.getElementById("profileOut");
   try{var name=deskVal("pf-name"),wallet=await deskWallet("pf-wallet");
@@ -879,7 +924,7 @@ document.addEventListener("DOMContentLoaded",function(){
    var signed=await deskSigned("pf-wallet",message);
    var d=await api("/api/reputation/profile",{method:"POST",body:{wallet:wallet,name:name,bio:deskVal("pf-bio"),message:message,signature:signed.signature}});
    out.textContent=d.ok?("Profile saved for "+name+". Featured placement stays planned."):(d.message||"Profile failed.");loadDesk();
-  }catch(e){out.textContent="Failed: "+(e.message||e);}});
+  }catch(e){out.textContent="Failed: "+errText(e);}});
  var svf=document.getElementById("serviceForm");
  if(svf)svf.addEventListener("submit",async function(ev){ev.preventDefault();var out=document.getElementById("serviceOut");
   try{var title=deskVal("sv-title"),cat=deskVal("sv-cat").toLowerCase(),price=deskNormEth(deskVal("sv-price"));
@@ -888,7 +933,7 @@ document.addEventListener("DOMContentLoaded",function(){
    var signed=await deskSigned("sv-wallet",message);
    var d=await api("/api/services",{method:"POST",body:{provider:wallet,title:title,category:cat,description:deskVal("sv-desc"),price_eth:price,message:message,signature:signed.signature}});
    out.textContent=d.ok?("Service listed #"+d.service_id+" · escrow planned."):(d.message||"Service failed.");loadDesk();
-  }catch(e){out.textContent="Failed: "+(e.message||e);}});
+  }catch(e){out.textContent="Failed: "+errText(e);}});
  var sof=document.getElementById("serviceOrderForm");
  if(sof)sof.addEventListener("submit",async function(ev){ev.preventDefault();var out=document.getElementById("serviceOrderOut");
   try{var id=Number(deskVal("so-id")),wallet=await deskWallet("so-wallet");
@@ -896,5 +941,5 @@ document.addEventListener("DOMContentLoaded",function(){
    var signed=await deskSigned("so-wallet",message);
    var d=await api("/api/services/order",{method:"POST",body:{service_id:id,buyer:wallet,brief:deskVal("so-brief"),message:message,signature:signed.signature}});
    out.textContent=d.ok?("Order intent recorded #"+d.order_id+" · escrow planned, no funds moved."):(d.message||"Order failed.");loadDesk();
-  }catch(e){out.textContent="Failed: "+(e.message||e);}});
+  }catch(e){out.textContent="Failed: "+errText(e);}});
 });

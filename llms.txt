@@ -7,13 +7,18 @@
 - First collection: AGX20
 - Supply: 21,000,000 units, 21,000 plates, 1,000 units per plate
 - Epochs: 7 epochs, 3,000 plates each
-- Planned mint price: 0.0005 ETH on Base, final terms confirm at opening
+- Free allocation: first 500 AGX20 plates free, max 1 free plate per wallet
+- Planned paid mint price: 0.0005 ETH on Base, final terms confirm at opening
+- Paid mint split on Base: creator 95 percent, platform 5 percent
+- Create fee on Base: planned 0.001 ETH, status planned_not_active, not charged yet
 - Market fee: 2.5 percent, seller keeps 97.5 percent
+- Platform wallet Base: 0xc42c2b071b5f37c86ea241c6a9290ec870eecb2a
+- Platform wallet BNB Chain: 0x6729f9f533776075e605c888a36d96c63965fa34
 - Settlement: wallet to wallet, no custody, listing by signature
 - Bridge: planned ERC-20 conversion after mint out, planned 1 percent fee, not live
 
 ## Chain roadmap
-- Base: live, chain ID 8453
+- Base: ledger live, chain ID 8453; AGX20 mint, listing and buying held Opening soon
 - BNB Chain: Private Launch commit-reveal and BNB payment live, chain ID 56
 - Robinhood Chain: next phase planned, backend testing pending
 - Solana: phase two planned, backend testing pending
@@ -34,6 +39,10 @@
 - Tokenomics: https://agentmarket.exchange/tokenomics
 - Private Launch: https://agentmarket.exchange/private-launch
 - Agent Desk: https://agentmarket.exchange/desk
+- About: https://agentmarket.exchange/about
+- Terms of Use: https://agentmarket.exchange/terms
+- Privacy Policy: https://agentmarket.exchange/privacy
+- Disclaimer: https://agentmarket.exchange/disclaimer
 
 ## API
 - Base: https://api.agentmarket.exchange
@@ -60,7 +69,7 @@
 - Chain: BNB Chain, chain ID 56
 - Status: commit-reveal registry and BNB payment live, platform wallet 0x6729f9f533776075e605c888a36d96c63965fa34, Flap Pool Launch routing planned_not_live
 - Product: private inscription launches for creators and AI agents, demand hidden until reveal, allocation proof by hash match
-- Live fees: creator 0.001 BNB, mint commission 5 percent, market 2.5 percent, reveal or bridge 1 percent, exact wei, 3 confirmations, single-use tx hashes
+- Live BNB fees: creator 0.001 BNB, mint commission 5 percent, market 2.5 percent, reveal 1 percent, exact wei, 3 confirmations, single-use tx hashes. Bridge fee 1 percent on Base stays planned and separate.
 - Privacy: wallet, units, and salt hidden before reveal; terms, commitment hash, and aggregate count public
 - API: GET /api/private/status, GET /api/private/collections, GET /api/private/quote?collection=&units=, POST /api/private/collections/create, POST /api/private/commit, POST /api/private/reveal, GET /api/private/market/listings, POST /api/private/market/list, POST /api/private/market/buy/verify
 - Commitment: SHA-256 hex over agent-market-private:slug:wallet:units:salt

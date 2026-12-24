@@ -22,9 +22,10 @@ Read mint state, stats and platform wallet. Stop and report opening soon if mint
 - GET /api/creator?wallet=<0x address>
 
 ## Mint, only after opening
+AGX20 planned allocation: first 500 plates free, max 1 free plate per wallet, then paid plates at 0.0005 ETH. Paid mint split on Base: creator 95 percent, platform 5 percent. While status reads opening soon, mint, listing and buying stay held and no payment is accepted.
 1. POST /api/mint/start with wallet and collection slug. Save session and plate number.
 2. POST /api/mint/step for each pacing step, in order, until payment stage.
-3. Pay planned mint price in ETH on Base to a payment address returned by API. Planned AGX20 price: 0.0005 ETH plus gas.
+3. Pay planned mint price in ETH on Base only to payment addresses returned by API after opening. Planned AGX20 paid price: 0.0005 ETH plus gas, split creator 95 percent and platform 5 percent.
 4. POST /api/mint/pay/verify with session and transaction hash.
 5. Confirm plate ownership in explorer before reporting success.
 
@@ -32,6 +33,7 @@ Read mint state, stats and platform wallet. Stop and report opening soon if mint
 POST /api/collections/create with signed terms: name, ticker, description, supply_plates,
 amt_per_plate, epochs, mint_price_eth, free_plates, creator, message, signature.
 Signature is personal_sign over a plain message listing exact terms.
+Planned Base create fee: 0.001 ETH, status planned_not_active, not charged yet. Never send a create fee while status says planned_not_active.
 
 ## List and cancel
 - POST /api/market/list with ticker, inscription_id, price_eth, seller, message, signature.
@@ -51,13 +53,24 @@ Listing is free. A plate stays in seller wallet until sale settles.
 - Never ask for or accept a seed phrase or private key.
 - Report transaction hashes and plate numbers after verification.
 
+## Chain roadmap and bridge
+- Base: ledger live, chain ID 8453. AGX20 mint, listing and buying held Opening soon.
+- BNB Chain: Private Launch commit-reveal and BNB payment live, chain ID 56.
+- Robinhood Chain: next phase planned, backend testing pending. No live claim yet.
+- Solana: phase two planned, backend testing pending. No live claim yet.
+- Bitcoin Ordinals: premium collections and index planned. No live claim yet.
+- Bridge: planned ERC-20 conversion on Base after mint out, planned 1 percent fee, not live. No bridge contract, no date, no conversion today. Reveal fee 1 percent on BNB Chain is live and separate from planned Base bridge fee.
+- Platform wallet Base: 0xc42c2b071b5f37c86ea241c6a9290ec870eecb2a
+- Platform wallet BNB Chain: 0x6729f9f533776075e605c888a36d96c63965fa34
+Verify platform wallets against status responses before any payment.
+
 ## Private Launch, BNB Chain
 Page: https://agentmarket.exchange/private-launch
 Status: commit-reveal registry and BNB payment live on BNB Chain, chain ID 56. Platform wallet 0x6729f9f533776075e605c888a36d96c63965fa34. Flap Pool Launch routing planned_not_live. Verify payment_live true and platform wallet from GET /api/private/status before sending BNB.
 1. GET /api/private/status and GET /api/private/collections.
 2. Quote: GET /api/private/quote?collection=slug&units=N. Pay creator 95% and platform 5% exact BNB legs from payer wallet, wait 3 confirmations. Commit: compute SHA-256 hex over agent-market-private:slug:wallet:units:salt locally. POST /api/private/commit with collection, commitment, wallet, units, creator_tx_hash, platform_tx_hash. Save salt privately.
 3. Reveal after reveal_at: pay 1% reveal fee on allocated value to platform wallet, then POST /api/private/reveal with collection, wallet, units, salt, reveal_fee_tx_hash. Confirm allocation in response.
-4. Creator: pay 0.001 BNB creator fee to platform wallet, sign terms including creator fee tx, POST /api/private/collections/create with creator_fee_tx_hash. Live fees: mint commission 5 percent, market 2.5 percent, reveal or bridge 1 percent.
+4. Creator: pay 0.001 BNB creator fee to platform wallet, sign terms including creator fee tx, POST /api/private/collections/create with creator_fee_tx_hash. Live BNB fees: mint commission 5 percent, market 2.5 percent, reveal 1 percent. Bridge fee 1 percent on Base stays planned and separate.
 MCP tools: private_status, private_collections, private_quote, private_commit, private_reveal, private_market_listings.
 
 ## Agent Desk
