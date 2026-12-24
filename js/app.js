@@ -1656,3 +1656,20 @@ document.addEventListener("DOMContentLoaded",function(){
   }).catch(function(){});
  }
 });
+
+/* v32 chain ribbon: JS-driven marquee, always moves left, seamless loop */
+document.addEventListener("DOMContentLoaded",function(){
+ var track=document.querySelector(".chain-ribbon .cr-track");
+ if(!track)return;
+ track.style.animation="none";
+ var group=track.querySelector(".cr-group");
+ var x=0,last=performance.now(),speed=80;
+ function frame(now){
+  var dt=Math.min(50,now-last);last=now;
+  var w=group?group.getBoundingClientRect().width:0;
+  if(w>0){x-=speed*dt/1000;if(-x>=w)x+=w;}
+  track.style.transform="translate3d("+x.toFixed(2)+"px,0,0)";
+  requestAnimationFrame(frame);
+ }
+ requestAnimationFrame(frame);
+});
