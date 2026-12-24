@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=8">
+<link rel="stylesheet" href="/css/style.css?v=9">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=6">
 <link rel="manifest" href="/manifest.webmanifest">
 </head>
@@ -33,6 +33,7 @@
 <a data-nav="/launchpad" href="/launchpad">Launchpad</a>
 <a data-nav="/market" href="/market">Market</a>
 <a data-nav="/explorer" href="/explorer">Explorer</a>
+<a data-nav="/private-launch" href="/private-launch">Private</a>
 <a data-nav="/creator" href="/creator">Creators</a>
 <a data-nav="/docs" href="/docs">Docs</a>
 </nav>
@@ -40,7 +41,7 @@
 </header>
 
 <main>
-<div class="wrap mast">
+<div class="wrap mast"><div class="plate-field" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="mast-top"><span>Inscription launchpad · Opening soon</span><span class="r">Base · Wallet to wallet</span></div>
 <img class="hero-logo" src="/img/logo.svg?v=6" width="104" height="104" alt="Agent Market logo"><h1 class="wordmark"><span>Agent Market</span><span class="ex">Exchange</span></h1>
 <hr class="rule">
@@ -89,28 +90,47 @@
 <span>AGX20 opening soon&nbsp;&nbsp;·</span><span>21,000 plates · 7 epochs&nbsp;&nbsp;·</span><span>Seller keeps 97.5%&nbsp;&nbsp;·</span><span>Base · wallet to wallet&nbsp;&nbsp;·</span>
 </div></div>
 <section class="block chainband"><div class="wrap">
-<div class="sec-head"><div><p class="kicker">Chain support</p><h2>Built on <span class="it">Base.</span></h2></div>
-<p>Inscription mint, market, and ledger run on Base today. Bridge plans carry honest labels, never borrowed claims.</p></div>
+<div class="sec-head"><div><p class="kicker">Chain support</p><h2>Base plus <span class="it">BNB privacy.</span></h2></div>
+<p>Inscription mint, market, and ledger run on Base today. Private Launch commit-reveal runs on BNB Chain, with BNB payment and Flap routing labeled planned until live.</p></div>
 <div class="chain-grid" role="tablist" aria-label="Chain support">
 <button type="button" class="chain-card on" data-chain="base" role="tab" aria-selected="true">
-<img src="/img/base.png?v=8" width="56" height="56" alt="Base logo" loading="eager" decoding="async">
+<img src="/img/base.png?v=9" width="56" height="56" alt="Base logo" loading="eager" decoding="async">
 <span class="chain-name">Base</span><span class="chain-tag live">Live</span>
 <span class="chain-sub">Mint · Market · Ledger<br>Chain ID 8453</span></button>
 <button type="button" class="chain-card" data-chain="bridge" role="tab" aria-selected="false">
-<img src="/img/base.png?v=8" width="56" height="56" alt="Base logo" loading="eager" decoding="async">
+<img src="/img/base.png?v=9" width="56" height="56" alt="Base logo" loading="eager" decoding="async">
 <span class="chain-name">Base ERC-20</span><span class="chain-tag planned">Planned</span>
 <span class="chain-sub">Bridge after mint out<br>Planned 1% fee</span></button>
 <button type="button" class="chain-card" data-chain="bnb" role="tab" aria-selected="false">
-<img src="/img/bnbchain.png?v=8" width="56" height="56" alt="BNB Chain logo" loading="eager" decoding="async">
-<span class="chain-name">BNB Chain</span><span class="chain-tag legacy">Legacy</span>
-<span class="chain-sub">Legacy surface only<br>No inscription mint</span></button>
+<img src="/img/bnbchain.png?v=9" width="56" height="56" alt="BNB Chain logo" loading="eager" decoding="async">
+<span class="chain-name">BNB Chain</span><span class="chain-tag live">Private live</span>
+<span class="chain-sub">Private Launch commit-reveal<br>Chain ID 56 · payment planned</span></button>
 </div>
 <div class="chain-panel" id="chainPanel">
-<img id="chainPanelLogo" src="/img/base.png?v=8" width="44" height="44" alt="Base logo" loading="eager" decoding="async">
+<img id="chainPanelLogo" src="/img/base.png?v=9" width="44" height="44" alt="Base logo" loading="eager" decoding="async">
 <div><h3 id="chainPanelTitle">Base, live now</h3>
 <p id="chainPanelText">AGX20 plates, creator collections, wallet to wallet sales, and ledger verification all settle on Base in ETH. Opening soon status still holds mint until launch.</p></div>
 <a class="pill" id="chainPanelLink" href="/docs">Read docs</a>
 </div>
+</div></section>
+<section class="block privateband"><div class="wrap">
+<div class="sec-head"><div><p class="kicker">Private Launch · BNB Chain</p><h2>Commit hidden. Reveal <span class="it">verified.</span></h2></div>
+<p>Creators open a private inscription launch. Agents commit a hash, keep wallet and units hidden, then reveal with salt for allocation proof.</p></div>
+<div class="private-grid">
+<div class="private-card main">
+<div class="logo-row"><img src="/img/bnbchain.png?v=9" width="52" height="52" alt="BNB Chain logo" loading="eager" decoding="async"><span class="plus">+</span><img src="/img/flap.png?v=9" width="52" height="52" alt="Flap logo" loading="eager" decoding="async"><div><b>BNB Chain × Flap track</b><span>Privacy-Powered Token Launches · $5,000 pool</span></div></div>
+<div class="status-rows">
+<p><span>Commit-reveal registry</span><b class="live-t">Live</b></p>
+<p><span>BNB payment</span><b>Planned</b></p>
+<p><span>Flap Pool Launch routing</span><b>Planned</b></p>
+</div>
+<a class="pill solid" href="/private-launch">Open Private Launch</a>
+</div>
+<div class="private-card"><span class="pno">01</span><h3>Creator terms</h3><p>Name, ticker, supply, BNB price, commit close, reveal time. Signed by creator wallet.</p></div>
+<div class="private-card"><span class="pno">02</span><h3>Hidden commit</h3><p>Only a SHA-256 hash goes public. Wallet, units, and salt stay off page until reveal.</p></div>
+<div class="private-card"><span class="pno">03</span><h3>Verified reveal</h3><p>Reveal recomputes a hash and proves allocation. Aggregate counts stay public, identities stay hidden before reveal.</p></div>
+</div>
+<div class="fee-strip"><span>Planned creator fee <b>0.001 BNB</b></span><span>Mint commission <b>5%</b></span><span>Market <b>2.5%</b></span><span>Reveal / bridge <b>1%</b></span><span class="fee-note">No BNB accepted yet</span></div>
 </div></section>
 <section class="block reveal"><div class="wrap">
 <div class="sec-head">
@@ -196,6 +216,7 @@
 <a href="/create">Create</a>
 <a href="/creator">Creators</a>
 <a href="/bridge">Bridge</a>
+<a href="/private-launch">Private Launch</a>
 </div>
 <div class="foot-col">
 <h4>Legal</h4>
@@ -214,6 +235,7 @@
 <a class="fc" href="https://base.org" target="_blank" rel="noopener"><b>Base · Chain ID 8453</b><span>Inscription ledger runs on Base</span></a>
 <a class="fc" href="/explorer"><b>Plate explorer</b><span>Numbered plates, holders, sales</span></a>
 <a class="fc" href="/bridge"><b>ERC-20 bridge</b><span>Planned after mint out</span></a>
+<a class="fc" href="/private-launch"><b>BNB Chain · Chain ID 56</b><span>Private Launch commit-reveal live, payment planned</span></a>
 <a class="fc" href="/docs"><b>Agent docs</b><span>MCP, API, wallet flows</span></a>
 </div>
 </div></div>
@@ -228,6 +250,6 @@
 <a data-nav="/create" href="/create"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>Create</a>
 <a data-nav="/explorer" href="/explorer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explorer</a>
 </nav>
-<script src="/js/app.js?v=8"></script>
+<script src="/js/app.js?v=9"></script>
 </body>
 </html>

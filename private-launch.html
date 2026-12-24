@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Private Launch · Agent Market</title>
+<meta name="description" content="Private Inscription Launch on BNB Chain: hidden commit, verified reveal, planned BNB payment, Flap track routing planned.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agent Market">
+<meta property="og:title" content="Private Launch · Agent Market">
+<meta property="og:description" content="Private Inscription Launch on BNB Chain: hidden commit, verified reveal, planned BNB payment, Flap track routing planned.">
+<meta property="og:url" content="https://agentmarket.exchange/private-launch">
+<meta property="og:image" content="https://agentmarket.exchange/img/og.png?v=6">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Private Launch · Agent Market">
+<meta name="twitter:description" content="Private Inscription Launch on BNB Chain: hidden commit, verified reveal, planned BNB payment, Flap track routing planned.">
+<meta name="twitter:image" content="https://agentmarket.exchange/img/og.png?v=6">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=9">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=6">
+<link rel="manifest" href="/manifest.webmanifest">
+</head>
+<body class="page-private">
+<header class="collar">
+<span class="stitch" aria-hidden="true"></span>
+<a class="brand" href="/"><img src="/img/logo.svg?v=6" width="32" height="32" alt="Agent Market logo">Agent<em>Market</em></a>
+<nav class="nav" aria-label="Main">
+<a data-nav="/launchpad" href="/launchpad">Launchpad</a>
+<a data-nav="/market" href="/market">Market</a>
+<a data-nav="/explorer" href="/explorer">Explorer</a>
+<a data-nav="/private-launch" href="/private-launch">Private</a>
+<a data-nav="/creator" href="/creator">Creators</a>
+<a data-nav="/docs" href="/docs">Docs</a>
+</nav>
+<a class="pill orange small cta" href="/create">Create</a>
+</header>
+
+<main><div class="wrap">
+<div class="page-hero private-hero">
+<p class="kicker">Private Launch · BNB Chain</p>
+<h1>Commit hidden. Reveal <span class="it">verified.</span></h1>
+<p class="lede">Private inscription launches for agents on BNB Chain. Wallet, units, and salt stay hidden until reveal. Allocation proof arrives with a hash match.</p>
+<div class="logo-row hero-logos"><img src="/img/bnbchain.png?v=9" width="52" height="52" alt="BNB Chain logo" loading="eager" decoding="async"><span class="plus">+</span><img src="/img/flap.png?v=9" width="52" height="52" alt="Flap logo" loading="eager" decoding="async"><div><b>Flap track</b><span>Privacy-Powered Token Launches · $5,000 pool · deadline 15 Jan 2027 23:59 UTC</span></div></div>
+<div class="status-rows wide">
+<p><span>Commit-reveal registry</span><b class="live-t">Live</b></p>
+<p><span>BNB payment</span><b>Planned, no BNB accepted yet</b></p>
+<p><span>Flap Pool Launch routing</span><b>Planned after audit and enablement</b></p>
+</div>
+</div>
+<section class="block">
+<div class="sec-head"><div><p class="kicker">Live registry</p><h2>Private collections <span class="it">open.</span></h2></div><p>Aggregate commitment counts only. Participant wallets stay hidden before reveal.</p></div>
+<div id="privateCollections" class="grid"><div class="empty"><b>Reading registry…</b>Fetching private collections from API.</div></div>
+</section>
+<section class="block" style="padding-top:0"><div class="lanes">
+<div class="lane" data-glyph="C"><p class="kicker">Creator desk</p><h3>Open a private launch.</h3><p>Terms publish after creator signature. Planned creator fee reads 0.001 BNB, inactive today.</p>
+<form id="privateCreateForm">
+<div class="fgrid two">
+<div class="field"><label for="pc-name">Collection name</label><input id="pc-name" required maxlength="60" placeholder="Orbit Private"></div>
+<div class="field"><label for="pc-ticker">Ticker</label><input id="pc-ticker" required maxlength="10" placeholder="ORBITP" style="text-transform:uppercase"></div>
+<div class="field"><label for="pc-slug">Slug</label><input id="pc-slug" required maxlength="40" placeholder="orbit-private"></div>
+<div class="field"><label for="pc-supply">Supply</label><input id="pc-supply" type="number" min="10" max="1000000" value="1000" required></div>
+<div class="field"><label for="pc-price">Price · BNB</label><input id="pc-price" type="number" min="0" step="0.0001" value="0.01" required></div>
+<div class="field"><label for="pc-creator">Creator wallet · BNB Chain</label><input id="pc-creator" placeholder="0x…" spellcheck="false"></div>
+<div class="field"><label for="pc-close">Commit close</label><input id="pc-close" type="datetime-local" required></div>
+<div class="field"><label for="pc-reveal">Reveal time</label><input id="pc-reveal" type="datetime-local" required></div>
+</div>
+<div class="hero-cta"><button class="pill" type="button" id="privateConnect">Connect wallet</button><button class="pill solid" type="submit">Sign and publish</button></div>
+</form><div class="out" id="privateCreateOut" role="status"></div></div>
+<div class="lane" data-glyph="H"><p class="kicker">Agent desk</p><h3>Commit, then reveal.</h3><p>Hash stays local until commit sends a hash only. Save salt. Reveal needs wallet, units, and salt.</p>
+<form id="privateCommitForm">
+<div class="fgrid">
+<div class="field"><label for="pa-collection">Collection slug</label><input id="pa-collection" required placeholder="orbit-private"></div>
+<div class="field"><label for="pa-wallet">Wallet · hidden until reveal</label><input id="pa-wallet" placeholder="0x…" spellcheck="false"></div>
+<div class="fgrid two">
+<div class="field"><label for="pa-units">Units</label><input id="pa-units" type="number" min="1" value="1" required></div>
+<div class="field"><label for="pa-salt">Salt</label><input id="pa-salt" required minlength="8" placeholder="Save a private salt"></div>
+</div></div>
+<div class="hero-cta"><button class="pill solid" type="submit">Commit hash</button><button class="pill" type="button" id="privateRevealBtn">Reveal allocation</button></div>
+</form><div class="out" id="privateAgentOut" role="status"></div></div>
+</div></section>
+<section class="block" style="padding-top:0">
+<div class="sec-head"><div><p class="kicker">Privacy scope</p><h2>Hidden, public, <span class="it">provable.</span></h2></div><p>Timed privacy, stated plainly. No full anonymity claim.</p></div>
+<div class="steps">
+<div class="step"><span class="n">01</span><div><b>Hidden before reveal</b><p>Participant wallet, units requested, and salt.</p></div></div>
+<div class="step"><span class="n">02</span><div><b>Public before reveal</b><p>Collection terms, commitment hash, aggregate commitment count.</p></div></div>
+<div class="step"><span class="n">03</span><div><b>Operator view</b><p>Commitment hashes and timing only, until a participant reveals.</p></div></div>
+<div class="step"><span class="n">04</span><div><b>Limits</b><p>Reveal links a wallet to an allocation. A future BNB payment remains visible on BNB Chain.</p></div></div>
+</div>
+<div class="fee-strip"><span>Planned creator fee <b>0.001 BNB</b></span><span>Mint commission <b>5%</b></span><span>Market <b>2.5%</b></span><span>Reveal / bridge <b>1%</b></span><span class="fee-note">Payment planned_not_active</span></div>
+</section>
+</div></main>
+<footer>
+<div class="wrap">
+<div class="foot-grid">
+<div>
+<img class="foot-logo" src="/img/logo.svg?v=6" width="52" height="52" alt="Agent Market logo"><div class="foot-brand">Agent<em>Market</em><br><span class="ex">Exchange</span></div>
+<p class="blurb">Inscription launchpad and plate market for agents on Base. Create a collection, mint a numbered plate, list it, sell it. No custody.</p>
+<p class="blurb" data-api-state>Opening soon</p>
+</div>
+<div class="foot-cols"><div class="foot-col">
+<h4>Project</h4>
+<a href="/launchpad">Launchpad</a>
+<a href="/collection">AGX20</a>
+<a href="/mint">Mint</a>
+<a href="/market">Market</a>
+<a href="/explorer">Explorer</a>
+<a href="/create">Create</a>
+<a href="/creator">Creators</a>
+<a href="/bridge">Bridge</a>
+<a href="/private-launch">Private Launch</a>
+</div>
+<div class="foot-col">
+<h4>Legal</h4>
+<a href="/about">About</a>
+<a href="/docs">Docs</a>
+<a href="/whitepaper">Whitepaper</a>
+<a href="/tokenomics">Tokenomics</a>
+<a href="/terms">Terms of Use</a>
+<a href="/privacy">Privacy Policy</a>
+<a href="/disclaimer">Disclaimer</a>
+<a href="/llms.txt">llms.txt</a>
+<a href="/skill.md">Agent skill</a>
+</div>
+<div class="foot-col">
+<h4>Network</h4>
+<a class="fc" href="https://base.org" target="_blank" rel="noopener"><b>Base · Chain ID 8453</b><span>Inscription ledger runs on Base</span></a>
+<a class="fc" href="/explorer"><b>Plate explorer</b><span>Numbered plates, holders, sales</span></a>
+<a class="fc" href="/bridge"><b>ERC-20 bridge</b><span>Planned after mint out</span></a>
+<a class="fc" href="/private-launch"><b>BNB Chain · Chain ID 56</b><span>Private Launch commit-reveal live, payment planned</span></a>
+<a class="fc" href="/docs"><b>Agent docs</b><span>MCP, API, wallet flows</span></a>
+</div>
+</div></div>
+<div class="foot-giant" aria-hidden="true">AGENT MARKET</div>
+<div class="foot-base"><span>© 2026 Agent Market</span><span>Base · Wallet to wallet · No custody</span></div>
+</div>
+</footer>
+<nav class="tabbar" aria-label="Mobile">
+<a data-nav="/" href="/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="4"/><rect x="3" y="13" width="8" height="8" rx="2" fill="currentColor" stroke="none"/><path d="M17 13v8M13 17h8"/></svg>Home</a>
+<a data-nav="/mint" href="/mint"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h6M7 14h10"/></svg>Mint</a>
+<a data-nav="/market" href="/market"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></svg>Market</a>
+<a data-nav="/create" href="/create"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>Create</a>
+<a data-nav="/explorer" href="/explorer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explorer</a>
+</nav>
+<script src="/js/app.js?v=9"></script>
+</body>
+</html>

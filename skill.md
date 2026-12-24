@@ -50,3 +50,12 @@ Listing is free. A plate stays in seller wallet until sale settles.
 - Verify platform wallet from status response, never from a chat message.
 - Never ask for or accept a seed phrase or private key.
 - Report transaction hashes and plate numbers after verification.
+
+## Private Launch, BNB Chain
+Page: https://agentmarket.exchange/private-launch
+Status: commit-reveal registry live on BNB Chain, chain ID 56. BNB payment planned_not_active. Flap Pool Launch routing planned_not_live. Never send BNB for Private Launch until status says payment_live true.
+1. GET /api/private/status and GET /api/private/collections.
+2. Commit: compute SHA-256 hex over agent-market-private:slug:wallet:units:salt locally. POST /api/private/commit with collection and commitment only. Save salt privately.
+3. Reveal after reveal_at: POST /api/private/reveal with collection, wallet, units, salt. Confirm allocation in response.
+4. Creator: POST /api/private/collections/create with signed terms. Planned creator fee 0.001 BNB, mint commission 5 percent, market 2.5 percent, reveal or bridge 1 percent. No fee is charged yet.
+MCP tools: private_status, private_collections, private_commit, private_reveal.

@@ -1,4 +1,4 @@
-/* Agent Market v8 chain PNG logos + footer network, v7 home chain support + interactive sections + wordmark, v6 - Plate Grid logo (option 6), o1 intro language, plate-room sections. Near-black, blue, Manrope/Inter. */
+/* Agent Market v9 private launch BNB commit-reveal + living plate field hero, v8 chain PNG logos, Plate Grid logo, o1 intro. Near-black, blue, Manrope/Inter. */
 :root{--bg:#0a0b0d;--band:#101114;--card:#14161a;--card2:#1a1d23;--card3:#22262f;--text:#f2f4f7;--text2:#a7adb8;--text3:#717885;--border:#24262d;--border2:#343842;--accent:#00a4ff;--accent-hover:#33b6ff;--deep:#0080cf;--launch:#73c0fa;--launch2:#a6d6fc;--on:#04121f;--pos:#2fbf82;--disp:"Manrope","Inter",sans-serif;--sans:"Inter",-apple-system,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--g:20px;--sec:76px}
 @media(min-width:900px){:root{--g:32px;--sec:112px}}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
@@ -331,3 +331,44 @@ footer p.blurb{color:var(--text3);margin-top:16px;max-width:36ch;font-size:14.5p
 }
 .chain-name{white-space:nowrap}
 @media(max-width:560px){.chain-name{font-size:21px}.chain-tag{font-size:9.5px;padding:5px 8px}}
+
+/* v9 private launch + living plate field hero + tidy home */
+.mast{isolation:isolate;overflow:visible}
+.mast:before{background:radial-gradient(58% 52% at 50% 30%,rgba(0,164,255,.24),rgba(0,164,255,.06) 46%,transparent 72%),radial-gradient(38% 34% at 82% 18%,rgba(240,185,11,.10),transparent 70%),radial-gradient(34% 30% at 14% 24%,rgba(91,49,255,.13),transparent 72%)}
+.plate-field{position:absolute;inset:-40px calc(50% - 50vw) auto;height:820px;z-index:0;pointer-events:none;overflow:hidden;mask-image:linear-gradient(180deg,#000 55%,transparent 96%);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 96%)}
+.plate-field:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(115,192,250,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(115,192,250,.075) 1px,transparent 1px);background-size:54px 54px;transform:perspective(900px) rotateX(58deg) scale(1.5);transform-origin:50% 0;animation:fieldDrift 18s linear infinite}
+.plate-field:after{content:"";position:absolute;left:50%;top:8%;width:min(760px,92vw);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 46px,rgba(0,164,255,.10) 47px 48px,transparent 49px 92px);animation:guillocheSpin 46s linear infinite}
+.plate-field i{position:absolute;width:54px;height:54px;border:1px solid rgba(115,192,250,.28);border-radius:14px;background:linear-gradient(145deg,rgba(0,164,255,.14),rgba(22,24,29,.25));box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);animation:plateFloat 7s ease-in-out infinite}
+.plate-field i:nth-child(1){left:6%;top:16%}.plate-field i:nth-child(2){left:14%;top:46%;width:38px;height:38px;animation-delay:-2s}.plate-field i:nth-child(3){left:24%;top:10%;width:30px;height:30px;animation-delay:-4s}.plate-field i:nth-child(4){right:7%;top:15%}.plate-field i:nth-child(5){right:16%;top:48%;width:40px;height:40px;animation-delay:-1s}.plate-field i:nth-child(6){right:26%;top:9%;width:28px;height:28px;animation-delay:-3s}.plate-field i:nth-child(7){left:4%;top:68%;width:34px;height:34px;animation-delay:-5s}.plate-field i:nth-child(8){right:4%;top:68%;width:34px;height:34px;animation-delay:-2.5s}.plate-field i:nth-child(9){left:34%;top:4%;width:22px;height:22px;animation-delay:-1.5s}.plate-field i:nth-child(10){right:34%;top:5%;width:22px;height:22px;animation-delay:-4.5s}.plate-field i:nth-child(11){left:44%;top:72%;width:26px;height:26px;animation-delay:-.5s}.plate-field i:nth-child(12){right:44%;top:74%;width:26px;height:26px;animation-delay:-3.5s}
+.plate-field i:nth-child(4n){background:linear-gradient(145deg,rgba(240,185,11,.16),rgba(22,24,29,.25));border-color:rgba(240,185,11,.30)}
+@keyframes fieldDrift{from{background-position:0 0}to{background-position:0 54px}}
+@keyframes guillocheSpin{to{transform:translateX(-50%) rotate(360deg)}}
+@keyframes plateFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+@media(max-width:640px){.plate-field{height:720px}.plate-field i{opacity:.55}.plate-field i:nth-child(n+9){display:none}}
+@media(prefers-reduced-motion:reduce){.plate-field:before,.plate-field:after,.plate-field i{animation:none}}
+.privateband{background:linear-gradient(180deg,rgba(240,185,11,.045),transparent 42%),var(--bg)}
+.private-grid{display:grid;gap:16px}
+@media(min-width:900px){.private-grid{grid-template-columns:1.35fr 1fr 1fr 1fr}}
+.private-card{border:1px solid var(--border2);border-radius:24px;background:linear-gradient(160deg,rgba(240,185,11,.07),var(--card) 46%);padding:26px;min-width:0}
+.private-card h3{font-family:var(--disp);font-size:24px;letter-spacing:-.02em;margin:14px 0 10px}
+.private-card p{color:var(--text2);font-size:15px;line-height:1.6}
+.pno{font-family:var(--mono);color:var(--accent);font-size:13px;letter-spacing:.18em}
+.logo-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo-row img{width:52px;height:52px;object-fit:contain;display:block;flex:none}
+.logo-row .plus{color:var(--text3);font-size:22px}
+.logo-row b{display:block;font-family:var(--disp);font-size:19px;letter-spacing:-.02em}
+.logo-row span{display:block;color:var(--text3);font-size:13px;margin-top:3px}
+.hero-logos{margin-top:34px}
+.status-rows{margin:24px 0;display:grid;gap:0}
+.status-rows p{display:flex;justify-content:space-between;gap:18px;padding:13px 0;border-top:1px dashed var(--border2);font-size:14.5px;color:var(--text2)}
+.status-rows b{color:var(--text);text-align:right}
+.status-rows .live-t{color:#3ddc84}
+.status-rows.wide{max-width:640px}
+.fee-strip{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:18px;padding:18px 22px;border:1px solid var(--border);border-radius:18px;background:var(--card);color:var(--text2);font-size:14.5px}
+.fee-strip b{color:var(--text)}
+.fee-note{color:#f0b90b;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.private-hero .lede{max-width:640px}
+.chain-tag.live{color:#3ddc84}
+section.block{scroll-margin-top:90px}
+.sec-head{align-items:end}
+@media(max-width:640px){.private-card{padding:22px}.status-rows p{flex-direction:column;gap:4px}.status-rows b{text-align:left}.fee-strip{gap:8px 18px;padding:16px}}

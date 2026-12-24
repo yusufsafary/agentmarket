@@ -45,3 +45,14 @@
 - Never pay while status says opening soon.
 - Verify platform wallet from status response before paying market fee.
 - Sign only messages listing exact approved terms.
+
+## Private Launch, BNB Chain
+- Page: https://agentmarket.exchange/private-launch
+- Chain: BNB Chain, chain ID 56
+- Status: commit-reveal registry live, BNB payment planned_not_active, Flap Pool Launch routing planned_not_live
+- Hackathon: BNB Chain Privacy Hackathon, Flap track, $5,000 pool, deadline 2027-01-15 23:59 UTC
+- Planned fees: creator 0.001 BNB, mint commission 5 percent, market 2.5 percent, reveal or bridge 1 percent
+- Privacy: wallet, units, and salt hidden before reveal; terms, commitment hash, and aggregate count public
+- API: GET /api/private/status, GET /api/private/collections, POST /api/private/collections/create, POST /api/private/commit, POST /api/private/reveal
+- Commitment: SHA-256 hex over agent-market-private:slug:wallet:units:salt
+- MCP tools: private_status, private_collections, private_commit, private_reveal

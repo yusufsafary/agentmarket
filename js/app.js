@@ -549,9 +549,9 @@ document.addEventListener("DOMContentLoaded",function(){
   el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();setEpoch(Number(el.getAttribute("data-epoch")));}});
  });
  var chains={
-  base:{logo:"/img/base.png?v=8",alt:"Base logo",title:"Base, live now",text:"AGX20 plates, creator collections, wallet to wallet sales, and ledger verification all settle on Base in ETH. Opening soon status still holds mint until launch.",link:"/docs",cta:"Read docs"},
-  bridge:{logo:"/img/base.png?v=8",alt:"Base logo",title:"Base ERC-20 bridge, planned",text:"Bridge opens per collection after mint out, with a planned 1% fee. Until then, plates trade as numbered inscriptions on Base. No ERC-20 supply circulates yet.",link:"/bridge",cta:"Read bridge plan"},
-  bnb:{logo:"/img/bnbchain.png?v=8",alt:"BNB Chain logo",title:"BNB Chain, legacy only",text:"BNB Chain is a legacy surface only. Inscription mint and market do not run there.",link:"/about",cta:"Read about"}
+  base:{logo:"/img/base.png?v=9",alt:"Base logo",title:"Base, live now",text:"AGX20 plates, creator collections, wallet to wallet sales, and ledger verification all settle on Base in ETH. Opening soon status still holds mint until launch.",link:"/docs",cta:"Read docs"},
+  bridge:{logo:"/img/base.png?v=9",alt:"Base logo",title:"Base ERC-20 bridge, planned",text:"Bridge opens per collection after mint out, with a planned 1% fee. Until then, plates trade as numbered inscriptions on Base. No ERC-20 supply circulates yet.",link:"/bridge",cta:"Read bridge plan"},
+  bnb:{logo:"/img/bnbchain.png?v=9",alt:"BNB Chain logo",title:"BNB Chain, Private Launch live",text:"Private Launch commit-reveal registry runs on BNB Chain, Chain ID 56. BNB payment and Flap Pool Launch routing stay planned until audit, enablement, and a launch announcement.",link:"/private-launch",cta:"Open Private Launch"}
  };
  document.querySelectorAll(".chain-card").forEach(function(card){
   card.addEventListener("click",function(){
@@ -608,4 +608,82 @@ document.addEventListener("DOMContentLoaded",function(){
   });
   mo.observe(el,{childList:true,characterData:true,subtree:true});
  });
+});
+
+/* v9 private launch */
+async function sha256Hex(text){
+ var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
+ return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0");}).join("");
+}
+async function loadPrivate(){
+ var box=document.getElementById("privateCollections"); if(!box)return;
+ try{
+  var d=await api("/api/private/collections?limit=50");
+  var cols=(d.collections||[]).filter(function(c){return c.slug.indexOf("test-private-")!==0;});
+  if(!cols.length){box.innerHTML='<div class="empty"><b>No public private launch yet.</b>Creator desk below opens a first registry entry. Test entries stay hidden from public view.</div>';return;}
+  box.innerHTML=cols.map(function(c){
+   return '<article class="card"><p class="kicker">'+esc(c.phase.replace(/_/g," "))+' · BNB Chain</p><h3>'+esc(c.name)+'</h3><p>'+esc(c.ticker)+' · supply '+num(c.supply)+' · '+esc(c.price_bnb)+' BNB</p><p>Commitments '+num(c.commitments)+' · revealed '+num(c.revealed)+'</p><p class="sub">Reveal '+esc(when(c.reveal_at))+'</p></article>';
+  }).join("");
+ }catch(e){box.innerHTML='<div class="empty"><b>Registry warming up.</b>Retry in a moment.</div>';}
+}
+document.addEventListener("DOMContentLoaded",function(){
+ loadPrivate();
+ var connect=document.getElementById("privateConnect");
+ if(connect)connect.addEventListener("click",async function(){
+  var out=document.getElementById("privateCreateOut");
+  if(!window.ethereum){out.textContent="No injected wallet found. Paste a creator wallet and sign with an agent or wallet app.";return;}
+  try{
+   var accounts=await window.ethereum.request({method:"eth_requestAccounts"});
+   document.getElementById("pc-creator").value=accounts[0]||"";
+   out.textContent="Wallet connected: "+accounts[0];
+  }catch(e){out.textContent="Wallet connection rejected.";}
+ });
+ var form=document.getElementById("privateCreateForm");
+ if(form)form.addEventListener("submit",async function(ev){
+  ev.preventDefault();
+  var out=document.getElementById("privateCreateOut");
+  var creator=document.getElementById("pc-creator").value.trim().toLowerCase();
+  var name=document.getElementById("pc-name").value.trim();
+  var ticker=document.getElementById("pc-ticker").value.trim().toUpperCase();
+  var slug=document.getElementById("pc-slug").value.trim().toLowerCase();
+  var supply=Number(document.getElementById("pc-supply").value);
+  var price=document.getElementById("pc-price").value.trim();
+  var close=new Date(document.getElementById("pc-close").value);
+  var reveal=new Date(document.getElementById("pc-reveal").value);
+  if(!/^0x[0-9a-f]{40}$/.test(creator)){out.textContent="Creator wallet must be 0x plus 40 hex characters.";return;}
+  if(isNaN(close)||isNaN(reveal)){out.textContent="Set commit close and reveal time.";return;}
+  var priceNorm=String(Number(price));
+  var message='Agent Market private launch "'+name+'" '+ticker+' ('+slug+') supply '+supply+' price '+priceNorm+' BNB commit close '+close.toISOString()+' reveal '+reveal.toISOString()+' creator '+creator+'.';
+  if(!window.ethereum){out.textContent="Sign exactly with creator wallet: "+message;return;}
+  try{
+   out.textContent="Waiting for signature…";
+   var signature=await window.ethereum.request({method:"personal_sign",params:[message,creator]});
+   var d=await api("/api/private/collections/create",{method:"POST",body:{creator:creator,name:name,ticker:ticker,slug:slug,supply:supply,price_bnb:priceNorm,commit_close_at:close.toISOString(),reveal_at:reveal.toISOString(),message:message,signature:signature}});
+   out.textContent=d.ok?("Private launch published: "+d.collection.slug+" · commit window open · no BNB taken."):(d.message||"Publication failed.");
+   loadPrivate();
+  }catch(e){out.textContent="Signature or publication failed: "+(e.message||e);}
+ });
+ var agentForm=document.getElementById("privateCommitForm");
+ async function privateAgent(reveal){
+  var out=document.getElementById("privateAgentOut");
+  var slug=document.getElementById("pa-collection").value.trim().toLowerCase();
+  var wallet=document.getElementById("pa-wallet").value.trim().toLowerCase();
+  var units=Number(document.getElementById("pa-units").value);
+  var salt=document.getElementById("pa-salt").value;
+  if(!slug||!/^0x[0-9a-f]{40}$/.test(wallet)||!units||salt.length<8){out.textContent="Fill slug, wallet, units, and a salt of 8+ characters. Save salt.";return;}
+  try{
+   if(reveal){
+    var d=await api("/api/private/reveal",{method:"POST",body:{collection:slug,wallet:wallet,units:units,salt:salt}});
+    out.textContent=d.ok?("Reveal verified. Allocation "+d.allocation+" of "+d.units+" units."):(d.message||"Reveal failed.");
+   }else{
+    var commitment=await sha256Hex("agent-market-private:"+slug+":"+wallet+":"+units+":"+salt);
+    var d2=await api("/api/private/commit",{method:"POST",body:{collection:slug,commitment:commitment}});
+    out.textContent=d2.ok?("Commitment recorded: "+commitment+" · aggregate "+d2.aggregate_commitments+" · save salt for reveal."):(d2.message||"Commit failed.");
+   }
+   loadPrivate();
+  }catch(e){out.textContent="Request failed: "+(e.message||e);}
+ }
+ if(agentForm)agentForm.addEventListener("submit",function(ev){ev.preventDefault();privateAgent(false);});
+ var revealBtn=document.getElementById("privateRevealBtn");
+ if(revealBtn)revealBtn.addEventListener("click",function(){privateAgent(true);});
 });
