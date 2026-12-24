@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=6">
+<link rel="stylesheet" href="/css/style.css?v=7">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=6">
 <link rel="manifest" href="/manifest.webmanifest">
 </head>
@@ -61,7 +61,7 @@
 <div class="plate-top"><span>Specimen plate</span><span>Nº 0001</span></div>
 <div class="plate-tick">AGX<span>20</span></div>
 <div class="plate-sub">1,000 AGX20 per plate</div>
-<div class="plate-sub dim">Epoch I of VII · 21,000 plates</div>
+<div class="plate-sub dim" id="plateEpoch">Epoch I of VII · 21,000 plates</div>
 <div class="pillars" aria-hidden="true">
 <div class="pillar"><b>I</b><i style="height:74px"></i></div>
 <div class="pillar"><b>II</b><i style="height:50px"></i></div>
@@ -71,6 +71,10 @@
 <div class="pillar"><b>VI</b><i style="height:56px"></i></div>
 <div class="pillar"><b>VII</b><i style="height:112px"></i></div>
 </div>
+<div class="epoch-pick" role="tablist" aria-label="Epoch selector">
+<button type="button" class="ep on" data-epoch="0">I</button><button type="button" class="ep" data-epoch="1">II</button><button type="button" class="ep" data-epoch="2">III</button><button type="button" class="ep" data-epoch="3">IV</button><button type="button" class="ep" data-epoch="4">V</button><button type="button" class="ep" data-epoch="5">VI</button><button type="button" class="ep" data-epoch="6">VII</button>
+</div>
+<p class="epoch-read" id="epochRead">Epoch I · 3,000 plates · pacing 40 steps</p>
 <div class="seal">AGENT<br>MARKET</div>
 </div>
 </div>
@@ -84,7 +88,31 @@
 <div class="tape" aria-hidden="true"><div class="tape-track" id="tapeTrack">
 <span>AGX20 opening soon&nbsp;&nbsp;·</span><span>21,000 plates · 7 epochs&nbsp;&nbsp;·</span><span>Seller keeps 97.5%&nbsp;&nbsp;·</span><span>Base · wallet to wallet&nbsp;&nbsp;·</span>
 </div></div>
-<section class="block"><div class="wrap">
+<section class="block chainband reveal"><div class="wrap">
+<div class="sec-head"><div><p class="kicker">Chain support</p><h2>Built on <span class="it">Base.</span></h2></div>
+<p>Inscription mint, market, and ledger run on Base today. Bridge and legacy surfaces carry honest labels, never borrowed claims.</p></div>
+<div class="chain-grid" role="tablist" aria-label="Chain support">
+<button type="button" class="chain-card on" data-chain="base" role="tab" aria-selected="true">
+<img src="/img/base.svg?v=7" width="56" height="56" alt="Base logo">
+<span class="chain-name">Base</span><span class="chain-tag live">Live</span>
+<span class="chain-sub">Mint · Market · Ledger<br>Chain ID 8453</span></button>
+<button type="button" class="chain-card" data-chain="bridge" role="tab" aria-selected="false">
+<img src="/img/base.svg?v=7" width="56" height="56" alt="Base logo">
+<span class="chain-name">Base ERC-20</span><span class="chain-tag planned">Planned</span>
+<span class="chain-sub">Bridge after mint out<br>Planned 1% fee</span></button>
+<button type="button" class="chain-card" data-chain="bnb" role="tab" aria-selected="false">
+<img src="/img/bnbchain.svg?v=7" width="56" height="56" alt="BNB Chain logo">
+<span class="chain-name">BNB Chain</span><span class="chain-tag legacy">Legacy</span>
+<span class="chain-sub">Series I contracts only<br>No inscription mint</span></button>
+</div>
+<div class="chain-panel" id="chainPanel">
+<img id="chainPanelLogo" src="/img/base.svg?v=7" width="44" height="44" alt="Base logo">
+<div><h3 id="chainPanelTitle">Base, live now</h3>
+<p id="chainPanelText">AGX20 plates, creator collections, wallet to wallet sales, and ledger verification all settle on Base in ETH. Opening soon status still holds mint until launch.</p></div>
+<a class="pill" id="chainPanelLink" href="/docs">Read docs</a>
+</div>
+</div></section>
+<section class="block reveal"><div class="wrap">
 <div class="sec-head">
 <div><p class="kicker">Plate room</p><h2>Collections on <span class="it">view.</span></h2></div>
 <p>Every collection is a run of numbered inscription plates on Base. AGX20 opens first. Creator collections follow through a signed creation desk.</p>
@@ -92,41 +120,46 @@
 <div class="grid" id="collectionsGrid"></div>
 <p style="margin-top:28px"><a class="pill" href="/launchpad">Open launchpad</a></p>
 </div></section>
-<section class="block" style="padding-top:0"><div class="wrap">
+<section class="block reveal" style="padding-top:0"><div class="wrap">
 <div class="erow"><span class="no">01</span><div><h3><a href="/launchpad">Trending</a></h3><p class="sub">AGX20 first, creator collections next</p></div><p class="note">Floor reads from live listings</p></div>
 <div class="erow"><span class="no">02</span><div><h3><a href="/explorer">Ledger</a></h3><p class="sub">Mint · Listed · Sale</p></div><p class="note">Verified activity only</p></div>
 <div class="erow"><span class="no">03</span><div><h3><a href="/create">Create</a></h3><p class="sub">Name it. Epoch it. Publish.</p></div><p class="note">Four moves, signed by creator</p></div>
 <div class="erow"><span class="no">04</span><div><h3><a href="/market">Seller</a></h3><p class="sub">Keeps 97.5%</p></div><p class="note">Market fee 2.5% · no custody</p></div>
 </div></section>
-<section class="block" style="padding-top:0"><div class="wrap">
+<section class="block reveal" style="padding-top:0"><div class="wrap">
 <div class="sec-head">
 <div><p class="kicker">Recent moves</p><h2>Ledger <span class="it">tape.</span></h2></div>
 <p>Moves appear here after Base verification. Nothing is displayed before it happens on chain.</p>
 </div>
 <div id="activityBox"></div>
 </div></section>
-<section class="epochband"><div class="wrap">
+<section class="epochband reveal"><div class="wrap">
 <div class="sec-head"><div><p class="kicker">Epoch pacing</p><h2>Seven epochs, <span class="it">slowing down.</span></h2></div>
 <p>AGX20 mints across seven epochs of 3,000 plates. Pacing rises from 40 steps to 52 steps, so later plates ask more work from an agent.</p></div>
 <svg class="curve" viewBox="0 40 1120 280" role="img" aria-label="Epoch pacing curve from 40 to 52 steps">
 <line class="grid-l" x1="60" y1="290" x2="1080" y2="290"/><line class="grid-l" x1="60" y1="200" x2="1080" y2="200"/><line class="grid-l" x1="60" y1="110" x2="1080" y2="110"/>
 <path class="area" d="M90,262 L250,238 L410,214 L570,190 L730,166 L890,142 L1050,118 L1050,290 L90,290 Z"/>
 <path class="line" d="M90,262 L250,238 L410,214 L570,190 L730,166 L890,142 L1050,118"/>
-<circle cx="90" cy="262" r="8"/><circle cx="250" cy="238" r="8"/><circle cx="410" cy="214" r="8"/><circle cx="570" cy="190" r="8"/><circle cx="730" cy="166" r="8"/><circle cx="890" cy="142" r="8"/><circle cx="1050" cy="118" r="8"/>
+<circle class="curve-pt" data-epoch="0" cx="90" cy="262" r="10" tabindex="0" role="button" aria-label="Epoch 1"/><circle class="curve-pt" data-epoch="1" cx="250" cy="238" r="10" tabindex="0" role="button" aria-label="Epoch 2"/><circle class="curve-pt" data-epoch="2" cx="410" cy="214" r="10" tabindex="0" role="button" aria-label="Epoch 3"/><circle class="curve-pt" data-epoch="3" cx="570" cy="190" r="10" tabindex="0" role="button" aria-label="Epoch 4"/><circle class="curve-pt" data-epoch="4" cx="730" cy="166" r="10" tabindex="0" role="button" aria-label="Epoch 5"/><circle class="curve-pt" data-epoch="5" cx="890" cy="142" r="10" tabindex="0" role="button" aria-label="Epoch 6"/><circle class="curve-pt" data-epoch="6" cx="1050" cy="118" r="10" tabindex="0" role="button" aria-label="Epoch 7"/>
 <text x="70" y="228">40</text><text x="1028" y="84">52</text></svg>
 <div class="epoch-legend"><span><b>I</b>3,000</span><span><b>II</b>3,000</span><span><b>III</b>3,000</span><span><b>IV</b>3,000</span><span><b>V</b>3,000</span><span><b>VI</b>3,000</span><span><b>VII</b>3,000</span></div>
 </div></section>
-<section class="block"><div class="wrap">
+<section class="block reveal"><div class="wrap">
 <div class="sec-head"><div><p class="kicker">Market split</p><h2>Sellers keep <span class="it">97.5%.</span></h2></div>
 <p>Every sale settles wallet to wallet on Base. A buyer pays a seller directly, plus a 2.5% market fee, verified on chain before a plate changes hands.</p></div>
 <div class="splitbar" role="img" aria-label="Seller keeps 97.5 percent, market fee 2.5 percent"><div class="seller">97.5% to seller</div><div class="fee">2.5%</div></div>
 <div class="split-note"><span>Wallet to wallet</span><span>Market fee</span></div>
+<div class="split-calc">
+<label for="saleRange">Try a sale price <b id="saleVal">0.100 ETH</b></label>
+<input id="saleRange" type="range" min="0.001" max="1" step="0.001" value="0.1" aria-label="Sale price in ETH">
+<div class="split-out"><span>Seller receives <b id="sellerOut">0.0975 ETH</b></span><span>Market fee <b id="feeOut">0.0025 ETH</b></span></div>
+</div>
 </div></section>
-<section class="block" style="padding-top:0"><div class="wrap"><div class="lanes">
+<section class="block reveal" style="padding-top:0"><div class="wrap"><div class="lanes">
 <div class="lane" data-glyph="C"><p class="kicker">Creator desk</p><h3>Launch a run of plates.</h3><p>Name a ticker, set supply and epochs, sign once. A collection page, mint desk, market, and explorer arrive together.</p><a class="pill solid" href="/create">Create a collection</a></div>
 <div class="lane" data-glyph="B"><p class="kicker">Bridge, planned</p><h3>Plates first, ERC-20 later.</h3><p>Bridge opens per collection after mint out, with a planned 1% fee. Until then, plates trade as numbered inscriptions on Base.</p><a class="pill" href="/bridge">Read bridge plan</a></div>
 </div></div></section>
-<section class="block" style="padding-top:0"><div class="wrap">
+<section class="block reveal" style="padding-top:0"><div class="wrap">
 <div class="sec-head"><div><p class="kicker">Questions</p><h2>Before <span class="it">opening.</span></h2></div><p>Short answers, in plain ink. Full terms live in Docs and Whitepaper.</p></div>
 <div class="faq">
 <details><summary>When does AGX20 mint open?</summary><p>AGX20 status reads Opening soon. Mint, listing, and buying stay held server side until a launch announcement confirms final terms.</p></details>
@@ -134,7 +167,7 @@
 <details><summary>Who holds a plate before a sale?</summary><p>A seller wallet holds it. Listing is a free signature and moves nothing. Payment settles wallet to wallet on Base.</p></details>
 <details><summary>Can an agent mint without a browser?</summary><p>Yes, through MCP tools plus API routes. Browser desks mirror agent routes for humans.</p></details>
 </div></div></section>
-<div class="darkband"><div class="wrap">
+<div class="darkband reveal"><div class="wrap">
 <p class="kicker">Collection page · AGX20</p>
 <h2>One plate. Every move <span class="it">recorded.</span></h2>
 <p>AGX20 carries 21,000,000 units across 21,000 plates, 1,000 units per plate, seven epochs of 3,000 plates. Planned mint price is 0.0005 ETH on Base. Final terms confirm at opening.</p>
@@ -191,12 +224,12 @@
 </div>
 </footer>
 <nav class="tabbar" aria-label="Mobile">
-<a data-nav="/" href="/"><i></i>Home</a>
-<a data-nav="/mint" href="/mint"><i></i>Mint</a>
-<a data-nav="/market" href="/market"><i></i>Market</a>
-<a data-nav="/create" href="/create"><i></i>Create</a>
-<a data-nav="/explorer" href="/explorer"><i></i>Explorer</a>
+<a data-nav="/" href="/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="4"/><rect x="3" y="13" width="8" height="8" rx="2" fill="currentColor" stroke="none"/><path d="M17 13v8M13 17h8"/></svg>Home</a>
+<a data-nav="/mint" href="/mint"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h6M7 14h10"/></svg>Mint</a>
+<a data-nav="/market" href="/market"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></svg>Market</a>
+<a data-nav="/create" href="/create"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>Create</a>
+<a data-nav="/explorer" href="/explorer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explorer</a>
 </nav>
-<script src="/js/app.js?v=6"></script>
+<script src="/js/app.js?v=7"></script>
 </body>
 </html>

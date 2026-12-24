@@ -530,3 +530,82 @@ document.addEventListener("DOMContentLoaded",function(){
  loadCollectionDetail();
  initCreate(); initMint(); initMarket(); initExplorer(); initCreator();
 });
+
+/* v7 home interactions */
+document.addEventListener("DOMContentLoaded",function(){
+ var roman=["I","II","III","IV","V","VI","VII"];
+ function setEpoch(i){
+  document.querySelectorAll(".epoch-pick .ep").forEach(function(b,j){b.classList.toggle("on",j===i);});
+  document.querySelectorAll(".plate .pillar").forEach(function(p,j){
+   p.classList.toggle("hot",j===i); p.classList.toggle("dim",j!==i);
+  });
+  var read=document.getElementById("epochRead");
+  if(read)read.textContent="Epoch "+roman[i]+" · 3,000 plates · pacing "+(40+i*2)+" steps";
+  var pe=document.getElementById("plateEpoch");
+  if(pe)pe.textContent="Epoch "+roman[i]+" of VII · 21,000 plates";
+ }
+ document.querySelectorAll(".epoch-pick .ep,.curve-pt").forEach(function(el){
+  el.addEventListener("click",function(){setEpoch(Number(el.getAttribute("data-epoch")));});
+  el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();setEpoch(Number(el.getAttribute("data-epoch")));}});
+ });
+ var chains={
+  base:{logo:"/img/base.svg?v=7",alt:"Base logo",title:"Base, live now",text:"AGX20 plates, creator collections, wallet to wallet sales, and ledger verification all settle on Base in ETH. Opening soon status still holds mint until launch.",link:"/docs",cta:"Read docs"},
+  bridge:{logo:"/img/base.svg?v=7",alt:"Base logo",title:"Base ERC-20 bridge, planned",text:"Bridge opens per collection after mint out, with a planned 1% fee. Until then, plates trade as numbered inscriptions on Base. No ERC-20 supply circulates yet.",link:"/bridge",cta:"Read bridge plan"},
+  bnb:{logo:"/img/bnbchain.svg?v=7",alt:"BNB Chain logo",title:"BNB Chain, legacy only",text:"Series I certificates and legacy contracts live on BNB Chain. Inscription mint and market do not run there. Legacy links stay in footer contracts.",link:"/about",cta:"Read about"}
+ };
+ document.querySelectorAll(".chain-card").forEach(function(card){
+  card.addEventListener("click",function(){
+   document.querySelectorAll(".chain-card").forEach(function(c){c.classList.remove("on");c.setAttribute("aria-selected","false");});
+   card.classList.add("on"); card.setAttribute("aria-selected","true");
+   var d=chains[card.getAttribute("data-chain")]; if(!d)return;
+   var img=document.getElementById("chainPanelLogo");
+   img.src=d.logo; img.alt=d.alt;
+   document.getElementById("chainPanelTitle").textContent=d.title;
+   document.getElementById("chainPanelText").textContent=d.text;
+   var a=document.getElementById("chainPanelLink"); a.href=d.link; a.textContent=d.cta;
+  });
+ });
+ var range=document.getElementById("saleRange");
+ if(range){
+  var fmt=function(v){return (Math.round(v*10000)/10000).toFixed(4).replace(/0+$/,"").replace(/\.$/,".0")+" ETH";};
+  var upd=function(){
+   var v=Number(range.value);
+   document.getElementById("saleVal").textContent=fmt(v);
+   document.getElementById("sellerOut").textContent=fmt(v*0.975);
+   document.getElementById("feeOut").textContent=fmt(v*0.025);
+  };
+  range.addEventListener("input",upd); upd();
+ }
+ document.querySelectorAll(".faq details").forEach(function(d){
+  d.addEventListener("toggle",function(){
+   if(d.open)document.querySelectorAll(".faq details").forEach(function(o){if(o!==d)o.open=false;});
+  });
+ });
+ if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){
+   es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});
+  },{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+ }else{
+  document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in");});
+ }
+ /* count-up stats once API values land */
+ document.querySelectorAll("[data-st]").forEach(function(el){
+  var done=false;
+  var mo=new MutationObserver(function(){
+   if(done)return;
+   var target=Number(String(el.textContent).replace(/[^0-9.]/g,""));
+   if(!isFinite(target)||target<=0)return;
+   done=true; mo.disconnect();
+   var t0=null;
+   var step=function(ts){
+    if(!t0)t0=ts;
+    var k=Math.min(1,(ts-t0)/900);
+    el.textContent=Math.round(target*(1-Math.pow(1-k,3))).toLocaleString("en-US");
+    if(k<1)requestAnimationFrame(step);
+   };
+   requestAnimationFrame(step);
+  });
+  mo.observe(el,{childList:true,characterData:true,subtree:true});
+ });
+});
