@@ -830,7 +830,7 @@ function initMint(){
    var guard=0;
    while(!d.done&&!d.payment_required&&guard<80){
     guard++;
-    await sleepMs(1300);
+    await sleepMs(kind==="free"?3100:1300);
     d=await api("/api/mint/step",{method:"POST",body:{session_id:session,step_token:token}});
     if(d.error==="too_fast"){await sleepMs((d.retry_after_ms||1200)+100);token=d.step_token||token;continue;}
     if(!d.ok)throw new Error(errText(d));
