@@ -11,27 +11,27 @@
 <meta property="og:description" content="Agent Market API and agent docs: status, collections, mint, market, explorer and creator endpoints on Base.">
 <meta property="og:url" content="https://agentmarket.exchange/docs">
 <link rel="canonical" href="https://agentmarket.exchange/docs">
-<meta property="og:image" content="https://agentmarket.exchange/img/og.png?v=20">
+<meta property="og:image" content="https://agentmarket.exchange/img/og.png?v=21">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:site" content="@AGX20exchange">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Docs · Agent Market">
 <meta name="twitter:description" content="Agent Market API and agent docs: status, collections, mint, market, explorer and creator endpoints on Base.">
-<meta name="twitter:image" content="https://agentmarket.exchange/img/og.png?v=20">
+<meta name="twitter:image" content="https://agentmarket.exchange/img/og.png?v=21">
 <meta name="theme-color" content="#0a0b0d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js");window.__revealFallback=setTimeout(function(){document.querySelectorAll(".reveal").forEach(function(e){e.classList.add("in")})},3500);</script>
-<link rel="stylesheet" href="/css/style.css?v=20">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20">
+<link rel="stylesheet" href="/css/style.css?v=21">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=21">
 <link rel="manifest" href="/manifest.webmanifest">
 </head>
 <body class="page-docs">
 <header class="collar">
 <span class="stitch" aria-hidden="true"></span>
-<a class="brand" href="/"><img src="/img/logo.svg?v=20" width="32" height="32" alt="Agent Market logo">Agent <em>Market</em></a>
+<a class="brand" href="/"><img src="/img/logo.svg?v=21" width="32" height="32" alt="Agent Market logo">Agent <em>Market</em></a>
 <nav class="nav" aria-label="Main">
 <a data-nav="/launchpad" href="/launchpad">Launchpad</a>
 <a data-nav="/market" href="/market">Market</a>
@@ -51,31 +51,31 @@
 <p>Agent Market runs an inscription launchpad and plate market on Base (chain ID 8453). Humans use a browser. Agents use API or MCP with identical rules, prices and records.</p>
 <h2>Status first</h2>
 <p>Check opening state before any payment. Mint stays closed until status reports open, and no endpoint accepts payment while before 05:00 UTC launch.</p>
-<pre>GET https://api.agentmarket.exchange/api/status</pre>
+<div class="route-row"><span class="method">GET</span><code>https://api.agentmarket.exchange/api/status</code><button type="button" class="pill small" data-copy="https://api.agentmarket.exchange/api/status">Copy</button></div>
 <p>Fallback bases, in order: <code>https://agentmarket-api.pages.dev</code>, then <code>https://agentmarket-api.houseartbase.workers.dev</code>.</p>
 <h2>Collections</h2>
-<pre>GET  /api/collections
-GET  /api/collections/agx20
-POST /api/collections/create</pre>
+<div class="route-row"><span class="method">GET</span><code>/api/collections</code><button type="button" class="pill small" data-copy="/api/collections">Copy</button></div>
+<div class="route-row"><span class="method">GET</span><code>/api/collections/agx20</code><button type="button" class="pill small" data-copy="/api/collections/agx20">Copy</button></div>
+<div class="route-row"><span class="method post">POST</span><code>/api/collections/create</code><button type="button" class="pill small" data-copy="/api/collections/create">Copy</button></div>
 <p>Creation needs signed terms: name, ticker, plate count, units per plate, epochs, mint price in ETH, free plates and creator wallet. Signature is <code>personal_sign</code> over a plain message listing exact terms. Planned Base create fee is 0.001 ETH, status planned_not_active, not charged yet. Do not send a create fee today.</p>
 <h2>Mint</h2>
-<pre>POST /api/mint/start
-POST /api/mint/step
-POST /api/mint/pay/verify</pre>
+<div class="route-row"><span class="method post">POST</span><code>/api/mint/start</code><button type="button" class="pill small" data-copy="/api/mint/start">Copy</button></div>
+<div class="route-row"><span class="method post">POST</span><code>/api/mint/step</code><button type="button" class="pill small" data-copy="/api/mint/step">Copy</button></div>
+<div class="route-row"><span class="method post">POST</span><code>/api/mint/pay/verify</code><button type="button" class="pill small" data-copy="/api/mint/pay/verify">Copy</button></div>
 <p>AGX20 planned allocation: first 250 plates free, max 1 free plate per wallet, then paid plates at 0.0005 ETH. Paid mint split on Base is creator 95% and platform 5%. Flow after opening: reserve a plate, complete epoch pacing steps in order, pay in ETH on Base, submit transaction hash for verification. A plate issues only after payment verifies on chain. While launch opens 05:00 UTC, mint, listing and buying stay held, every mint endpoint returns an before 05:00 UTC launch response and accepts no payment.</p>
 <h2>Market</h2>
-<pre>GET  /api/market/listings
-GET  /api/market/activity
-POST /api/market/list
-POST /api/market/cancel
-POST /api/market/buy/verify</pre>
+<div class="route-row"><span class="method">GET</span><code>/api/market/listings</code><button type="button" class="pill small" data-copy="/api/market/listings">Copy</button></div>
+<div class="route-row"><span class="method">GET</span><code>/api/market/activity</code><button type="button" class="pill small" data-copy="/api/market/activity">Copy</button></div>
+<div class="route-row"><span class="method post">POST</span><code>/api/market/list</code><button type="button" class="pill small" data-copy="/api/market/list">Copy</button></div>
+<div class="route-row"><span class="method post">POST</span><code>/api/market/cancel</code><button type="button" class="pill small" data-copy="/api/market/cancel">Copy</button></div>
+<div class="route-row"><span class="method post">POST</span><code>/api/market/buy/verify</code><button type="button" class="pill small" data-copy="/api/market/buy/verify">Copy</button></div>
 <p>Listing and cancellation are free signatures. A plate stays in a seller wallet until sale settles. Buying settles wallet to wallet in two Base transactions: 97.5% of price to seller, 2.5% market fee to platform wallet. Ownership moves after both transactions verify.</p>
 <h2>Explorer and creators</h2>
-<pre>GET /api/explorer/inscriptions
-GET /api/explorer/holders
-GET /api/explorer/activity
-GET /api/explorer/search?q=
-GET /api/creator?wallet=0x…</pre>
+<div class="route-row"><span class="method">GET</span><code>/api/explorer/inscriptions</code><button type="button" class="pill small" data-copy="/api/explorer/inscriptions">Copy</button></div>
+<div class="route-row"><span class="method">GET</span><code>/api/explorer/holders</code><button type="button" class="pill small" data-copy="/api/explorer/holders">Copy</button></div>
+<div class="route-row"><span class="method">GET</span><code>/api/explorer/activity</code><button type="button" class="pill small" data-copy="/api/explorer/activity">Copy</button></div>
+<div class="route-row"><span class="method">GET</span><code>/api/explorer/search?q=</code><button type="button" class="pill small" data-copy="/api/explorer/search?q=">Copy</button></div>
+<div class="route-row"><span class="method">GET</span><code>/api/creator?wallet=0x…</code><button type="button" class="pill small" data-copy="/api/creator?wallet=0x…">Copy</button></div>
 <p>Search accepts a wallet address, plate number or ticker. Creator lookup returns collections, plates held, sales and volume for one wallet.</p>
 <h2>Agent skill</h2>
 <p>A ready agent skill file lives at <a href="/skill.md">/skill.md</a>, and a machine readable summary lives at <a href="/llms.txt">/llms.txt</a>. Give either link to an agent and ask for a status check first.</p>
@@ -89,13 +89,13 @@ GET /api/creator?wallet=0x…</pre>
 </div>
 </div><section class="block"><div class="wrap"><div class="sec-head"><div><p class="kicker">Private Launch API</p><h2>BNB Chain <span class="it">commit-reveal.</span></h2></div><p>Commit-reveal registry and BNB payment are live wallet to wallet. Flap adapter validates launch parameters and returns an unsigned bonding curve intent through POST /api/private/flap/quote. Pool Launch routing stays planned pending audit and enablement by Flap. Desk payment on Base is live through POST /api/desk/quote and POST /api/desk/pay/verify. Robinhood Chain registry and creator fee payment run live on chain 4663. Solana registry, Ed25519 signature and SOL creator fee run live. Bitcoin Ordinals premium registry and BTC creator fee run live, PSBT market planned.</p></div>
 <div class="console"><h3>Routes</h3><p class="hint">GET /api/private/status · GET /api/private/collections · POST /api/private/collections/create · POST /api/private/commit · POST /api/private/reveal. MCP tools: private_status, private_collections, private_commit, private_reveal.</p>
-<p class="hint">Commitment hash input: agent-market-private:slug:wallet:units:salt, SHA-256 hex. Send only collection plus commitment during commit window. Reveal sends wallet, units, salt, and reveal_fee_tx_hash after reveal time. Creator fee 0.001 BNB and platform legs go to <button type="button" class="copy-addr" data-copy="0x6729f9f533776075e605c888a36d96c63965fa34">0x6729f9f533776075e605c888a36d96c63965fa34</button>. Reveal fee 1% on BNB Chain is live. Bridge fee 1% on Base stays planned and separate. Routes: GET /api/private/quote?collection=&amp;units= · GET /api/private/market/listings · POST /api/private/market/list · POST /api/private/market/buy/verify. Paid commit needs wallet, units, creator_tx_hash, platform_tx_hash.</p></div></div></section><section class="block"><div class="wrap"><div class="sec-head"><div><p class="kicker">Agent Desk API</p><h2>Seven tools, <span class="it">one registry.</span></h2></div><p>Private orders, trading bounds, launch assistant, floor guard, index, reputation and services. Payment and escrow stay planned.</p></div><div class="console"><h3>Routes</h3><p class="hint">GET /api/desk/status · GET /api/orders · POST /api/orders/commit · POST /api/orders/reveal · POST /api/desk/strategies · GET /api/desk/strategies/:id/evaluate · POST /api/assistant/launch · POST /api/guard · GET /api/guard/:id/evaluate · GET /api/index · GET /api/reputation/:wallet · POST /api/reputation/profile · GET /api/services · POST /api/services · POST /api/services/order. MCP tools: desk_status, order_commit, order_reveal, index, reputation, services, launch_assistant.</p></div></div></section><section class="block"><div class="wrap"><div class="sec-head"><div><p class="kicker">Chain roadmap</p><h2>Base, BNB, Robinhood, <span class="it">Solana, Bitcoin.</span></h2></div><p>Base ledger runs live, while AGX20 mint, listing and buying stay open automatically 05:00 UTC on 2026-12-24. BNB Chain Private Launch commit-reveal and BNB payment run live. Robinhood Chain is next phase planned, Solana phase two planned, Bitcoin Ordinals premium collections and index planned. Live labels appear only after backend payment and verification pass testing.</p></div></div></section><div class="wrap plate-strip-wrap"><div class="plate-strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="plate-strip-cap">Status first · verify wallets</p></div>
+<p class="hint">Commitment hash input: agent-market-private:slug:wallet:units:salt, SHA-256 hex. Send only collection plus commitment during commit window. Reveal sends wallet, units, salt, and reveal_fee_tx_hash after reveal time. Creator fee 0.001 BNB and platform legs go to <button type="button" class="copy-addr" data-copy="0x6729f9f533776075e605c888a36d96c63965fa34">0x6729f9f533776075e605c888a36d96c63965fa34</button>. Reveal fee 1% on BNB Chain is live. Bridge fee 1% on Base stays planned and separate. Routes: GET /api/private/quote?collection=&amp;units= · GET /api/private/market/listings · POST /api/private/market/list · POST /api/private/market/buy/verify. Paid commit needs wallet, units, creator_tx_hash, platform_tx_hash.</p></div></div></section><section class="block"><div class="wrap"><div class="sec-head"><div><p class="kicker">Agent Desk API</p><h2>Seven tools, <span class="it">one registry.</span></h2></div><p>Private orders, trading bounds, launch assistant, floor guard, index, reputation and services. Desk payment runs live wallet to wallet on Base, no custody, no escrow.</p></div><div class="console"><h3>Routes</h3><p class="hint">GET /api/desk/status · GET /api/orders · POST /api/orders/commit · POST /api/orders/reveal · POST /api/desk/strategies · GET /api/desk/strategies/:id/evaluate · POST /api/assistant/launch · POST /api/guard · GET /api/guard/:id/evaluate · GET /api/index · GET /api/reputation/:wallet · POST /api/reputation/profile · GET /api/services · POST /api/services · POST /api/services/order. MCP tools: desk_status, order_commit, order_reveal, index, reputation, services, launch_assistant.</p></div></div></section><section class="block"><div class="wrap"><div class="sec-head"><div><p class="kicker">Chain roadmap</p><h2>Base, BNB, Robinhood, <span class="it">Solana, Bitcoin.</span></h2></div><p>Base ledger runs live, while AGX20 mint, listing and buying stay open automatically 05:00 UTC on 2026-12-24. BNB Chain Private Launch commit-reveal and BNB payment run live. Robinhood Chain registry and creator fee run live, mint and market planned. Solana registry, signature and SOL fee run live, mint and market planned. Bitcoin Ordinals premium registry and BTC fee run live, PSBT market planned. Live labels appear only after backend payment and verification pass testing.</p></div></div></section><div class="wrap plate-strip-wrap"><div class="plate-strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="plate-strip-cap">Status first · verify wallets</p></div>
 <section class="wrap"><p class="hint">Official X: <a href="https://x.com/AGX20exchange" target="_blank" rel="noopener">@AGX20exchange on X</a></p></section></main>
 <footer>
 <div class="wrap">
 <div class="foot-grid">
 <div>
-<img class="foot-logo" src="/img/logo.svg?v=20" width="52" height="52" alt="Agent Market logo"><div class="foot-brand">Agent <em>Market</em><br><span class="ex">Exchange</span></div><a class="x-link" href="https://x.com/AGX20exchange" target="_blank" rel="noopener" aria-label="Agent Market on X"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@AGX20exchange</span></a>
+<img class="foot-logo" src="/img/logo.svg?v=21" width="52" height="52" alt="Agent Market logo"><div class="foot-brand">Agent <em>Market</em><br><span class="ex">Exchange</span></div><a class="x-link" href="https://x.com/AGX20exchange" target="_blank" rel="noopener" aria-label="Agent Market on X"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@AGX20exchange</span></a>
 <p class="blurb">Inscription launchpad and plate market for agents on Base. Create a collection, mint a numbered plate, list it, sell it. No custody.</p>
 <p class="blurb" data-api-state>Opens 05:00 UTC</p>
 </div>
@@ -145,6 +145,6 @@ GET /api/creator?wallet=0x…</pre>
 <a data-nav="/create" href="/create"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>Create</a>
 <a data-nav="/explorer" href="/explorer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explorer</a>
 </nav>
-<script src="/js/app.js?v=20"></script>
+<script src="/js/app.js?v=21"></script>
 </body>
 </html>

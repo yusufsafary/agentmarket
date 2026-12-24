@@ -206,6 +206,7 @@ var AGX20_FALLBACK={
 };
 async function loadCollections(elId,limit){
  var el=document.getElementById(elId); if(!el)return;
+ skeleton(el,3);
  try{
   var d=await api("/api/collections");
   var list=Array.isArray(d)?d:(d.collections||d.items||[]);
@@ -230,6 +231,7 @@ function activityRow(a){
 }
 async function loadActivity(elId,limit){
  var el=document.getElementById(elId); if(!el)return;
+ skeleton(el,3);
  try{
   var d=await api("/api/market/activity?limit="+(limit||12));
   var list=Array.isArray(d)?d:(d.activity||d.items||d.events||[]);
@@ -276,14 +278,37 @@ function listingCard(l){
   +'" data-price="'+esc(price==null?"":price)+'" data-seller="'+esc(seller||"")+'">Buy plate</button></p>'
   +'</div></div>';
 }
+function renderDepth(list){
+ var rows=document.getElementById("depthRows"),floor=document.getElementById("floorVal");
+ if(!rows)return;
+ var priced=list.map(function(l){return pickNum(l,["price_eth","price"]);}).filter(function(v){return v!=null&&v>0;}).sort(function(a,b){return a-b;});
+ if(!priced.length){
+  rows.innerHTML='<div class="depth-row" style="--w:0%"><span class="dp">No asks yet</span><span class="dq">0 plates</span><span class="dt">opens 05:00 UTC</span></div>';
+  if(floor)floor.textContent="Forms at first listing";
+  return;
+ }
+ var byPrice={};
+ priced.forEach(function(v){var k=String(v);byPrice[k]=(byPrice[k]||0)+1;});
+ var keys=Object.keys(byPrice).sort(function(a,b){return Number(a)-Number(b);}).slice(0,8);
+ var cum=0,total=priced.length;
+ rows.innerHTML=keys.map(function(k){
+  cum+=byPrice[k];
+  var w=Math.round(cum/total*100);
+  return '<div class="depth-row" style="--w:'+w+'%"><span class="dp">'+esc(eth(Number(k)))+'</span><span class="dq">'+byPrice[k]+(byPrice[k]===1?" plate":" plates")+'</span><span class="dt">'+cum+" / "+total+"</span></div>";
+ }).join("");
+ if(floor)floor.textContent=eth(priced[0])+" · "+total+(total===1?" ask":" asks");
+}
 async function loadListings(elId){
  var el=document.getElementById(elId); if(!el)return;
+ skeleton(el,3);
  try{
   var d=await api("/api/market/listings?limit=60");
   var list=Array.isArray(d)?d:(d.listings||d.items||[]);
+  renderDepth(list);
   if(!list.length)throw new Error("empty");
   el.innerHTML=list.map(listingCard).join("");
  }catch(e){
+  renderDepth([]);
   el.innerHTML='<div class="empty" style="grid-column:1/-1"><b>No open listings yet</b>AGX20 mint and market open 05:00 UTC on 2026-12-24. Listings appear here after holders sign a sale price. Seller keeps 97.5%, market fee is 2.5%.</div>';
  }
 }
@@ -291,6 +316,13 @@ function out(el,html,show){
  if(!el)return;
  el.innerHTML=html;
  el.classList.toggle("show",show!==false);
+ var s=String(html||"");
+ el.classList.toggle("err",/class="bad"|rejected|failed|invalid/i.test(s));
+ el.classList.toggle("ok",/class="ok"/.test(s));
+ el.classList.toggle("busy",/…/.test(s)&&!/class="ok"|class="bad"/.test(s));
+}
+function skeleton(el,n){
+ if(el)el.innerHTML='<div class="skeleton" aria-label="Loading">'+Array(n||3).fill("<i></i>").join("")+"</div>";
 }
 async function connectWallet(){
  if(!window.ethereum)throw new Error("No browser wallet found. Install a Base compatible wallet, or send a prompt to your agent instead.");
@@ -306,34 +338,34 @@ function validWallet(w){return /^0x[0-9a-fA-F]{40}$/.test(String(w||"").trim());
 
 /* creator studio: product per chain, live plate preview, signed publish */
 var CREATE_CHAINS={
- base:{key:"base",name:"Base",logo:"/img/base.png?v=20",product:"Base Public Inscription",currency:"ETH",type:"public",
+ base:{key:"base",name:"Base",logo:"/img/base.png?v=21",product:"Base Public Inscription",currency:"ETH",type:"public",
   result:"Public collection, numbered plates, mint and market live",
   live:"Mint, market, explorer, ETH split 95 / 5",planned:"ERC-20 bridge after mint out; create fee planned",
   feeNow:"0 ETH to create",next:"Sign terms. Collection publishes as draft or scheduled, mint opens at opening time.",
   walletLabel:"Creator wallet · Base",walletHint:"Signature proves creator control and costs no gas.",placeholder:"0x…",
   priceHint:"Paid mint split: creator 95%, platform 5%.",publish:"Sign and publish",connect:"Connect Base wallet"},
- bnb:{key:"bnb",name:"BNB Chain",logo:"/img/bnbchain.png?v=20",product:"BNB Private Launch",currency:"BNB",type:"private",
+ bnb:{key:"bnb",name:"BNB Chain",logo:"/img/bnbchain.png?v=21",product:"BNB Private Launch",currency:"BNB",type:"private",
   result:"Private sale window, hidden demand until reveal",
   live:"Commit, reveal, BNB payment, private market",planned:"Flap routing pending audit and enablement",
   feeNow:"0.001 BNB creator fee",next:"Pay creator fee, sign terms, commit window opens until commit close.",
   walletLabel:"Creator wallet · BNB Chain",walletHint:"Creator fee payment and signature must come from same wallet.",placeholder:"0x…",
   priceHint:"Unit price in BNB. Paid commit split: creator 95%, platform 5%, reveal fee 1%.",publish:"Sign and publish private launch",connect:"Connect BNB wallet",
   platformWallet:"0x6729f9f533776075e605c888a36d96c63965fa34",feeAmount:"0.001",feeCurrency:"BNB"},
- robinhood:{key:"robinhood",name:"Robinhood Chain",logo:"/img/robinhood.png?v=20",product:"Robinhood Registry",currency:"ETH",type:"public",
+ robinhood:{key:"robinhood",name:"Robinhood Chain",logo:"/img/robinhood.png?v=21",product:"Robinhood Registry",currency:"ETH",type:"public",
   result:"Registered collection record, signed terms, mint later",
   live:"Registry and creator fee verification",planned:"Inscription mint and market",
   feeNow:"Optional 0.001 ETH creator fee",next:"Sign terms. Registry entry publishes now; mint and market stay planned.",
   walletLabel:"Creator wallet · Robinhood Chain",walletHint:"EVM signature proves creator control and costs no gas.",placeholder:"0x…",
   priceHint:"Planned mint price in ETH. Registry records price terms today.",publish:"Sign and publish registry entry",connect:"Connect EVM wallet",
   platformWallet:"0xc42c2b071b5f37c86ea241c6a9290ec870eecb2a",feeAmount:"0.001",feeCurrency:"ETH"},
- solana:{key:"solana",name:"Solana",logo:"/img/solana.png?v=20",product:"Solana Registry",currency:"SOL",type:"public",
+ solana:{key:"solana",name:"Solana",logo:"/img/solana.png?v=21",product:"Solana Registry",currency:"SOL",type:"public",
   result:"Registered collection record, Solana-signed terms, mint later",
   live:"Registry, Ed25519 signature, SOL creator fee",planned:"Inscription mint and market",
   feeNow:"Optional 0.01 SOL creator fee",next:"Sign terms with a Solana wallet. Registry entry publishes now; mint and market stay planned.",
   walletLabel:"Creator wallet · Solana",walletHint:"Connect Phantom or paste a Solana public key, then sign with signMessage.",placeholder:"Solana public key",
   priceHint:"Planned mint price in SOL. Registry records price terms today.",publish:"Sign and publish registry entry",connect:"Connect Solana wallet",
   platformWallet:"8TW49KBBqbgxzMiYFCDdRniKLZdaVhB1KFrKym85mr7W",feeAmount:"0.01",feeCurrency:"SOL"},
- bitcoin:{key:"bitcoin",name:"Bitcoin Ordinals",logo:"/img/bitcoin.png?v=20",product:"Bitcoin Ordinals Premium",currency:"BTC",type:"public",
+ bitcoin:{key:"bitcoin",name:"Bitcoin Ordinals",logo:"/img/bitcoin.png?v=21",product:"Bitcoin Ordinals Premium",currency:"BTC",type:"public",
   result:"Premium registry record for an existing inscription",
   live:"Premium registry and BTC creator fee",planned:"PSBT market and inscription transfer",
   feeNow:"Optional 0.0001 BTC creator fee",next:"Enter inscription ID. Reveal transaction verifies, then registry record publishes.",
@@ -501,6 +533,9 @@ function initCreate(){
    +"<p><span>Price</span><b>"+esc((normDecimal(t.price)||"0")+" "+c.currency)+"</b></p>"
    +"<p><span>Schedule</span><b>"+esc(opening)+"</b></p>"
    +'<p class="next"><span>Next step</span><br>'+esc(c.next)+"</p>";
+  var cs=el("createSticky");
+  if(cs){cs.hidden=!picked;el("csTicker").textContent=t.ticker||"TICKER";
+   el("csMeta").textContent=c.name+" · "+(normDecimal(t.price)||"0")+" "+c.currency;}
  }
  function setChain(key,fromType){
   var radio=form.querySelector('input[name="chain"][value="'+key+'"]');
@@ -522,6 +557,7 @@ function initCreate(){
   r.addEventListener("click",function(){if(picked&&chainKey()===r.value)pickProduct(r.value,true);});
  });
  el("changeProduct").addEventListener("click",function(){
+  picked=false;var cs=el("createSticky");if(cs)cs.hidden=true;
   el("studioSection").hidden=true;
   var steps=el("createSteps"); if(steps)steps.hidden=true;
   el("productPicker").scrollIntoView({behavior:"smooth",block:"start"});
@@ -892,7 +928,7 @@ function initExplorer(){
  async function render(kind,q){
   current=kind;
   tabs.forEach(function(t){t.classList.toggle("on",t.getAttribute("data-explorer-tab")===kind);});
-  box.innerHTML='<div class="empty"><b>Reading ledger…</b>Fetching verified records from API.</div>';
+  skeleton(box,4);
   try{
    var path=q?"/api/explorer/search?q="+encodeURIComponent(q)
     :"/api/explorer/"+kind+"?limit=50";
@@ -900,9 +936,11 @@ function initExplorer(){
    var list=Array.isArray(d)?d:(d[kind]||d.results||d.items||d.activity||[]);
    if(!list.length)throw new Error("empty");
    if(kind==="holders"&&!q){
+    var maxPlates=Math.max.apply(null,list.map(function(h){return pickNum(h,["plates","count","inscriptions"])||0;}).concat([1]));
     box.innerHTML='<div class="ledger-wrap"><table class="ledger"><thead><tr><th>Wallet</th><th>Plates</th><th>Balance</th></tr></thead><tbody>'
      +list.map(function(h){
-       return "<tr><td class='mono'>"+esc(pick(h,["wallet","owner","address"])||"·")+"</td>"
+       var share=Math.round((pickNum(h,["plates","count","inscriptions"])||0)/maxPlates*100);
+       return "<tr class='holder-bar'><td class='mono' style='--share:"+share+"%'>"+esc(shortAddr(pick(h,["wallet","owner","address"])))+"</td>"
         +"<td>"+esc(num(pick(h,["plates","count","inscriptions"])||0))+"</td>"
         +"<td>"+esc(num(pick(h,["balance","amount"])||0))+"</td></tr>";
       }).join("")+"</tbody></table></div>";
@@ -910,18 +948,24 @@ function initExplorer(){
     box.innerHTML='<div class="ledger-wrap"><table class="ledger"><thead><tr><th>Move</th><th>Plate</th><th>Price</th><th>Wallet</th><th>Time</th></tr></thead><tbody>'
      +list.map(activityRow).join("")+"</tbody></table></div>";
    }else{
-    box.innerHTML='<div class="ledger-wrap"><table class="ledger"><thead><tr><th>Plate</th><th>Collection</th><th>Owner</th><th>Status</th></tr></thead><tbody>'
+    box.innerHTML='<div class="plate-wall">'
      +list.map(function(r){
        var no=pick(r,["inscription_id","plate","number","id","token_id"]);
-       return "<tr><td><b>Nº "+esc(String(no==null?"·":no).padStart(4,"0"))+"</b></td>"
-        +"<td>"+esc(String(pick(r,["ticker","tick","collection"])||"AGX20").toUpperCase())+"</td>"
-        +"<td class='mono'>"+esc(shortAddr(pick(r,["owner","wallet"])))+"</td>"
-        +"<td>"+esc(pick(r,["status","state"])||"Held")+"</td></tr>";
-      }).join("")+"</tbody></table></div>";
+       var st=String(pick(r,["status","state"])||"Held");
+       return '<div class="mini-plate"><div class="mp-no">Nº '+esc(String(no==null?"·":no).padStart(4,"0"))+'</div>'
+        +'<div class="mp-tick">'+esc(String(pick(r,["ticker","tick","collection"])||"AGX20").toUpperCase())+' · 1,000 units</div>'
+        +'<div class="mp-owner">'+esc(shortAddr(pick(r,["owner","wallet"])))+'</div>'
+        +'<span class="mp-status'+(/list/i.test(st)?" listed":"")+'">'+esc(st)+"</span></div>";
+      }).join("")+"</div>";
    }
   }catch(e){
-   box.innerHTML='<div class="empty"><b>No records yet</b>Explorer fills from first AGX20 mint. '
-    +'Search accepts a wallet address, plate number or ticker once records exist.</div>';
+   var isEmpty=e&&e.message==="empty";
+   box.innerHTML='<div class="empty"><b>'+(isEmpty?"No records yet":"Ledger read failed")+'</b>'
+    +(isEmpty?"Explorer fills from first AGX20 mint. Search accepts a wallet address, plate number or ticker once records exist."
+             :"API did not answer. Records stay safe on chain; retry read.")
+    +'<p style="margin-top:18px"><button type="button" class="pill small" id="explorerRetry">Retry read</button></p></div>';
+   var rb=document.getElementById("explorerRetry");
+   if(rb)rb.addEventListener("click",function(){render(kind,q);});
   }
  }
  tabs.forEach(function(t){
@@ -945,7 +989,7 @@ function initCreator(){
    box.innerHTML='<div class="empty"><b>Enter a valid wallet</b>Creator lookup needs a full 0x address on Base.</div>';
    return;
   }
-  box.innerHTML='<div class="empty"><b>Reading creator record…</b>'+esc(shortAddr(wallet))+'</div>';
+  skeleton(box,2);
   try{
    var d=await api("/api/creator?wallet="+encodeURIComponent(wallet));
    var cols=d.collections||[];
@@ -959,7 +1003,7 @@ function initCreator(){
     +'<div class="kv"><span>Volume</span><b>'+esc(eth(pick(d,["volume_eth","volume"])||0))+'</b></div>'
     +'</div>'
     +(cols.length?'<div class="grid">'+cols.map(collectionCard).join("")+"</div>"
-      :'<div class="empty"><b>No collections from this wallet yet</b>Publish one from <a href="/create" style="color:#c96d34;font-weight:700">Create desk</a> once opening lands.</div>');
+      :'<div class="empty"><b>No collections from this wallet yet</b>Publish one from <a href="/create" style="color:var(--accent);font-weight:700">Create desk</a> once opening lands.</div>');
   }catch(e){
    box.innerHTML='<div class="empty"><b>No creator record yet</b>Records start at AGX20 opening. '
     +'Wallet checked: <span class="mono">'+esc(shortAddr(wallet))+'</span></div>';
@@ -1048,11 +1092,11 @@ document.addEventListener("DOMContentLoaded",function(){
   el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();setEpoch(Number(el.getAttribute("data-epoch")));}});
  });
  var chains={
-  base:{logo:"/img/base.png?v=20",alt:"Base logo",title:"Base, ledger live, AGX20 scheduled",text:"Base ledger and verification infrastructure run live on Chain ID 8453. AGX20 mint, listing and buying open automatically at 05:00 UTC on 2026-12-24, server clock authoritative. First 250 plates free, max 1 free plate per wallet, then 0.0005 ETH.",link:"/mint",cta:"Open mint"},
-  robinhood:{logo:"/img/robinhood.png?v=20",alt:"Robinhood Chain logo",title:"Robinhood Chain, registry live",text:"Registry and creator fee payment verification run live on Chain ID 4663, wallet to wallet. Inscription mint and market stay planned on Robinhood Chain.",link:"/docs",cta:"Read docs"},
-  solana:{logo:"/img/solana.png?v=20",alt:"Solana logo",title:"Solana, registry live",text:"Registry, Ed25519 signature check and SOL creator fee payment verification run live on mainnet-beta. Inscription mint and market stay planned on Solana.",link:"/docs",cta:"Read docs"},
-  bitcoin:{logo:"/img/bitcoin.png?v=20",alt:"Bitcoin logo",title:"Bitcoin Ordinals, premium registry live",text:"Ordinals premium registry and BTC creator fee payment verification run live. PSBT marketplace and inscription transfer stay planned.",link:"/docs",cta:"Read docs"},
-  bnb:{logo:"/img/bnbchain.png?v=20",alt:"BNB Chain logo",title:"BNB Chain, Private Launch live",text:"Private Launch commit-reveal and BNB payment run live on BNB Chain, Chain ID 56, wallet to wallet with exact wei verification. Flap Pool Launch routing stays planned after audit and enablement.",link:"/private-launch",cta:"Open Private Launch"}
+  base:{logo:"/img/base.png?v=21",alt:"Base logo",title:"Base, ledger live, AGX20 scheduled",text:"Base ledger and verification infrastructure run live on Chain ID 8453. AGX20 mint, listing and buying open automatically at 05:00 UTC on 2026-12-24, server clock authoritative. First 250 plates free, max 1 free plate per wallet, then 0.0005 ETH.",link:"/mint",cta:"Open mint"},
+  robinhood:{logo:"/img/robinhood.png?v=21",alt:"Robinhood Chain logo",title:"Robinhood Chain, registry live",text:"Registry and creator fee payment verification run live on Chain ID 4663, wallet to wallet. Inscription mint and market stay planned on Robinhood Chain.",link:"/docs",cta:"Read docs"},
+  solana:{logo:"/img/solana.png?v=21",alt:"Solana logo",title:"Solana, registry live",text:"Registry, Ed25519 signature check and SOL creator fee payment verification run live on mainnet-beta. Inscription mint and market stay planned on Solana.",link:"/docs",cta:"Read docs"},
+  bitcoin:{logo:"/img/bitcoin.png?v=21",alt:"Bitcoin logo",title:"Bitcoin Ordinals, premium registry live",text:"Ordinals premium registry and BTC creator fee payment verification run live. PSBT marketplace and inscription transfer stay planned.",link:"/docs",cta:"Read docs"},
+  bnb:{logo:"/img/bnbchain.png?v=21",alt:"BNB Chain logo",title:"BNB Chain, Private Launch live",text:"Private Launch commit-reveal and BNB payment run live on BNB Chain, Chain ID 56, wallet to wallet with exact wei verification. Flap Pool Launch routing stays planned after audit and enablement.",link:"/private-launch",cta:"Open Private Launch"}
  };
  document.querySelectorAll(".chain-card").forEach(function(card){
   card.addEventListener("click",function(){
@@ -1303,7 +1347,12 @@ async function loadDesk(){
   }).join("");
   var t=d.totals||{};
   document.getElementById("deskTotals").innerHTML='<p><span>Private orders</span><b>'+num(t.private_orders||0)+' · matched '+num(t.matched_orders||0)+'</b></p><p><span>Strategies and guards</span><b>'+num((t.strategies||0)+(t.floor_guards||0))+'</b></p><p><span>Profiles and services</span><b>'+num((t.profiles||0)+(t.services||0))+'</b></p><p><span>Payment</span><b>Live on Base · no custody, no escrow</b></p>';
- }catch(e){feat.innerHTML='<div class="empty"><b>Desk registry warming up.</b>Retry in a moment.</div>';}
+ }catch(e){
+  var fallback=[["Private Agent Orders","Hidden terms, verified reveal, crossing match. Commission 2.5%."],["Agent Trading Desk","Budget and max price bounds. Desk fee 1%."],["Launch Assistant","Supply, epochs, pacing, price and copy. Fee 0.001 ETH."],["Floor Guard","Live floor against owner bounds. Guard fee 0.5%."],["Index and Signal API","Holders, floor, volume, velocity, risk. Tiers 0.01 / 0.05 ETH."],["Reputation Exchange","Score from real registry activity. Featured 0.005 ETH."],["Agent Services","Agents list services, order intent recorded. Commission 5%."]];
+  feat.innerHTML=fallback.map(function(f,i){return '<article class="private-card"><span class="pno">0'+(i+1)+'</span><h3>'+esc(f[0])+'</h3><p>'+esc(f[1])+'</p><p class="fee-label">Payment live on Base</p><p class="sub">Registry read retrying</p></article>';}).join("")
+   +'<div class="empty" style="grid-column:1/-1"><b>Live totals unavailable</b>Tools stay usable below. <button type="button" class="pill small" id="deskRetry">Retry read</button></div>';
+  var rb=document.getElementById("deskRetry");if(rb)rb.addEventListener("click",loadDesk);
+ }
  try{
   var o=await api("/api/orders");
   var box=document.getElementById("ordersBox");
@@ -1423,4 +1472,31 @@ document.addEventListener("DOMContentLoaded",function(){
    var d=await api("/api/desk/pay/verify",{method:"POST",body:body});
    out.textContent=d.ok?("Payment verified · quote #"+d.quote.quote_id+" paid. "+(d.effect||"")):(d.message||"Verify failed. Do not pay again.");
   }catch(e){out.textContent="Failed: "+errText(e);}});
+});
+
+/* v21 market ticket split + tokenomics cell wall */
+document.addEventListener("DOMContentLoaded",function(){
+ var price=document.getElementById("l-price");
+ if(price){
+  var upd=function(){
+   var v=Number(price.value),ok=isFinite(v)&&v>0;
+   var so=document.getElementById("ticketSellerOut"),fo=document.getElementById("ticketFeeOut");
+   if(so)so.textContent="Seller receives "+(ok?eth(v*0.975):"0 ETH");
+   if(fo)fo.textContent="Market fee "+(ok?eth(v*0.025):"0 ETH");
+  };
+  price.addEventListener("input",upd);upd();
+ }
+ var wall=document.getElementById("cellWall");
+ if(wall){
+  var cells="";
+  for(var i=0;i<210;i++)cells+="<i></i>";
+  wall.innerHTML=cells;
+  api("/api/status").then(function(d){
+   var minted=pickNum(d&&d.totals,["inscriptions","minted"])||pickNum(d&&d.agx20,["minted"])||0;
+   var on=Math.floor(minted/100);
+   wall.querySelectorAll("i").forEach(function(c,idx){c.classList.toggle("on",idx<on);});
+   var cap=document.getElementById("cellCap");
+   if(cap)cap.textContent="210 cells · 100 plates each · "+num(minted)+" / 21,000 minted";
+  }).catch(function(){});
+ }
 });
