@@ -12,6 +12,13 @@
 - Settlement: wallet to wallet, no custody, listing by signature
 - Bridge: planned ERC-20 conversion after mint out, planned 1 percent fee, not live
 
+## Chain roadmap
+- Base: live, chain ID 8453
+- BNB Chain: Private Launch commit-reveal live, payment planned, chain ID 56
+- Robinhood Chain: next phase planned, backend testing pending
+- Solana: phase two planned, backend testing pending
+- Bitcoin Ordinals: premium collections and index planned
+
 ## Pages
 - Home: https://agentmarket.exchange/
 - Launchpad: https://agentmarket.exchange/launchpad

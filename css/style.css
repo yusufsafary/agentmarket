@@ -382,3 +382,5 @@ body.page-index:after{content:"";position:fixed;inset:0;pointer-events:none;z-in
 .page-index .chain-card,.page-index .private-card,.page-index .lane,.page-index .faq details,.page-index .stat{background:rgba(20,22,26,.88);backdrop-filter:blur(6px)}
 @media(max-width:640px){body.page-index:before{background-size:42px 42px;opacity:.75}body.page-index:after{opacity:.7}}
 @media(prefers-reduced-motion:reduce){body.page-index:before{animation:none}}
+
+.chain-card[data-chain="robinhood"] img,.chain-card[data-chain="solana"] img,.chain-card[data-chain="bitcoin"] img{border-radius:14px;padding:9px;box-sizing:border-box}

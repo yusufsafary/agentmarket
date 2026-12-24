@@ -550,7 +550,9 @@ document.addEventListener("DOMContentLoaded",function(){
  });
  var chains={
   base:{logo:"/img/base.png?v=11",alt:"Base logo",title:"Base, live now",text:"AGX20 plates, creator collections, wallet to wallet sales, and ledger verification all settle on Base in ETH. Opening soon status still holds mint until launch.",link:"/docs",cta:"Read docs"},
-  bridge:{logo:"/img/base.png?v=11",alt:"Base logo",title:"Base ERC-20 bridge, planned",text:"Bridge opens per collection after mint out, with a planned 1% fee. Until then, plates trade as numbered inscriptions on Base. No ERC-20 supply circulates yet.",link:"/bridge",cta:"Read bridge plan"},
+  robinhood:{logo:"/img/robinhood.png?v=11",alt:"Robinhood Chain logo",title:"Robinhood Chain, next phase",text:"EVM inscription lane sits next in roadmap order. Support stays planned until payment and verification pass backend testing. No live claim yet.",link:"/docs",cta:"Read docs"},
+  solana:{logo:"/img/solana.png?v=11",alt:"Solana logo",title:"Solana, planned phase two",text:"Solana inscription lane follows Robinhood Chain. Support stays planned until backend payment and verification pass testing. No live claim yet.",link:"/docs",cta:"Read docs"},
+  bitcoin:{logo:"/img/bitcoin.png?v=11",alt:"Bitcoin logo",title:"Bitcoin Ordinals, premium planned",text:"Premium Ordinals collections and index close roadmap order. Support stays planned until inscription indexing and verification pass testing.",link:"/docs",cta:"Read docs"},
   bnb:{logo:"/img/bnbchain.png?v=11",alt:"BNB Chain logo",title:"BNB Chain, Private Launch live",text:"Private Launch commit-reveal registry runs on BNB Chain, Chain ID 56. BNB payment and Flap Pool Launch routing stay planned until audit, enablement, and a launch announcement.",link:"/private-launch",cta:"Open Private Launch"}
  };
  document.querySelectorAll(".chain-card").forEach(function(card){
