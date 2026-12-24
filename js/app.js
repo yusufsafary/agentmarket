@@ -306,34 +306,34 @@ function validWallet(w){return /^0x[0-9a-fA-F]{40}$/.test(String(w||"").trim());
 
 /* creator studio: product per chain, live plate preview, signed publish */
 var CREATE_CHAINS={
- base:{key:"base",name:"Base",logo:"/img/base.png?v=19",product:"Public inscription plates",currency:"ETH",type:"public",
+ base:{key:"base",name:"Base",logo:"/img/base.png?v=20",product:"Base Public Inscription",currency:"ETH",type:"public",
   result:"Public collection, numbered plates, mint and market live",
   live:"Mint, market, explorer, ETH split 95 / 5",planned:"ERC-20 bridge after mint out; create fee planned",
   feeNow:"0 ETH to create",next:"Sign terms. Collection publishes as draft or scheduled, mint opens at opening time.",
   walletLabel:"Creator wallet · Base",walletHint:"Signature proves creator control and costs no gas.",placeholder:"0x…",
   priceHint:"Paid mint split: creator 95%, platform 5%.",publish:"Sign and publish",connect:"Connect Base wallet"},
- bnb:{key:"bnb",name:"BNB Chain",logo:"/img/bnbchain.png?v=19",product:"Private launch · commit-reveal",currency:"BNB",type:"private",
+ bnb:{key:"bnb",name:"BNB Chain",logo:"/img/bnbchain.png?v=20",product:"BNB Private Launch",currency:"BNB",type:"private",
   result:"Private sale window, hidden demand until reveal",
   live:"Commit, reveal, BNB payment, private market",planned:"Flap routing pending audit and enablement",
   feeNow:"0.001 BNB creator fee",next:"Pay creator fee, sign terms, commit window opens until commit close.",
   walletLabel:"Creator wallet · BNB Chain",walletHint:"Creator fee payment and signature must come from same wallet.",placeholder:"0x…",
   priceHint:"Unit price in BNB. Paid commit split: creator 95%, platform 5%, reveal fee 1%.",publish:"Sign and publish private launch",connect:"Connect BNB wallet",
   platformWallet:"0x6729f9f533776075e605c888a36d96c63965fa34",feeAmount:"0.001",feeCurrency:"BNB"},
- robinhood:{key:"robinhood",name:"Robinhood Chain",logo:"/img/robinhood.png?v=19",product:"Inscription registry entry",currency:"ETH",type:"public",
+ robinhood:{key:"robinhood",name:"Robinhood Chain",logo:"/img/robinhood.png?v=20",product:"Robinhood Registry",currency:"ETH",type:"public",
   result:"Registered collection record, signed terms, mint later",
   live:"Registry and creator fee verification",planned:"Inscription mint and market",
   feeNow:"Optional 0.001 ETH creator fee",next:"Sign terms. Registry entry publishes now; mint and market stay planned.",
   walletLabel:"Creator wallet · Robinhood Chain",walletHint:"EVM signature proves creator control and costs no gas.",placeholder:"0x…",
   priceHint:"Planned mint price in ETH. Registry records price terms today.",publish:"Sign and publish registry entry",connect:"Connect EVM wallet",
   platformWallet:"0xc42c2b071b5f37c86ea241c6a9290ec870eecb2a",feeAmount:"0.001",feeCurrency:"ETH"},
- solana:{key:"solana",name:"Solana",logo:"/img/solana.png?v=19",product:"Inscription registry entry",currency:"SOL",type:"public",
+ solana:{key:"solana",name:"Solana",logo:"/img/solana.png?v=20",product:"Solana Registry",currency:"SOL",type:"public",
   result:"Registered collection record, Solana-signed terms, mint later",
   live:"Registry, Ed25519 signature, SOL creator fee",planned:"Inscription mint and market",
   feeNow:"Optional 0.01 SOL creator fee",next:"Sign terms with a Solana wallet. Registry entry publishes now; mint and market stay planned.",
   walletLabel:"Creator wallet · Solana",walletHint:"Connect Phantom or paste a Solana public key, then sign with signMessage.",placeholder:"Solana public key",
   priceHint:"Planned mint price in SOL. Registry records price terms today.",publish:"Sign and publish registry entry",connect:"Connect Solana wallet",
   platformWallet:"8TW49KBBqbgxzMiYFCDdRniKLZdaVhB1KFrKym85mr7W",feeAmount:"0.01",feeCurrency:"SOL"},
- bitcoin:{key:"bitcoin",name:"Bitcoin Ordinals",logo:"/img/bitcoin.png?v=19",product:"Ordinals premium registry",currency:"BTC",type:"public",
+ bitcoin:{key:"bitcoin",name:"Bitcoin Ordinals",logo:"/img/bitcoin.png?v=20",product:"Bitcoin Ordinals Premium",currency:"BTC",type:"public",
   result:"Premium registry record for an existing inscription",
   live:"Premium registry and BTC creator fee",planned:"PSBT market and inscription transfer",
   feeNow:"Optional 0.0001 BTC creator fee",next:"Enter inscription ID. Reveal transaction verifies, then registry record publishes.",
@@ -487,6 +487,7 @@ function initCreate(){
   var art=el("ppArt");
   if(t.image_url&&/^https:\/\//.test(t.image_url)){art.src=t.image_url;art.hidden=false;}
   else{art.hidden=true;art.removeAttribute("src");}
+  var sp=el("selectedProduct"); if(sp)sp.textContent=c.product;
   /* summary */
   var opening=c.key==="bnb"
    ?"Commit closes "+(dtIso("c-commit-close")||"set UTC time")+" · reveal "+(dtIso("c-reveal")||"set UTC time")
@@ -508,8 +509,22 @@ function initCreate(){
   if(type)type.checked=true;
   render();
  }
+ var picked=false;
+ function pickProduct(key,scroll){
+  picked=true;setChain(key);
+  el("studioSection").hidden=false;
+  var steps=el("createSteps"); if(steps)steps.hidden=false;
+  try{history.replaceState(null,"","/create?product="+key);}catch(e){}
+  if(scroll)el("studioSection").scrollIntoView({behavior:"smooth",block:"start"});
+ }
  form.querySelectorAll('input[name="chain"]').forEach(function(r){
-  r.addEventListener("change",function(){setChain(r.value);});
+  r.addEventListener("change",function(){pickProduct(r.value,true);});
+  r.addEventListener("click",function(){if(picked&&chainKey()===r.value)pickProduct(r.value,true);});
+ });
+ el("changeProduct").addEventListener("click",function(){
+  el("studioSection").hidden=true;
+  var steps=el("createSteps"); if(steps)steps.hidden=true;
+  el("productPicker").scrollIntoView({behavior:"smooth",block:"start"});
  });
  form.querySelectorAll('input[name="launch_type"]').forEach(function(r){
   r.addEventListener("change",function(){
@@ -526,6 +541,8 @@ function initCreate(){
  el("c-commit-close").value=dtLocalUTC(Date.now()+7*86400000);
  el("c-reveal").value=dtLocalUTC(Date.now()+8*86400000);
  render();
+ var want=new URLSearchParams(location.search).get("product");
+ if(want&&CREATE_CHAINS[want])pickProduct(want,false);
 
  el("assistantBtn").addEventListener("click",async function(){
   var t=terms();
@@ -1031,11 +1048,11 @@ document.addEventListener("DOMContentLoaded",function(){
   el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();setEpoch(Number(el.getAttribute("data-epoch")));}});
  });
  var chains={
-  base:{logo:"/img/base.png?v=19",alt:"Base logo",title:"Base, ledger live, AGX20 scheduled",text:"Base ledger and verification infrastructure run live on Chain ID 8453. AGX20 mint, listing and buying open automatically at 05:00 UTC on 2026-12-24, server clock authoritative. First 250 plates free, max 1 free plate per wallet, then 0.0005 ETH.",link:"/mint",cta:"Open mint"},
-  robinhood:{logo:"/img/robinhood.png?v=19",alt:"Robinhood Chain logo",title:"Robinhood Chain, registry live",text:"Registry and creator fee payment verification run live on Chain ID 4663, wallet to wallet. Inscription mint and market stay planned on Robinhood Chain.",link:"/docs",cta:"Read docs"},
-  solana:{logo:"/img/solana.png?v=19",alt:"Solana logo",title:"Solana, registry live",text:"Registry, Ed25519 signature check and SOL creator fee payment verification run live on mainnet-beta. Inscription mint and market stay planned on Solana.",link:"/docs",cta:"Read docs"},
-  bitcoin:{logo:"/img/bitcoin.png?v=19",alt:"Bitcoin logo",title:"Bitcoin Ordinals, premium registry live",text:"Ordinals premium registry and BTC creator fee payment verification run live. PSBT marketplace and inscription transfer stay planned.",link:"/docs",cta:"Read docs"},
-  bnb:{logo:"/img/bnbchain.png?v=19",alt:"BNB Chain logo",title:"BNB Chain, Private Launch live",text:"Private Launch commit-reveal and BNB payment run live on BNB Chain, Chain ID 56, wallet to wallet with exact wei verification. Flap Pool Launch routing stays planned after audit and enablement.",link:"/private-launch",cta:"Open Private Launch"}
+  base:{logo:"/img/base.png?v=20",alt:"Base logo",title:"Base, ledger live, AGX20 scheduled",text:"Base ledger and verification infrastructure run live on Chain ID 8453. AGX20 mint, listing and buying open automatically at 05:00 UTC on 2026-12-24, server clock authoritative. First 250 plates free, max 1 free plate per wallet, then 0.0005 ETH.",link:"/mint",cta:"Open mint"},
+  robinhood:{logo:"/img/robinhood.png?v=20",alt:"Robinhood Chain logo",title:"Robinhood Chain, registry live",text:"Registry and creator fee payment verification run live on Chain ID 4663, wallet to wallet. Inscription mint and market stay planned on Robinhood Chain.",link:"/docs",cta:"Read docs"},
+  solana:{logo:"/img/solana.png?v=20",alt:"Solana logo",title:"Solana, registry live",text:"Registry, Ed25519 signature check and SOL creator fee payment verification run live on mainnet-beta. Inscription mint and market stay planned on Solana.",link:"/docs",cta:"Read docs"},
+  bitcoin:{logo:"/img/bitcoin.png?v=20",alt:"Bitcoin logo",title:"Bitcoin Ordinals, premium registry live",text:"Ordinals premium registry and BTC creator fee payment verification run live. PSBT marketplace and inscription transfer stay planned.",link:"/docs",cta:"Read docs"},
+  bnb:{logo:"/img/bnbchain.png?v=20",alt:"BNB Chain logo",title:"BNB Chain, Private Launch live",text:"Private Launch commit-reveal and BNB payment run live on BNB Chain, Chain ID 56, wallet to wallet with exact wei verification. Flap Pool Launch routing stays planned after audit and enablement.",link:"/private-launch",cta:"Open Private Launch"}
  };
  document.querySelectorAll(".chain-card").forEach(function(card){
   card.addEventListener("click",function(){
