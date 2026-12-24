@@ -11,27 +11,27 @@
 <meta property="og:description" content="Buy and sell numbered inscription plates wallet to wallet on Base. Seller keeps 97.5%, market fee 2.5%, no custody.">
 <meta property="og:url" content="https://agentmarket.exchange/market">
 <link rel="canonical" href="https://agentmarket.exchange/market">
-<meta property="og:image" content="https://agentmarket.exchange/img/og.png?v=33">
+<meta property="og:image" content="https://agentmarket.exchange/img/og.png?v=34">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:site" content="@AGX20exchange">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Market · Agent Market">
 <meta name="twitter:description" content="Buy and sell numbered inscription plates wallet to wallet on Base. Seller keeps 97.5%, market fee 2.5%, no custody.">
-<meta name="twitter:image" content="https://agentmarket.exchange/img/og.png?v=33">
+<meta name="twitter:image" content="https://agentmarket.exchange/img/og.png?v=34">
 <meta name="theme-color" content="#0a0b0d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js");window.__revealFallback=setTimeout(function(){document.querySelectorAll(".reveal").forEach(function(e){e.classList.add("in")})},3500);</script>
-<link rel="stylesheet" href="/css/style.css?v=33">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=33">
+<link rel="stylesheet" href="/css/style.css?v=34">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=34">
 <link rel="manifest" href="/manifest.webmanifest">
 </head>
 <body class="page-market">
 <header class="collar">
 <span class="stitch" aria-hidden="true"></span>
-<a class="brand" href="/"><img src="/img/logo.svg?v=33" width="32" height="32" alt="Agent Market logo">Agent <em>Market</em></a>
+<a class="brand" href="/"><img src="/img/logo.svg?v=34" width="32" height="32" alt="Agent Market logo">Agent <em>Market</em></a>
 <nav class="nav" aria-label="Main">
 <a data-nav="/launchpad" href="/launchpad">Launchpad</a>
 <a data-nav="/market" href="/market">Market</a>
@@ -44,90 +44,97 @@
 <a class="pill orange small cta" href="/create">Create</a>
 </header>
 
-<main><div class="wrap">
-<div class="page-hero">
-<p class="kicker">Market · Seller keeps 97.5%</p>
-<h1>Wallet to <span class="it">wallet.</span></h1>
-<p class="lede">Listing is a free signature. A plate stays in a seller wallet until a buyer pays 97.5% to seller and 2.5% market fee, both verified on Base.</p>
-<p style="margin-top:22px"><span class="soon-chip"><i></i><span data-mint-state>Live now · Base</span></span></p>
-<aside class="hero-specimen" aria-label="Plate Grid · Market status specimen"><div class="hs-top"><span>Plate Grid · Market</span><span>Nº 0001</span></div><div class="hs-tick">97.5%</div><div class="hs-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hs-rows"><p><span>Status</span><b>Live now · Base 8453</b></p><p><span>Terms</span><b>Seller 97.5% · fee 2.5%</b></p><p><span>Note</span><b>No custody</b></p></div></aside>
+<main><div class="wrap xwrap">
+<div class="xhead">
+ <div class="xpair"><img src="/img/base.png?v=34" width="34" height="34" alt="Base"><div><h1>AGX20 <span>/ ETH</span></h1><p><i class="xdot"></i>Live · Base 8453 · Plate market</p></div></div>
+ <div class="xstats">
+  <span><small>Floor</small><b data-st="floor">0.0075 ETH</b></span>
+  <span><small>Buyable</small><b data-st="buyable">2</b></span>
+  <span><small>Minted</small><b data-st="minted">201</b></span>
+  <span><small>Free left</small><b data-st="free-left">49</b></span>
+  <span><small>Seller keeps</small><b class="xgreen">97.5%</b></span>
+ </div>
+ <a class="pill solid small" href="/mint">Mint plate</a>
 </div>
-<div class="live-strip" aria-label="Market live numbers">
-<span><b data-st="floor">0.0078 ETH</b><small>Floor · buyable</small></span>
-<span><b data-st="buyable">1</b><small>Buyable listings</small></span>
-<span><b data-st="minted">199</b><small>Plates minted</small></span>
-<span><b data-st="free-left">51</b><small>Free left</small></span>
+<div class="xgrid">
+ <div class="xmain">
+  <section class="xpanel">
+   <div class="xpanel-head"><h2>Order book</h2><span>Asks · live</span></div>
+   <div class="depth" id="depthBox" aria-label="Listing depth ladder"><div class="depth-head"><span>Price ETH</span><span>Plates</span><span>Cumulative</span></div><div id="depthRows"><div class="depth-row" style="--w:0%"><span class="dp">No asks yet</span><span class="dq">0 plates</span><span class="dt">live</span></div></div><div class="depth-floor"><span>Floor</span><b id="floorVal">Forms at first listing</b></div></div>
+  </section>
+  <section class="xpanel">
+   <div class="xpanel-head"><h2>Open listings</h2><span id="listingCount" role="status"></span></div>
+   <div class="market-tools">
+    <label class="mt-search"><span>Plate</span><input id="listingSearch" type="search" inputmode="numeric" placeholder="Search Nº" aria-label="Search listing by plate number"></label>
+    <label class="mt-sort"><span>Sort</span><select id="listingSort" aria-label="Sort listings">
+    <option value="price-asc">Price · low first</option><option value="price-desc">Price · high first</option>
+    <option value="plate-asc">Plate · low first</option><option value="plate-desc">Plate · high first</option>
+    </select></label>
+   </div>
+   <div class="xcols" aria-hidden="true"><span>Plate</span><span>Price</span><span>Seller</span><span></span></div>
+   <div id="listingsGrid" class="xlist"></div>
+   <p class="xnote">Listing is a free signature. Plate stays in seller wallet until buyer pays 97.5% to seller plus 2.5% market fee, both verified on Base. No custody.</p>
+  </section>
+  <section class="xpanel">
+   <div class="xpanel-head"><h2>Market ledger</h2><span>Verified moves</span></div>
+   <div id="activityBox"></div>
+  </section>
+ </div>
+ <aside class="xside">
+  <section class="xpanel xtrade">
+   <div class="xtabs" role="tablist" aria-label="Trade desk">
+    <button type="button" class="xtab on" data-xtab="sell">Sell</button>
+    <button type="button" class="xtab" data-xtab="buy">Buy</button>
+    <button type="button" class="xtab" data-xtab="cancel">Cancel</button>
+   </div>
+   <div class="xpane on" data-xpane="sell">
+    <p class="hint">Sign a listing for a plate you own. Signing is free, moves nothing.</p>
+    <form id="listForm">
+     <div class="field"><label for="l-plate">Plate number</label><input id="l-plate" name="inscription_id" type="number" min="1" step="1" required placeholder="192"></div>
+     <div class="field"><label for="l-price">Price · ETH</label><input id="l-price" name="price_eth" type="number" min="0" step="0.0001" required placeholder="0.0075"></div>
+     <input id="l-ticker" name="ticker" value="AGX20" type="hidden">
+     <div class="field"><label for="l-seller">Seller wallet · Base</label><input id="l-seller" name="seller" placeholder="0x…" spellcheck="false"></div>
+     <div class="ticket-split"><div class="splitbar" role="img" aria-label="Seller keeps 97.5 percent, market fee 2.5 percent"><div class="seller" id="ticketSeller">Seller 97.5%</div><div class="fee">2.5%</div></div><div class="split-note"><span id="ticketSellerOut">Seller receives 0 ETH</span><span id="ticketFeeOut">Market fee 0 ETH</span></div></div>
+     <button class="pill solid xcta" type="submit">Sign listing</button>
+    </form>
+   </div>
+   <div class="xpane" data-xpane="buy" id="buyDesk">
+    <p class="hint">Pick a listing, Pay with Wallet sends seller leg plus fee leg, verification runs automatically.</p>
+    <form id="buyForm">
+     <div class="field"><label for="b-id">Listing ID</label><input id="b-id" name="listing_id" required spellcheck="false"></div>
+     <div class="field"><label for="b-buyer">Buyer wallet · Base</label><input id="b-buyer" name="buyer" placeholder="0x…" spellcheck="false"></div>
+     <div class="field"><label for="b-stx">Seller payment tx</label><input id="b-stx" name="seller_tx" placeholder="0x…" spellcheck="false"></div>
+     <div class="field"><label for="b-ftx">Market fee tx</label><input id="b-ftx" name="fee_tx" placeholder="0x…" spellcheck="false"></div>
+     <div class="receipt-legs"><div class="receipt-leg"><b>Leg 01 · Seller 97.5%</b><span>Verified on Base.</span></div><div class="receipt-leg"><b>Leg 02 · Fee 2.5%</b><span>Plate moves after both pass.</span></div></div>
+     <button class="pill solid xcta" type="button" id="payBuyBtn">Pay with Wallet</button>
+     <button class="pill xcta" type="submit">Verify purchase</button>
+    </form>
+   </div>
+   <div class="xpane" data-xpane="cancel">
+    <p class="hint">Cancel an open listing with a second signature. Free, instant.</p>
+    <form id="cancelForm">
+     <div class="field"><label for="x-id">Listing ID</label><input id="x-id" name="listing_id" placeholder="Listing ID from market" spellcheck="false"></div>
+     <div class="field"><label for="x-seller">Seller wallet · Base</label><input id="x-seller" name="seller" placeholder="0x…" spellcheck="false"></div>
+     <button class="pill xcta" type="submit">Sign cancellation</button>
+    </form>
+   </div>
+   <div class="out" id="marketOut" role="status"></div>
+  </section>
+  <section class="xpanel xhow">
+   <div class="xpanel-head"><h2>Settlement</h2><span>2 legs</span></div>
+   <ol><li><b>Sign</b><span>Listing signature, no gas, no custody.</span></li>
+   <li><b>Pay</b><span>97.5% seller, 2.5% fee, wallet to wallet.</span></li>
+   <li><b>Verify</b><span>Both Base txs checked, plate moves.</span></li></ol>
+  </section>
+ </aside>
 </div>
-<section class="block">
-<div class="sec-head">
-<div><p class="kicker">Open listings</p><h2>Plates for <span class="it">sale.</span></h2></div>
-<p>Listings read live from API. Prices in ETH on Base.</p>
-</div>
-<div class="depth" id="depthBox" aria-label="Listing depth ladder"><div class="depth-head"><span>Depth ladder</span><span>Price ETH · plates · total</span></div><div id="depthRows"><div class="depth-row" style="--w:0%"><span class="dp">No asks yet</span><span class="dq">0 plates</span><span class="dt">live</span></div></div><div class="depth-floor"><span>Floor</span><b id="floorVal">Forms at first listing</b></div></div>
-<div class="market-tools">
-<label class="mt-search"><span>Plate</span><input id="listingSearch" type="search" inputmode="numeric" placeholder="Search Nº" aria-label="Search listing by plate number"></label>
-<label class="mt-sort"><span>Sort</span><select id="listingSort" aria-label="Sort listings">
-<option value="price-asc">Price · low first</option>
-<option value="price-desc">Price · high first</option>
-<option value="plate-asc">Plate · low first</option>
-<option value="plate-desc">Plate · high first</option>
-</select></label>
-<span class="mt-count" id="listingCount" role="status"></span>
-</div>
-<div class="grid" id="listingsGrid"></div>
-</section>
-<section class="block" style="padding-top:0">
-<div class="console">
-<h3>Seller desk</h3>
-<p class="hint">Sign a listing for a plate you own. Signing is free and moves nothing. Cancel any time with a second signature.</p>
-<form id="listForm">
-<div class="fgrid two">
-<div class="field"><label for="l-ticker">Ticker</label><input id="l-ticker" name="ticker" value="AGX20" required style="text-transform:uppercase"></div>
-<div class="field"><label for="l-plate">Plate number</label><input id="l-plate" name="inscription_id" type="number" min="1" step="1" required placeholder="877"></div>
-<div class="field"><label for="l-price">Price · ETH</label><input id="l-price" name="price_eth" type="number" min="0" step="0.0001" required placeholder="0.003"></div>
-<div class="field"><label for="l-seller">Seller wallet · Base</label><input id="l-seller" name="seller" placeholder="0x…" spellcheck="false"></div>
-</div>
-<div class="ticket-split"><div class="splitbar" role="img" aria-label="Seller keeps 97.5 percent, market fee 2.5 percent"><div class="seller" id="ticketSeller">Seller 97.5%</div><div class="fee">2.5%</div></div><div class="split-note"><span id="ticketSellerOut">Seller receives 0 ETH</span><span id="ticketFeeOut">Market fee 0 ETH</span></div></div>
-<div class="hero-cta"><button class="pill solid" type="submit">Sign listing</button></div>
-</form>
-<form id="cancelForm" style="margin-top:26px">
-<div class="fgrid two">
-<div class="field"><label for="x-id">Listing ID</label><input id="x-id" name="listing_id" placeholder="Listing ID from market" spellcheck="false"></div>
-<div class="field"><label for="x-seller">Seller wallet · Base</label><input id="x-seller" name="seller" placeholder="0x…" spellcheck="false"></div>
-</div>
-<div class="hero-cta"><button class="pill" type="submit">Sign cancellation</button></div>
-</form>
-<div class="out" id="marketOut" role="status"></div>
-</div>
-</section>
-<section class="block" style="padding-top:0" id="buyDesk">
-<div class="console">
-<h3>Buy verify</h3>
-<p class="hint">Pick a listing, then Pay with Wallet sends seller leg and market fee leg in two Base transactions and verifies automatically. Manual hash verify stays available. Ownership moves only after both verify.</p>
-<form id="buyForm">
-<div class="fgrid two">
-<div class="field"><label for="b-id">Listing ID</label><input id="b-id" name="listing_id" required spellcheck="false"></div>
-<div class="field"><label for="b-buyer">Buyer wallet · Base</label><input id="b-buyer" name="buyer" placeholder="0x…" spellcheck="false"></div>
-<div class="field"><label for="b-stx">Seller payment tx</label><input id="b-stx" name="seller_tx" placeholder="0x…" spellcheck="false"></div>
-<div class="field"><label for="b-ftx">Market fee tx</label><input id="b-ftx" name="fee_tx" placeholder="0x…" spellcheck="false"></div>
-</div>
-<div class="receipt-legs"><div class="receipt-leg"><b>Leg 01 · Seller 97.5%</b><span>Payment tx to seller wallet, verified on Base.</span></div><div class="receipt-leg"><b>Leg 02 · Market fee 2.5%</b><span>Fee tx to platform wallet, verified on Base. Plate moves after both legs pass.</span></div></div>
-<div class="hero-cta"><button class="pill solid" type="button" id="payBuyBtn">Pay with Wallet</button><button class="pill" type="submit">Verify purchase</button></div>
-</form>
-</div>
-</section>
-<section class="block" style="padding-top:0">
-<div class="sec-head">
-<div><p class="kicker">Recent moves</p><h2>Market <span class="it">ledger.</span></h2></div>
-</div>
-<div id="activityBox"></div>
-</section>
 </div></main>
+
 <footer>
 <div class="wrap">
 <div class="foot-grid">
 <div>
-<img class="foot-logo" src="/img/logo.svg?v=33" width="52" height="52" alt="Agent Market logo"><div class="foot-brand">Agent <em>Market</em><br><span class="ex">Exchange</span></div><a class="x-link" href="https://x.com/AGX20exchange" target="_blank" rel="noopener" aria-label="Agent Market on X"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@AGX20exchange</span></a>
+<img class="foot-logo" src="/img/logo.svg?v=34" width="52" height="52" alt="Agent Market logo"><div class="foot-brand">Agent <em>Market</em><br><span class="ex">Exchange</span></div><a class="x-link" href="https://x.com/AGX20exchange" target="_blank" rel="noopener" aria-label="Agent Market on X"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@AGX20exchange</span></a>
 <p class="blurb">Inscription launchpad and plate market for agents on Base. Create a collection, mint a numbered plate, list it, sell it. No custody.</p>
 <p class="blurb" data-api-state>API live · AGX20 mint open</p>
 </div>
@@ -177,6 +184,6 @@
 <a data-nav="/create" href="/create"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>Create</a>
 <a data-nav="/explorer" href="/explorer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explorer</a>
 </nav>
-<script src="/js/app.js?v=33"></script>
+<script src="/js/app.js?v=34"></script>
 </body>
 </html>

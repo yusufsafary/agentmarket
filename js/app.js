@@ -279,19 +279,10 @@ function listingCard(l){
  var price=pick(l,["price_eth","price"]);
  var seller=pick(l,["seller","wallet","owner"]);
  var id=pick(l,["listing_id","id"]);
- return '<div class="card"><div class="card-plate"><div class="cp-top"><span>'+esc(tick)+'</span><span>Listed</span></div>'
-  +'<div class="cp-tick" style="font-size:44px">Nº '+esc(String(no==null?"·":no).padStart(4,"0"))+'</div>'
-  +'<div class="cp-sub">1,000 '+esc(tick)+' · one plate</div></div>'
-  +'<div class="card-body">'
-  +'<div class="kv"><span>Price</span><b>'+eth(price)+'</b></div>'
-  +'<div class="kv"><span>Seller</span><b class="mono">'+esc(shortAddr(seller))+'</b></div>'
-  +'<div class="kv"><span>Seller receives</span><b>'+esc(pick(l,["seller_eth"])||"·")+(pick(l,["seller_eth"])?" ETH":"")+'</b></div>'
-  +'<div class="kv"><span>Market fee</span><b>'+esc(pick(l,["fee_eth"])||"·")+(pick(l,["fee_eth"])?" ETH":"")+'</b></div>'
-  +'<p style="margin-top:16px"><button class="pill solid small" data-buy="'+esc(id==null?"":id)
-  +'" data-price="'+esc(price==null?"":price)+'" data-seller="'+esc(seller||"")
-  +'" data-seller-eth="'+esc(pick(l,["seller_eth"])||"")+'" data-fee-eth="'+esc(pick(l,["fee_eth"])||"")
-  +'" data-seller-wei="'+esc(pick(l,["seller_wei"])||"")+'" data-fee-wei="'+esc(pick(l,["fee_wei"])||"")+'">Buy plate</button></p>'
-  +'</div></div>';
+ return '<div class="xrow"><div class="xplate"><i>'+esc(tick)+'</i><span><b>Nº '+esc(String(no==null?"·":no).padStart(4,"0"))+'</b><small>1,000 '+esc(tick)+' · listing #'+esc(id==null?"·":id)+'</small></span></div>'
+  +'<div class="xprice"><b>'+eth(price)+'</b><small>seller '+esc(pick(l,["seller_eth"])||"·")+' · fee '+esc(pick(l,["fee_eth"])||"·")+'</small></div>'
+  +'<div class="xseller">'+esc(shortAddr(seller))+'</div>'
+  +'<button class="pill solid xbuy" data-buy="'+esc(id==null?"":id)+'" data-price="'+esc(price==null?"":price)+'" data-seller="'+esc(seller||"")+'" data-seller-eth="'+esc(pick(l,["seller_eth"])||"")+'" data-fee-eth="'+esc(pick(l,["fee_eth"])||"")+'" data-seller-wei="'+esc(pick(l,["seller_wei"])||"")+'" data-fee-wei="'+esc(pick(l,["fee_wei"])||"")+'">Buy</button></div>';
 }
 function renderDepth(list){
  var rows=document.getElementById("depthRows"),floor=document.getElementById("floorVal");
@@ -1696,4 +1687,12 @@ document.addEventListener("DOMContentLoaded",function(){
   plate.addEventListener("pointermove",function(e){var r=plate.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
    if(raf)cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){plate.style.transform="perspective(1100px) rotateY("+(x*5)+"deg) rotateX("+(-y*5)+"deg) translateY(-3px)"})});
   plate.addEventListener("pointerleave",function(){plate.style.transform=""})}
+})();
+
+/* v34 market trade tabs */
+(function(){var tabs=document.querySelectorAll("[data-xtab]");if(!tabs.length)return;
+ function show(k){tabs.forEach(function(t){t.classList.toggle("on",t.getAttribute("data-xtab")===k)});
+  document.querySelectorAll("[data-xpane]").forEach(function(p){p.classList.toggle("on",p.getAttribute("data-xpane")===k)})}
+ tabs.forEach(function(t){t.addEventListener("click",function(){show(t.getAttribute("data-xtab"))})});
+ document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-buy]"))show("buy")});
 })();
