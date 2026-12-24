@@ -161,8 +161,8 @@ async function loadStatus(){
   if(holders==null)holders=pickNum(s,["holders"]);
   setAll('[data-st="collections"]',num(cols==null?0:cols));
   setAll('[data-st="minted"]',num(minted==null?0:minted));
-  var legacyListings=pickNum((s.agx20||{}).legacy,["open_listings"])||0;
-  setAll('[data-st="listings"]',num((listings==null?0:listings)+legacyListings));
+  /* One source: totals.open_listings only, same number on home, market, explorer. */
+  setAll('[data-st="listings"]',num(listings==null?0:listings));
   setAll('[data-st="buyable"]',num(listings==null?0:listings));
   var floorV=pick(agx0Floor(s),["floor_eth"]); if(floorV!=null)setAll('[data-st="floor"]',eth(floorV));
   setAll('[data-st="holders"]',num(holders==null?0:holders));
@@ -1213,7 +1213,7 @@ document.addEventListener("DOMContentLoaded",function(){
  document.querySelectorAll("[data-nav]").forEach(function(a){
   if(a.getAttribute("data-nav")===path)a.classList.add("on");
  });
- loadStatus(); setInterval(loadStatus,5000);
+ loadStatus(); setInterval(loadStatus,30000);
  loadTape();
  loadCollections("collectionsGrid",6);
  loadCollections("launchpadGrid",0);
