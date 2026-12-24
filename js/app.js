@@ -164,7 +164,7 @@ async function loadStatus(){
   /* One source: totals.open_listings only, same number on home, market, explorer. */
   setAll('[data-st="listings"]',num(listings==null?0:listings));
   setAll('[data-st="buyable"]',num(listings==null?0:listings));
-  var floorV=pick(agx0Floor(s),["floor_eth"]); if(floorV!=null)setAll('[data-st="floor"]',eth(floorV));
+  var floorV=pick(agx0Floor(s),["floor_eth"]); setAll('[data-st="floor"]',floorV!=null?eth(floorV):"Forms at first listing");
   setAll('[data-st="holders"]',num(holders==null?0:holders));
   var agx=s.agx20||s.collection||{};
   var agxMinted=pickNum(agx,["minted_inscriptions","minted","plates_minted"]);
