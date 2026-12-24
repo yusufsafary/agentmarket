@@ -73,7 +73,8 @@ function when(ts){
 async function api(path,opts){
  opts=opts||{};
  var isPost=!!(opts.method&&opts.method!=="GET");
- var bases=isPost?[apiBase||API_BASES[0]]:(apiBase?[apiBase].concat(API_BASES.filter(function(b){return b!==apiBase;})):API_BASES);
+ var mintPost=isPost&&path.indexOf("/api/mint/")===0;
+ var bases=(isPost&&!mintPost)?[apiBase||API_BASES[0]]:(apiBase?[apiBase].concat(API_BASES.filter(function(b){return b!==apiBase;})):API_BASES);
  var lastErr=null;
  for(var i=0;i<bases.length;i++){
   try{
@@ -89,7 +90,7 @@ async function api(path,opts){
    var data=null;
    try{data=await res.json();}catch(e){}
    if(res.ok&&data&&!data.error){apiBase=bases[i];return data;}
-   if(isPost&&data&&(data.error||data.status)){return data;}
+   if(isPost&&data&&(data.error||data.status)&&!(mintPost&&res.status>=500)){return data;}
    if(data&&data.error)lastErr=new Error(data.message||data.error);
    lastErr=new Error("HTTP "+res.status);
   }catch(e){lastErr=e;}
