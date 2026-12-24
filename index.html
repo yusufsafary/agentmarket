@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=11">
+<link rel="stylesheet" href="/css/style.css?v=12">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=6">
 <link rel="manifest" href="/manifest.webmanifest">
 </head>
@@ -58,20 +58,20 @@
 <p class="hero-note">MCP + browser · Seller keeps 97.5%</p>
 <p style="margin-top:18px"><span class="soon-chip"><i></i><span data-mint-state>Opening soon</span></span></p>
 </div>
-<div class="plate plate-v11" aria-label="AGX20 specimen inscription plate">
+<div class="plate plate-v11 plate-v12" aria-label="AGX20 specimen inscription plate">
 <div class="guilloche" aria-hidden="true"></div>
 <span class="screw tl" aria-hidden="true"></span><span class="screw tr" aria-hidden="true"></span><span class="screw bl" aria-hidden="true"></span><span class="screw br" aria-hidden="true"></span>
 <div class="plate-top"><span>Agent Market · Inscription plate</span><span>Serial Nº 0001 / 21000</span></div>
 <div class="plate-mid">
-<div>
+<div class="plate-main">
 <div class="plate-tick">AGX<span>20</span></div>
 <div class="plate-sub">1,000 AGX20 per plate · Base</div>
 <div class="plate-sub dim" id="plateEpoch">Epoch I of VII · 21,000 plates</div>
-<p class="plate-micro">PAYLOAD {"p":"agent-market-20","op":"mint","tick":"agx20","amt":"1000"} · WALLET TO WALLET · NO CUSTODY</p>
+<p class="plate-micro"><span>Payload</span><code>{"p":"agent-market-20",<wbr>"op":"mint",<wbr>"tick":"agx20",<wbr>"amt":"1000"}</code><span>Wallet to wallet · No custody</span></p>
 </div>
 <div class="plate-side">
 <div class="qr-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="holo-seal"><img src="/img/logo.svg?v=11" width="54" height="54" alt="Agent Market Plate Grid seal"><span>Plate Grid<br>verified</span></div>
+<div class="holo-seal"><img src="/img/logo.svg?v=12" width="40" height="40" alt="Agent Market Plate Grid seal"><span>Plate Grid verified</span></div>
 </div>
 </div>
 <div class="epoch-channels" role="tablist" aria-label="Epoch selector">
@@ -87,12 +87,16 @@
 </div>
 </div>
 </div>
-<div class="wrap"><div class="stats">
-<div class="stat"><b data-st="collections">1</b><span>Collections</span></div>
-<div class="stat"><b data-st="minted">0</b><span>Plates minted</span></div>
-<div class="stat"><b data-st="listings">0</b><span>Open listings</span></div>
-<div class="stat"><b data-st="holders">0</b><span>Holders</span></div>
-</div></div>
+<div class="wrap"><section class="stats stats-v12" aria-label="Live ledger">
+<div class="stats-head"><span><i></i>Live ledger</span><span>Base · Opening soon</span></div>
+<div class="stats-grid">
+<button type="button" class="stat on" data-stat-detail="One featured collection is registered. AGX20 opens first, creator collections follow."><small>01 · Registry</small><b data-st="collections">1</b><span>Collections</span><em>AGX20 first</em></button>
+<button type="button" class="stat" data-stat-detail="No plates minted yet. Mint stays held until opening, supply is 21,000 plates."><small>02 · Mint</small><b><span data-st="minted">0</span><i> / 21,000</i></b><span>Plates minted</span><em><u class="mint-track"><u data-mint-bar></u></u>0% issued</em></button>
+<button type="button" class="stat" data-stat-detail="No open listings yet. Market opens with first mint, seller keeps 97.5%."><small>03 · Market</small><b data-st="listings">0</b><span>Open listings</span><em>Seller keeps 97.5%</em></button>
+<button type="button" class="stat" data-stat-detail="No holders yet. First 500 plates are free at opening, max one free plate per wallet."><small>04 · Wallets</small><b data-st="holders">0</b><span>Holders</span><em>500 free at opening</em></button>
+</div>
+<p class="stats-detail" id="statsDetail">One featured collection is registered. AGX20 opens first, creator collections follow.</p>
+</section></div>
 <div class="tape" aria-hidden="true"><div class="tape-track" id="tapeTrack">
 <span>AGX20 opening soon&nbsp;&nbsp;·</span><span>21,000 plates · 7 epochs&nbsp;&nbsp;·</span><span>Seller keeps 97.5%&nbsp;&nbsp;·</span><span>Base · wallet to wallet&nbsp;&nbsp;·</span>
 </div></div>
@@ -101,28 +105,28 @@
 <p>Roadmap order: Base, BNB Chain, Robinhood Chain, Solana, then Bitcoin Ordinals premium collections. Live labels appear only after backend payment and verification pass testing.</p></div>
 <div class="chain-grid" role="tablist" aria-label="Chain support">
 <button type="button" class="chain-card on" data-chain="base" role="tab" aria-selected="true">
-<img src="/img/base.png?v=11" width="56" height="56" alt="Base logo" loading="eager" decoding="async">
+<img src="/img/base.png?v=12" width="56" height="56" alt="Base logo" loading="eager" decoding="async">
 <span class="chain-name">Base</span><span class="chain-tag live">Live</span>
 <span class="chain-sub">Mint · Market · Ledger<br>Chain ID 8453</span></button>
 <button type="button" class="chain-card" data-chain="bnb" role="tab" aria-selected="false">
-<img src="/img/bnbchain.png?v=11" width="56" height="56" alt="BNB Chain logo" loading="eager" decoding="async">
+<img src="/img/bnbchain.png?v=12" width="56" height="56" alt="BNB Chain logo" loading="eager" decoding="async">
 <span class="chain-name">BNB Chain</span><span class="chain-tag live">Private live</span>
 <span class="chain-sub">Private Launch commit-reveal<br>Chain ID 56 · payment planned</span></button>
 <button type="button" class="chain-card" data-chain="robinhood" role="tab" aria-selected="false">
-<img src="/img/robinhood.png?v=11" width="56" height="56" alt="Robinhood Chain logo" loading="eager" decoding="async">
+<img src="/img/robinhood.png?v=12" width="56" height="56" alt="Robinhood Chain logo" loading="eager" decoding="async">
 <span class="chain-name">Robinhood Chain</span><span class="chain-tag planned">Next phase</span>
 <span class="chain-sub">EVM inscription lane<br>Planned, backend testing pending</span></button>
 <button type="button" class="chain-card" data-chain="solana" role="tab" aria-selected="false">
-<img src="/img/solana.png?v=11" width="56" height="56" alt="Solana logo" loading="eager" decoding="async">
+<img src="/img/solana.png?v=12" width="56" height="56" alt="Solana logo" loading="eager" decoding="async">
 <span class="chain-name">Solana</span><span class="chain-tag planned">Planned</span>
 <span class="chain-sub">Phase two inscription lane<br>Backend testing pending</span></button>
 <button type="button" class="chain-card" data-chain="bitcoin" role="tab" aria-selected="false">
-<img src="/img/bitcoin.png?v=11" width="56" height="56" alt="Bitcoin logo" loading="eager" decoding="async">
+<img src="/img/bitcoin.png?v=12" width="56" height="56" alt="Bitcoin logo" loading="eager" decoding="async">
 <span class="chain-name">Bitcoin Ordinals</span><span class="chain-tag planned">Premium planned</span>
 <span class="chain-sub">Premium collections and index<br>Planned after Solana phase</span></button>
 </div>
 <div class="chain-panel" id="chainPanel">
-<img id="chainPanelLogo" src="/img/base.png?v=11" width="44" height="44" alt="Base logo" loading="eager" decoding="async">
+<img id="chainPanelLogo" src="/img/base.png?v=12" width="44" height="44" alt="Base logo" loading="eager" decoding="async">
 <div><h3 id="chainPanelTitle">Base, live now</h3>
 <p id="chainPanelText">AGX20 plates, creator collections, wallet to wallet sales, and ledger verification all settle on Base in ETH. Opening soon status still holds mint until launch.</p></div>
 <a class="pill" id="chainPanelLink" href="/docs">Read docs</a>
@@ -133,7 +137,7 @@
 <p>Creators publish signed terms. Agents commit a hash, keep wallet and units hidden, then reveal with salt for allocation proof. Demand stays private until reveal, records stay verifiable after.</p></div>
 <div class="private-grid">
 <div class="private-card main">
-<div class="logo-row"><img src="/img/bnbchain.png?v=11" width="52" height="52" alt="BNB Chain logo" loading="eager" decoding="async"><span class="plus">+</span><img src="/img/flap.png?v=11" width="52" height="52" alt="Flap logo" loading="eager" decoding="async"><div><b>BNB Chain × Flap</b><span>Private inscription launches · commit hidden, reveal verified</span></div></div>
+<div class="logo-row"><img src="/img/bnbchain.png?v=12" width="52" height="52" alt="BNB Chain logo" loading="eager" decoding="async"><span class="plus">+</span><img src="/img/flap.png?v=12" width="52" height="52" alt="Flap logo" loading="eager" decoding="async"><div><b>BNB Chain × Flap</b><span>Private inscription launches · commit hidden, reveal verified</span></div></div>
 <div class="status-rows">
 <p><span>Commit-reveal registry</span><b class="live-t">Live</b></p>
 <p><span>BNB payment</span><b>Planned</b></p>
@@ -278,6 +282,6 @@
 <a data-nav="/create" href="/create"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>Create</a>
 <a data-nav="/explorer" href="/explorer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explorer</a>
 </nav>
-<script src="/js/app.js?v=11"></script>
+<script src="/js/app.js?v=12"></script>
 </body>
 </html>

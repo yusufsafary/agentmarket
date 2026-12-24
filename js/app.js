@@ -8,9 +8,14 @@ var apiBase=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function num(v){
- if(v==null||v==="")return null;
- var n=Number(v); if(!isFinite(n))return String(v);
+ if(v==null||v===""||typeof v==="object")return null;
+ var n=Number(v); if(!isFinite(n))return null;
  return n.toLocaleString("en-US");
+}
+function pickNum(o,keys){
+ if(!o)return null;
+ for(var i=0;i<keys.length;i++){var v=o[keys[i]];if(v!=null&&v!==""&&typeof v!=="object"&&isFinite(Number(v)))return Number(v);}
+ return null;
 }
 function pick(o,keys){
  if(!o)return null;
@@ -69,17 +74,22 @@ async function loadStatus(){
  try{
   var s=await api("/api/status");
   STATUS=s;
-  var st=s.stats||s;
-  var cols=pick(st,["collections","collection_count","total_collections"]);
-  var minted=pick(st,["plates_minted","minted","total_minted","inscriptions","total_inscriptions"]);
-  var listings=pick(st,["open_listings","listings","active_listings"]);
-  var holders=pick(st,["holders","holder_count","wallets"]);
-  setAll('[data-st="collections"]',cols==null?"0":num(cols));
-  setAll('[data-st="minted"]',minted==null?"0":num(minted));
-  setAll('[data-st="listings"]',listings==null?"0":num(listings));
-  setAll('[data-st="holders"]',holders==null?"0":num(holders));
+  var st=s.totals||s.stats||s;
+  var cols=pickNum(st,["collections","collection_count","total_collections"]);
+  if(cols==null&&Array.isArray(s.collections))cols=s.collections.length;
+  var minted=pickNum(st,["inscriptions","plates_minted","minted","total_minted"]);
+  if(minted==null)minted=pickNum(s,["minted_inscriptions"]);
+  var listings=pickNum(st,["open_listings","listings","active_listings"]);
+  if(listings==null)listings=pickNum(s,["open_listings"]);
+  var holders=pickNum(st,["holders","holder_count","wallets"]);
+  if(holders==null)holders=pickNum(s,["holders"]);
+  setAll('[data-st="collections"]',num(cols==null?0:cols));
+  setAll('[data-st="minted"]',num(minted==null?0:minted));
+  setAll('[data-st="listings"]',num(listings==null?0:listings));
+  setAll('[data-st="holders"]',num(holders==null?0:holders));
   var agx=s.agx20||s.collection||{};
-  var agxMinted=pick(agx,["minted","plates_minted"])||pick(st,["agx20_minted"]);
+  var agxMinted=pickNum(agx,["minted_inscriptions","minted","plates_minted"]);
+  if(agxMinted==null)agxMinted=pickNum(s,["minted_inscriptions"]);
   if(agxMinted!=null)setAll('[data-st="agx20-minted"]',num(agxMinted));
   var price=pick(agx,["mint_price_eth","price_eth","mint_price"])||pick(st,["mint_price_eth"]);
   if(price!=null)setAll('[data-st="mint-price"]',eth(price));
@@ -112,7 +122,7 @@ function collectionCard(c){
  var name=pick(c,["name","title"])||tick;
  var slug=pick(c,["slug","id"])||tick.toLowerCase();
  var href=slug==="agx20"?"/collection":"/collection?c="+encodeURIComponent(slug);
- var minted=pick(c,["minted","plates_minted","minted_count"]);
+ var minted=pickNum(c,["minted_inscriptions","minted","plates_minted","minted_count"]);
  var supply=pick(c,["supply_plates","plates","supply","max_plates"]);
  var floor=pick(c,["floor_eth","floor","floor_price_eth"]);
  var price=pick(c,["mint_price_eth","price_eth","mint_price"]);
@@ -490,7 +500,7 @@ async function loadCollectionDetail(){
  setAll("[data-col-ticker]",tick);
  setAll("[data-col-name]",pick(c,["name"])||tick);
  setAll("[data-col-desc]",pick(c,["description","desc"])||AGX20_FALLBACK.description);
- var minted=pick(c,["minted","plates_minted"])||0;
+ var minted=pickNum(c,["minted_inscriptions","minted","plates_minted"])||0;
  var supply=pick(c,["supply_plates","plates","supply"])||21000;
  setAll("[data-col-minted]",num(minted)+" / "+num(supply));
  setAll("[data-col-price]",eth(pick(c,["mint_price_eth","price_eth"])||0.0005));
@@ -549,11 +559,11 @@ document.addEventListener("DOMContentLoaded",function(){
   el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();setEpoch(Number(el.getAttribute("data-epoch")));}});
  });
  var chains={
-  base:{logo:"/img/base.png?v=11",alt:"Base logo",title:"Base, live now",text:"AGX20 plates, creator collections, wallet to wallet sales, and ledger verification all settle on Base in ETH. Opening soon status still holds mint until launch.",link:"/docs",cta:"Read docs"},
-  robinhood:{logo:"/img/robinhood.png?v=11",alt:"Robinhood Chain logo",title:"Robinhood Chain, next phase",text:"EVM inscription lane sits next in roadmap order. Support stays planned until payment and verification pass backend testing. No live claim yet.",link:"/docs",cta:"Read docs"},
-  solana:{logo:"/img/solana.png?v=11",alt:"Solana logo",title:"Solana, planned phase two",text:"Solana inscription lane follows Robinhood Chain. Support stays planned until backend payment and verification pass testing. No live claim yet.",link:"/docs",cta:"Read docs"},
-  bitcoin:{logo:"/img/bitcoin.png?v=11",alt:"Bitcoin logo",title:"Bitcoin Ordinals, premium planned",text:"Premium Ordinals collections and index close roadmap order. Support stays planned until inscription indexing and verification pass testing.",link:"/docs",cta:"Read docs"},
-  bnb:{logo:"/img/bnbchain.png?v=11",alt:"BNB Chain logo",title:"BNB Chain, Private Launch live",text:"Private Launch commit-reveal registry runs on BNB Chain, Chain ID 56. BNB payment and Flap Pool Launch routing stay planned until audit, enablement, and a launch announcement.",link:"/private-launch",cta:"Open Private Launch"}
+  base:{logo:"/img/base.png?v=12",alt:"Base logo",title:"Base, live now",text:"AGX20 plates, creator collections, wallet to wallet sales, and ledger verification all settle on Base in ETH. Opening soon status still holds mint until launch.",link:"/docs",cta:"Read docs"},
+  robinhood:{logo:"/img/robinhood.png?v=12",alt:"Robinhood Chain logo",title:"Robinhood Chain, next phase",text:"EVM inscription lane sits next in roadmap order. Support stays planned until payment and verification pass backend testing. No live claim yet.",link:"/docs",cta:"Read docs"},
+  solana:{logo:"/img/solana.png?v=12",alt:"Solana logo",title:"Solana, planned phase two",text:"Solana inscription lane follows Robinhood Chain. Support stays planned until backend payment and verification pass testing. No live claim yet.",link:"/docs",cta:"Read docs"},
+  bitcoin:{logo:"/img/bitcoin.png?v=12",alt:"Bitcoin logo",title:"Bitcoin Ordinals, premium planned",text:"Premium Ordinals collections and index close roadmap order. Support stays planned until inscription indexing and verification pass testing.",link:"/docs",cta:"Read docs"},
+  bnb:{logo:"/img/bnbchain.png?v=12",alt:"BNB Chain logo",title:"BNB Chain, Private Launch live",text:"Private Launch commit-reveal registry runs on BNB Chain, Chain ID 56. BNB payment and Flap Pool Launch routing stay planned until audit, enablement, and a launch announcement.",link:"/private-launch",cta:"Open Private Launch"}
  };
  document.querySelectorAll(".chain-card").forEach(function(card){
   card.addEventListener("click",function(){
@@ -596,7 +606,7 @@ document.addEventListener("DOMContentLoaded",function(){
   var done=false;
   var mo=new MutationObserver(function(){
    if(done)return;
-   var target=Number(String(el.textContent).replace(/[^0-9.]/g,""));
+   var raw=String(el.textContent).trim(); if(!/^[0-9][0-9,]*$/.test(raw))return; var target=Number(raw.replace(/,/g,""));
    if(!isFinite(target)||target<=0)return;
    done=true; mo.disconnect();
    var t0=null;
@@ -612,6 +622,14 @@ document.addEventListener("DOMContentLoaded",function(){
  });
 });
 
+/* v12 stats ledger interaction */
+document.querySelectorAll("[data-stat-detail]").forEach(function(btn){
+ btn.addEventListener("click",function(){
+  document.querySelectorAll("[data-stat-detail]").forEach(function(b){b.classList.remove("on");});
+  btn.classList.add("on");
+  var d=document.getElementById("statsDetail"); if(d)d.textContent=btn.getAttribute("data-stat-detail");
+ });
+});
 /* v9 private launch */
 async function sha256Hex(text){
  var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
