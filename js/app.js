@@ -106,7 +106,7 @@ function apiState(live,label){
 }
 var STATUS=null;
 var AGX20_LAUNCH_AT=Date.UTC(2026,11,24,5,0,0); /* 2026-12-24 05:00 UTC */
-var mintOpen=false, launchAt=AGX20_LAUNCH_AT, serverOffset=0, launchPollFast=0;
+var mintOpen=Date.now()>AGX20_LAUNCH_AT, launchAt=AGX20_LAUNCH_AT, serverOffset=0, launchPollFast=0;
 var freeAvailable=null, mintBusy=false;
 function fmtCountdown(ms){
  if(ms<=0)return "00:00:00";
@@ -169,6 +169,7 @@ async function loadStatus(){
   if(price!=null)setAll('[data-st="mint-price"]',eth(price));
   /* Footer platform wallets stay static and copyable. Verify against status before paying. */
   mintOpen=s.mint_open===true||agx.mint_open===true;
+  var fr=pickNum(agx,["free_remaining"]); if(fr!=null)setAll('[data-st="free-left"]',num(fr));
   var fa=pickNum(agx,["free_available"]);
   if(fa==null)fa=pickNum(agx,["free_remaining"]);
   if(fa!=null)freeAvailable=fa;
