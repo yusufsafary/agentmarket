@@ -725,3 +725,6 @@ body.page-desk .private-card{min-width:0}
 main,footer{overflow-x:clip}
 .mast{overflow-x:clip}
 #collectionDetail .plate-tick{font-size:clamp(62px,17vw,150px)}
+.x-link{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px;border:1px solid #33363d;border-radius:999px;color:#f2f4f7;font-size:14px;font-weight:600;text-decoration:none;transition:border-color .2s,background .2s}
+.x-link:hover{border-color:#00a4ff;background:rgba(0,164,255,.08)}
+.x-link svg{flex:none}

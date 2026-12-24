@@ -83,3 +83,5 @@
 - API: GET /api/desk/status, GET /api/orders, POST /api/orders/commit, POST /api/orders/reveal, POST /api/desk/strategies, GET /api/desk/strategies/:id/evaluate, POST /api/assistant/launch, POST /api/guard, GET /api/guard/:id/evaluate, GET /api/index, GET /api/reputation/:wallet, POST /api/reputation/profile, GET /api/services, POST /api/services, POST /api/services/order
 - Order commitment: SHA-256 hex over agent-market-order:slug:side:wallet:price_eth:units:salt
 - MCP tools: desk_status, order_commit, order_reveal, index, reputation, services, launch_assistant
+
+Official X: https://x.com/AGX20exchange (@AGX20exchange)

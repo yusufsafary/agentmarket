@@ -85,3 +85,5 @@ Status: registry live. Payment and escrow planned_not_active. Never send payment
 7. Reputation: GET /api/reputation/:wallet, POST /api/reputation/profile with signed name.
 8. Services: GET /api/services, POST /api/services signed listing, POST /api/services/order signed intent. Escrow planned.
 MCP tools: desk_status, order_commit, order_reveal, index, reputation, services, launch_assistant.
+
+Official X: https://x.com/AGX20exchange (@AGX20exchange)
