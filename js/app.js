@@ -143,6 +143,7 @@ function applyMintState(){
  if(!mintOpen&&remain<=0&&launchPollFast<12){launchPollFast++;loadStatus();}
 }
 setInterval(applyMintState,1000);
+function agx0Floor(s){return (s&&s.agx20)||{};}
 async function loadStatus(){
  try{
   var s=await api("/api/status");
@@ -160,6 +161,8 @@ async function loadStatus(){
   setAll('[data-st="minted"]',num(minted==null?0:minted));
   var legacyListings=pickNum((s.agx20||{}).legacy,["open_listings"])||0;
   setAll('[data-st="listings"]',num((listings==null?0:listings)+legacyListings));
+  setAll('[data-st="buyable"]',num(listings==null?0:listings));
+  var floorV=pick(agx0Floor(s),["floor_eth"]); if(floorV!=null)setAll('[data-st="floor"]',eth(floorV));
   setAll('[data-st="holders"]',num(holders==null?0:holders));
   var agx=s.agx20||s.collection||{};
   var agxMinted=pickNum(agx,["minted_inscriptions","minted","plates_minted"]);
@@ -295,7 +298,7 @@ function renderDepth(list){
  if(!rows)return;
  var priced=list.map(function(l){return pickNum(l,["price_eth","price"]);}).filter(function(v){return v!=null&&v>0;}).sort(function(a,b){return a-b;});
  if(!priced.length){
-  rows.innerHTML='<div class="depth-row" style="--w:0%"><span class="dp">No asks yet</span><span class="dq">0 plates</span><span class="dt">opens 05:00 UTC</span></div>';
+  rows.innerHTML='<div class="depth-row" style="--w:0%"><span class="dp">No asks yet</span><span class="dq">0 plates</span><span class="dt">live</span></div>';
   if(floor)floor.textContent="Forms at first listing";
   return;
  }
@@ -310,6 +313,28 @@ function renderDepth(list){
  }).join("");
  if(floor)floor.textContent=eth(priced[0])+" · "+total+(total===1?" ask":" asks");
 }
+var LISTINGS_CACHE=[];
+function renderListings(el){
+ var qEl=document.getElementById("listingSearch"),sEl=document.getElementById("listingSort"),cEl=document.getElementById("listingCount");
+ var q=qEl?qEl.value.replace(/[^0-9]/g,""):"";
+ var list=LISTINGS_CACHE.filter(function(l){
+  if(!q)return true;
+  var no=String(pick(l,["inscription_number","plate","number","token_id"])||"");
+  return no.indexOf(q)===0||no===q;
+ });
+ var mode=sEl?sEl.value:"price-asc";
+ list=list.slice().sort(function(a,b){
+  var pa=pickNum(a,["price_eth","price"])||0,pb=pickNum(b,["price_eth","price"])||0;
+  var na=pickNum(a,["inscription_number","plate","number"])||0,nb=pickNum(b,["inscription_number","plate","number"])||0;
+  if(mode==="price-desc")return pb-pa;
+  if(mode==="plate-asc")return na-nb;
+  if(mode==="plate-desc")return nb-na;
+  return pa-pb;
+ });
+ if(cEl)cEl.textContent=list.length+(list.length===1?" buyable plate":" buyable plates");
+ if(!list.length){el.innerHTML='<div class="empty" style="grid-column:1/-1"><b>No plate matches</b>Clear search, or mint a plate and list it from seller desk below.</div>';return;}
+ el.innerHTML=list.map(listingCard).join("");
+}
 async function loadListings(elId){
  var el=document.getElementById(elId); if(!el)return;
  skeleton(el,3);
@@ -317,11 +342,16 @@ async function loadListings(elId){
   var d=await api("/api/market/listings?limit=60");
   var list=Array.isArray(d)?d:(d.listings||d.items||[]);
   renderDepth(list);
-  if(!list.length)throw new Error("empty");
-  el.innerHTML=list.map(listingCard).join("");
+  LISTINGS_CACHE=list;
+  if(!list.length){el.innerHTML='<div class="empty" style="grid-column:1/-1"><b>No open listings yet</b>Mint a plate first, then sign a sale price. Seller keeps 97.5%, market fee is 2.5%.</div>';var c0=document.getElementById("listingCount");if(c0)c0.textContent="0 buyable plates";return;}
+  renderListings(el);
+  ["listingSearch","listingSort"].forEach(function(id){
+   var c=document.getElementById(id);
+   if(c&&!c.dataset.bound){c.dataset.bound="1";c.addEventListener("input",function(){renderListings(el);});c.addEventListener("change",function(){renderListings(el);});}
+  });
  }catch(e){
   renderDepth([]);
-  el.innerHTML='<div class="empty" style="grid-column:1/-1"><b>No open listings yet</b>AGX20 mint and market open 05:00 UTC on 2026-12-24. Listings appear here after holders sign a sale price. Seller keeps 97.5%, market fee is 2.5%.</div>';
+  el.innerHTML='<div class="empty" style="grid-column:1/-1"><b>Listings could not load</b>API read failed. Check connection, then retry.<p style="margin-top:16px"><button type="button" class="pill solid small" onclick="location.reload()">Retry listings</button></p></div>';
  }
 }
 function out(el,html,show){
