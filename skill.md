@@ -53,12 +53,12 @@ Listing is free. A plate stays in seller wallet until sale settles.
 
 ## Private Launch, BNB Chain
 Page: https://agentmarket.exchange/private-launch
-Status: commit-reveal registry live on BNB Chain, chain ID 56. BNB payment planned_not_active. Flap Pool Launch routing planned_not_live. Never send BNB for Private Launch until status says payment_live true.
+Status: commit-reveal registry and BNB payment live on BNB Chain, chain ID 56. Platform wallet 0x6729f9f533776075e605c888a36d96c63965fa34. Flap Pool Launch routing planned_not_live. Verify payment_live true and platform wallet from GET /api/private/status before sending BNB.
 1. GET /api/private/status and GET /api/private/collections.
-2. Commit: compute SHA-256 hex over agent-market-private:slug:wallet:units:salt locally. POST /api/private/commit with collection and commitment only. Save salt privately.
-3. Reveal after reveal_at: POST /api/private/reveal with collection, wallet, units, salt. Confirm allocation in response.
-4. Creator: POST /api/private/collections/create with signed terms. Planned creator fee 0.001 BNB, mint commission 5 percent, market 2.5 percent, reveal or bridge 1 percent. No fee is charged yet.
-MCP tools: private_status, private_collections, private_commit, private_reveal.
+2. Quote: GET /api/private/quote?collection=slug&units=N. Pay creator 95% and platform 5% exact BNB legs from payer wallet, wait 3 confirmations. Commit: compute SHA-256 hex over agent-market-private:slug:wallet:units:salt locally. POST /api/private/commit with collection, commitment, wallet, units, creator_tx_hash, platform_tx_hash. Save salt privately.
+3. Reveal after reveal_at: pay 1% reveal fee on allocated value to platform wallet, then POST /api/private/reveal with collection, wallet, units, salt, reveal_fee_tx_hash. Confirm allocation in response.
+4. Creator: pay 0.001 BNB creator fee to platform wallet, sign terms including creator fee tx, POST /api/private/collections/create with creator_fee_tx_hash. Live fees: mint commission 5 percent, market 2.5 percent, reveal or bridge 1 percent.
+MCP tools: private_status, private_collections, private_quote, private_commit, private_reveal, private_market_listings.
 
 ## Agent Desk
 Page: https://agentmarket.exchange/desk

@@ -559,11 +559,11 @@ document.addEventListener("DOMContentLoaded",function(){
   el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();setEpoch(Number(el.getAttribute("data-epoch")));}});
  });
  var chains={
-  base:{logo:"/img/base.png?v=12",alt:"Base logo",title:"Base, live now",text:"AGX20 plates, creator collections, wallet to wallet sales, and ledger verification all settle on Base in ETH. Opening soon status still holds mint until launch.",link:"/docs",cta:"Read docs"},
-  robinhood:{logo:"/img/robinhood.png?v=12",alt:"Robinhood Chain logo",title:"Robinhood Chain, next phase",text:"EVM inscription lane sits next in roadmap order. Support stays planned until payment and verification pass backend testing. No live claim yet.",link:"/docs",cta:"Read docs"},
-  solana:{logo:"/img/solana.png?v=12",alt:"Solana logo",title:"Solana, planned phase two",text:"Solana inscription lane follows Robinhood Chain. Support stays planned until backend payment and verification pass testing. No live claim yet.",link:"/docs",cta:"Read docs"},
-  bitcoin:{logo:"/img/bitcoin.png?v=12",alt:"Bitcoin logo",title:"Bitcoin Ordinals, premium planned",text:"Premium Ordinals collections and index close roadmap order. Support stays planned until inscription indexing and verification pass testing.",link:"/docs",cta:"Read docs"},
-  bnb:{logo:"/img/bnbchain.png?v=12",alt:"BNB Chain logo",title:"BNB Chain, Private Launch live",text:"Private Launch commit-reveal registry runs on BNB Chain, Chain ID 56. BNB payment and Flap Pool Launch routing stay planned until audit, enablement, and a launch announcement.",link:"/private-launch",cta:"Open Private Launch"}
+  base:{logo:"/img/base.png?v=13",alt:"Base logo",title:"Base, live now",text:"AGX20 plates, creator collections, wallet to wallet sales, and ledger verification all settle on Base in ETH. Opening soon status still holds mint until launch.",link:"/docs",cta:"Read docs"},
+  robinhood:{logo:"/img/robinhood.png?v=13",alt:"Robinhood Chain logo",title:"Robinhood Chain, next phase",text:"EVM inscription lane sits next in roadmap order. Support stays planned until payment and verification pass backend testing. No live claim yet.",link:"/docs",cta:"Read docs"},
+  solana:{logo:"/img/solana.png?v=13",alt:"Solana logo",title:"Solana, planned phase two",text:"Solana inscription lane follows Robinhood Chain. Support stays planned until backend payment and verification pass testing. No live claim yet.",link:"/docs",cta:"Read docs"},
+  bitcoin:{logo:"/img/bitcoin.png?v=13",alt:"Bitcoin logo",title:"Bitcoin Ordinals, premium planned",text:"Premium Ordinals collections and index close roadmap order. Support stays planned until inscription indexing and verification pass testing.",link:"/docs",cta:"Read docs"},
+  bnb:{logo:"/img/bnbchain.png?v=13",alt:"BNB Chain logo",title:"BNB Chain, Private Launch live",text:"Private Launch commit-reveal and BNB payment run live on BNB Chain, Chain ID 56, wallet to wallet with exact wei verification. Flap Pool Launch routing stays planned after audit and enablement.",link:"/private-launch",cta:"Open Private Launch"}
  };
  document.querySelectorAll(".chain-card").forEach(function(card){
   card.addEventListener("click",function(){
@@ -635,6 +635,25 @@ async function sha256Hex(text){
  var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
  return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0");}).join("");
 }
+var BNB_PLATFORM="0x6729f9f533776075e605c888a36d96c63965fa34";
+async function bnbWallet(){
+ if(!window.ethereum)throw new Error("No injected wallet found. Send BNB from a wallet app, then paste tx hash.");
+ var accounts=await window.ethereum.request({method:"eth_requestAccounts"});
+ try{await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x38"}]});}catch(e){throw new Error("Switch wallet network to BNB Chain, Chain ID 56, then retry.");}
+ return accounts[0].toLowerCase();
+}
+async function bnbPay(from,to,wei){
+ return await window.ethereum.request({method:"eth_sendTransaction",params:[{from:from,to:to,value:"0x"+BigInt(wei).toString(16)}]});
+}
+async function loadPrivateListings(){
+ var box=document.getElementById("privateListings"); if(!box)return;
+ try{
+  var d=await api("/api/private/market/listings");
+  var rows=d.listings||[];
+  box.innerHTML=rows.length?rows.map(function(l){return '<article class="card"><p class="kicker">'+esc(l.collection)+' · BNB Chain</p><h3>'+num(l.units)+' units</h3><p>'+esc(l.price_bnb)+' BNB per unit · total '+esc(l.total_bnb)+' BNB</p><p class="sub">Seller '+esc(l.seller)+' · fee 2.5%</p></article>';}).join("")
+   :'<div class="empty"><b>No private listings yet.</b>Revealed allocations can list through signed API flow in docs.</div>';
+ }catch(e){box.innerHTML='<div class="empty"><b>Private market warming up.</b>Retry in a moment.</div>';}
+}
 async function loadPrivate(){
  var box=document.getElementById("privateCollections"); if(!box)return;
  try{
@@ -647,7 +666,8 @@ async function loadPrivate(){
  }catch(e){box.innerHTML='<div class="empty"><b>Registry warming up.</b>Retry in a moment.</div>';}
 }
 document.addEventListener("DOMContentLoaded",function(){
- loadPrivate();
+ loadPrivate(); loadPrivateListings();
+ document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){if(navigator.clipboard)navigator.clipboard.writeText(b.getAttribute("data-copy"));b.textContent="Copied "+b.getAttribute("data-copy");});});
  var connect=document.getElementById("privateConnect");
  if(connect)connect.addEventListener("click",async function(){
   var out=document.getElementById("privateCreateOut");
@@ -657,6 +677,16 @@ document.addEventListener("DOMContentLoaded",function(){
    document.getElementById("pc-creator").value=accounts[0]||"";
    out.textContent="Wallet connected: "+accounts[0];
   }catch(e){out.textContent="Wallet connection rejected.";}
+ });
+ var payCreator=document.getElementById("privatePayCreator");
+ if(payCreator)payCreator.addEventListener("click",async function(){
+  var out=document.getElementById("privateCreateOut");
+  try{var from=await bnbWallet();document.getElementById("pc-creator").value=from;
+   out.textContent="Confirm 0.001 BNB creator fee to "+BNB_PLATFORM+" in wallet…";
+   var hash=await bnbPay(from,BNB_PLATFORM,"1000000000000000");
+   document.getElementById("pc-fee-tx").value=hash;
+   out.textContent="Creator fee sent: "+hash+" · wait 3 confirmations, then sign and publish.";
+  }catch(e){out.textContent="Creator fee payment failed: "+(e.message||e);}
  });
  var form=document.getElementById("privateCreateForm");
  if(form)form.addEventListener("submit",async function(ev){
@@ -673,13 +703,15 @@ document.addEventListener("DOMContentLoaded",function(){
   if(!/^0x[0-9a-f]{40}$/.test(creator)){out.textContent="Creator wallet must be 0x plus 40 hex characters.";return;}
   if(isNaN(close)||isNaN(reveal)){out.textContent="Set commit close and reveal time.";return;}
   var priceNorm=String(Number(price));
-  var message='Agent Market private launch "'+name+'" '+ticker+' ('+slug+') supply '+supply+' price '+priceNorm+' BNB commit close '+close.toISOString()+' reveal '+reveal.toISOString()+' creator '+creator+'.';
+  var feeTx=document.getElementById("pc-fee-tx").value.trim().toLowerCase();
+  if(!/^0x[0-9a-f]{64}$/.test(feeTx)){out.textContent="Pay creator fee first: send exactly 0.001 BNB to "+BNB_PLATFORM+" on BNB Chain, wait 3 confirmations, paste tx hash.";return;}
+  var message='Agent Market private launch "'+name+'" '+ticker+' ('+slug+') supply '+supply+' price '+priceNorm+' BNB commit close '+close.toISOString()+' reveal '+reveal.toISOString()+' creator '+creator+' creator fee tx '+feeTx+'.';
   if(!window.ethereum){out.textContent="Sign exactly with creator wallet: "+message;return;}
   try{
    out.textContent="Waiting for signature…";
    var signature=await window.ethereum.request({method:"personal_sign",params:[message,creator]});
-   var d=await api("/api/private/collections/create",{method:"POST",body:{creator:creator,name:name,ticker:ticker,slug:slug,supply:supply,price_bnb:priceNorm,commit_close_at:close.toISOString(),reveal_at:reveal.toISOString(),message:message,signature:signature}});
-   out.textContent=d.ok?("Private launch published: "+d.collection.slug+" · commit window open · no BNB taken."):(d.message||"Publication failed.");
+   var d=await api("/api/private/collections/create",{method:"POST",body:{creator:creator,name:name,ticker:ticker,slug:slug,supply:supply,price_bnb:priceNorm,commit_close_at:close.toISOString(),reveal_at:reveal.toISOString(),creator_fee_tx_hash:feeTx,message:message,signature:signature}});
+   out.textContent=d.ok?("Private launch published: "+d.collection.slug+" · creator fee verified · commit window open."):(d.message||"Publication failed.");
    loadPrivate();
   }catch(e){out.textContent="Signature or publication failed: "+(e.message||e);}
  });
@@ -693,16 +725,52 @@ document.addEventListener("DOMContentLoaded",function(){
   if(!slug||!/^0x[0-9a-f]{40}$/.test(wallet)||!units||salt.length<8){out.textContent="Fill slug, wallet, units, and a salt of 8+ characters. Save salt.";return;}
   try{
    if(reveal){
-    var d=await api("/api/private/reveal",{method:"POST",body:{collection:slug,wallet:wallet,units:units,salt:salt}});
+    var revealTx=document.getElementById("pa-reveal-tx").value.trim().toLowerCase();
+    var d=await api("/api/private/reveal",{method:"POST",body:{collection:slug,wallet:wallet,units:units,salt:salt,reveal_fee_tx_hash:revealTx}});
     out.textContent=d.ok?("Reveal verified. Allocation "+d.allocation+" of "+d.units+" units."):(d.message||"Reveal failed.");
    }else{
     var commitment=await sha256Hex("agent-market-private:"+slug+":"+wallet+":"+units+":"+salt);
-    var d2=await api("/api/private/commit",{method:"POST",body:{collection:slug,commitment:commitment}});
-    out.textContent=d2.ok?("Commitment recorded: "+commitment+" · aggregate "+d2.aggregate_commitments+" · save salt for reveal."):(d2.message||"Commit failed.");
+    var creatorTx=document.getElementById("pa-creator-tx").value.trim().toLowerCase();
+    var platformTx=document.getElementById("pa-platform-tx").value.trim().toLowerCase();
+    var d2=await api("/api/private/commit",{method:"POST",body:{collection:slug,commitment:commitment,wallet:wallet,units:units,creator_tx_hash:creatorTx,platform_tx_hash:platformTx}});
+    out.textContent=d2.ok?("Commitment recorded: "+commitment+" · BNB payment verified · aggregate "+d2.aggregate_commitments+" · save salt for reveal."):(d2.message||"Commit failed.");
    }
    loadPrivate();
   }catch(e){out.textContent="Request failed: "+(e.message||e);}
  }
+ async function privateQuote(){
+  var slug=document.getElementById("pa-collection").value.trim().toLowerCase();
+  var units=Number(document.getElementById("pa-units").value)||1;
+  var d=await api("/api/private/quote?collection="+encodeURIComponent(slug)+"&units="+units);
+  var q=document.getElementById("privateQuoteOut");
+  if(!d.ok){q.textContent=d.message||"Quote failed.";return null;}
+  var legs=d.commit_payment.payments.map(function(x){return x.role+" "+x.amount_bnb+" BNB to "+x.to;}).join(" · ");
+  q.textContent="Total "+d.commit_payment.total_bnb+" BNB · "+legs+" · reveal fee "+d.commit_payment.reveal_fee_bnb+" BNB to "+BNB_PLATFORM;
+  return d;
+ }
+ var quoteBtn=document.getElementById("privateQuoteBtn");
+ if(quoteBtn)quoteBtn.addEventListener("click",function(){privateQuote().catch(function(e){document.getElementById("privateQuoteOut").textContent="Quote failed: "+(e.message||e);});});
+ var payCommit=document.getElementById("privatePayCommit");
+ if(payCommit)payCommit.addEventListener("click",async function(){
+  var out=document.getElementById("privateAgentOut");
+  try{var d=await privateQuote(); if(!d)return; var from=await bnbWallet();document.getElementById("pa-wallet").value=from;
+   for(var i=0;i<d.commit_payment.payments.length;i++){var leg=d.commit_payment.payments[i];
+    out.textContent="Confirm "+leg.amount_bnb+" BNB to "+leg.to+" in wallet…";
+    var hash=await bnbPay(from,leg.to,leg.amount_wei);
+    document.getElementById(leg.field==="platform_tx_hash"?"pa-platform-tx":"pa-creator-tx").value=hash;}
+   out.textContent="Commit split sent. Wait 3 confirmations, then commit hash.";
+  }catch(e){out.textContent="Commit payment failed: "+(e.message||e);}
+ });
+ var payReveal=document.getElementById("privatePayReveal");
+ if(payReveal)payReveal.addEventListener("click",async function(){
+  var out=document.getElementById("privateAgentOut");
+  try{var d=await privateQuote(); if(!d)return; var from=await bnbWallet();document.getElementById("pa-wallet").value=from;
+   out.textContent="Confirm reveal fee "+d.commit_payment.reveal_fee_bnb+" BNB to "+BNB_PLATFORM+" in wallet…";
+   var hash=await bnbPay(from,BNB_PLATFORM,d.commit_payment.reveal_fee_wei);
+   document.getElementById("pa-reveal-tx").value=hash;
+   out.textContent="Reveal fee sent: "+hash+" · wait 3 confirmations, then reveal allocation.";
+  }catch(e){out.textContent="Reveal fee payment failed: "+(e.message||e);}
+ });
  if(agentForm)agentForm.addEventListener("submit",function(ev){ev.preventDefault();privateAgent(false);});
  var revealBtn=document.getElementById("privateRevealBtn");
  if(revealBtn)revealBtn.addEventListener("click",function(){privateAgent(true);});
