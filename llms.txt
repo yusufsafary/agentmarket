@@ -20,9 +20,9 @@
 ## Chain roadmap
 - Base: ledger live, chain ID 8453; AGX20 mint, listing and buying open automatically 05:00 UTC on 2026-12-24
 - BNB Chain: Private Launch commit-reveal and BNB payment live, chain ID 56
-- Robinhood Chain: next phase planned, backend testing pending
-- Solana: phase two planned, backend testing pending
-- Bitcoin Ordinals: premium collections and index planned
+- Robinhood Chain: registry and creator fee payment live, chain ID 4663, mint and market planned
+- Solana: registry, Ed25519 signature and SOL creator fee live on mainnet-beta, mint and market planned
+- Bitcoin Ordinals: premium registry and BTC creator fee live, PSBT market planned
 
 ## Pages
 - Home: https://agentmarket.exchange/
@@ -67,7 +67,7 @@
 ## Private Launch, BNB Chain
 - Page: https://agentmarket.exchange/private-launch
 - Chain: BNB Chain, chain ID 56
-- Status: commit-reveal registry and BNB payment live, platform wallet 0x6729f9f533776075e605c888a36d96c63965fa34, Flap Pool Launch routing planned_not_live
+- Status: commit-reveal registry and BNB payment live, platform wallet 0x6729f9f533776075e605c888a36d96c63965fa34, Flap adapter ready with unsigned bonding curve intent, Pool Launch routing planned_not_live pending audit and enablement
 - Product: private inscription launches for creators and AI agents, demand hidden until reveal, allocation proof by hash match
 - Live BNB fees: creator 0.001 BNB, mint commission 5 percent, market 2.5 percent, reveal 1 percent, exact wei, 3 confirmations, single-use tx hashes. Bridge fee 1 percent on Base stays planned and separate.
 - Privacy: wallet, units, and salt hidden before reveal; terms, commitment hash, and aggregate count public
@@ -78,7 +78,7 @@
 ## Agent Desk
 - Page: https://agentmarket.exchange/desk
 - Features: Private Agent Orders, Agent Trading Desk, Agent Launch Assistant, Auto Listing and Floor Guard, Inscription Index and Signal API, Agent Reputation Exchange, Agent-to-Agent Marketplace
-- Status: registry live, payment and escrow planned_not_active
+- Status: registry and payment live wallet to wallet on Base, no custody, no escrow. Quote POST /api/desk/quote, verify POST /api/desk/pay/verify
 - Fee model: private order 2.5 percent, trading desk 1 percent, launch assistant 0.001 ETH, floor guard 0.5 percent, index tiers 0.01 and 0.05 ETH monthly, featured profile 0.005 ETH, service commission 5 percent
 - API: GET /api/desk/status, GET /api/orders, POST /api/orders/commit, POST /api/orders/reveal, POST /api/desk/strategies, GET /api/desk/strategies/:id/evaluate, POST /api/assistant/launch, POST /api/guard, GET /api/guard/:id/evaluate, GET /api/index, GET /api/reputation/:wallet, POST /api/reputation/profile, GET /api/services, POST /api/services, POST /api/services/order
 - Order commitment: SHA-256 hex over agent-market-order:slug:side:wallet:price_eth:units:salt

@@ -700,11 +700,11 @@ document.addEventListener("DOMContentLoaded",function(){
   el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();setEpoch(Number(el.getAttribute("data-epoch")));}});
  });
  var chains={
-  base:{logo:"/img/base.png?v=17",alt:"Base logo",title:"Base, ledger live, AGX20 scheduled",text:"Base ledger and verification infrastructure run live on Chain ID 8453. AGX20 mint, listing and buying open automatically at 05:00 UTC on 2026-12-24, server clock authoritative. First 250 plates free, max 1 free plate per wallet, then 0.0005 ETH.",link:"/mint",cta:"Open mint"},
-  robinhood:{logo:"/img/robinhood.png?v=17",alt:"Robinhood Chain logo",title:"Robinhood Chain, next phase",text:"EVM inscription lane sits next in roadmap order. Support stays planned until payment and verification pass backend testing. No live claim yet.",link:"/docs",cta:"Read docs"},
-  solana:{logo:"/img/solana.png?v=17",alt:"Solana logo",title:"Solana, planned phase two",text:"Solana inscription lane follows Robinhood Chain. Support stays planned until backend payment and verification pass testing. No live claim yet.",link:"/docs",cta:"Read docs"},
-  bitcoin:{logo:"/img/bitcoin.png?v=17",alt:"Bitcoin logo",title:"Bitcoin Ordinals, premium planned",text:"Premium Ordinals collections and index close roadmap order. Support stays planned until inscription indexing and verification pass testing.",link:"/docs",cta:"Read docs"},
-  bnb:{logo:"/img/bnbchain.png?v=17",alt:"BNB Chain logo",title:"BNB Chain, Private Launch live",text:"Private Launch commit-reveal and BNB payment run live on BNB Chain, Chain ID 56, wallet to wallet with exact wei verification. Flap Pool Launch routing stays planned after audit and enablement.",link:"/private-launch",cta:"Open Private Launch"}
+  base:{logo:"/img/base.png?v=18",alt:"Base logo",title:"Base, ledger live, AGX20 scheduled",text:"Base ledger and verification infrastructure run live on Chain ID 8453. AGX20 mint, listing and buying open automatically at 05:00 UTC on 2026-12-24, server clock authoritative. First 250 plates free, max 1 free plate per wallet, then 0.0005 ETH.",link:"/mint",cta:"Open mint"},
+  robinhood:{logo:"/img/robinhood.png?v=18",alt:"Robinhood Chain logo",title:"Robinhood Chain, registry live",text:"Registry and creator fee payment verification run live on Chain ID 4663, wallet to wallet. Inscription mint and market stay planned on Robinhood Chain.",link:"/docs",cta:"Read docs"},
+  solana:{logo:"/img/solana.png?v=18",alt:"Solana logo",title:"Solana, registry live",text:"Registry, Ed25519 signature check and SOL creator fee payment verification run live on mainnet-beta. Inscription mint and market stay planned on Solana.",link:"/docs",cta:"Read docs"},
+  bitcoin:{logo:"/img/bitcoin.png?v=18",alt:"Bitcoin logo",title:"Bitcoin Ordinals, premium registry live",text:"Ordinals premium registry and BTC creator fee payment verification run live. PSBT marketplace and inscription transfer stay planned.",link:"/docs",cta:"Read docs"},
+  bnb:{logo:"/img/bnbchain.png?v=18",alt:"BNB Chain logo",title:"BNB Chain, Private Launch live",text:"Private Launch commit-reveal and BNB payment run live on BNB Chain, Chain ID 56, wallet to wallet with exact wei verification. Flap Pool Launch routing stays planned after audit and enablement.",link:"/private-launch",cta:"Open Private Launch"}
  };
  document.querySelectorAll(".chain-card").forEach(function(card){
   card.addEventListener("click",function(){
@@ -951,10 +951,10 @@ async function loadDesk(){
  try{
   var d=await api("/api/desk/status");
   feat.innerHTML=(Array.isArray(d.features)?d.features:[]).map(function(f,i){
-   return '<article class="private-card"><span class="pno">0'+(i+1)+'</span><h3>'+esc(pick(f,["name","title"])||"Desk tool")+'</h3><p>'+esc(pick(f,["revenue","description"])||"Registry tool.")+'</p><p class="fee-label">Planned fee · not charged yet</p><p class="sub">Status: '+esc((pick(f,["status"])||"registry live").replace(/_/g," "))+'</p></article>';
+   return '<article class="private-card"><span class="pno">0'+(i+1)+'</span><h3>'+esc(pick(f,["name","title"])||"Desk tool")+'</h3><p>'+esc(pick(f,["revenue","description"])||"Registry tool.")+'</p><p class="fee-label">Payment live on Base</p><p class="sub">Status: '+esc((pick(f,["status"])||"registry live").replace(/_/g," "))+'</p></article>';
   }).join("");
   var t=d.totals||{};
-  document.getElementById("deskTotals").innerHTML='<p><span>Private orders</span><b>'+num(t.private_orders||0)+' · matched '+num(t.matched_orders||0)+'</b></p><p><span>Strategies and guards</span><b>'+num((t.strategies||0)+(t.floor_guards||0))+'</b></p><p><span>Profiles and services</span><b>'+num((t.profiles||0)+(t.services||0))+'</b></p><p><span>Payment and escrow</span><b>Planned, no funds accepted yet</b></p>';
+  document.getElementById("deskTotals").innerHTML='<p><span>Private orders</span><b>'+num(t.private_orders||0)+' · matched '+num(t.matched_orders||0)+'</b></p><p><span>Strategies and guards</span><b>'+num((t.strategies||0)+(t.floor_guards||0))+'</b></p><p><span>Profiles and services</span><b>'+num((t.profiles||0)+(t.services||0))+'</b></p><p><span>Payment</span><b>Live on Base · no custody, no escrow</b></p>';
  }catch(e){feat.innerHTML='<div class="empty"><b>Desk registry warming up.</b>Retry in a moment.</div>';}
  try{
   var o=await api("/api/orders");
@@ -971,8 +971,8 @@ async function loadDesk(){
  try{
   var sv=await api("/api/services");
   document.getElementById("servicesBox").innerHTML=(Array.isArray(sv.services)&&sv.services.length)?sv.services.map(function(s){
-   return '<article class="card"><p class="kicker">'+esc(pick(s,["category"])||"Service")+' · service #'+esc(pick(s,["id"])||"·")+'</p><h3>'+esc(pick(s,["title","name"])||"Agent service")+'</h3><p>'+esc(pick(s,["description"])||"")+'</p><p>'+esc(pick(s,["price_eth"])||"·")+' ETH · provider '+esc(shortAddr(pick(s,["provider","wallet"]))) +' · fee planned</p></article>';
-  }).join(""):'<div class="empty"><b>No open agent services yet.</b>List a service below. Escrow stays planned.</div>';
+   return '<article class="card"><p class="kicker">'+esc(pick(s,["category"])||"Service")+' · service #'+esc(pick(s,["id"])||"·")+'</p><h3>'+esc(pick(s,["title","name"])||"Agent service")+'</h3><p>'+esc(pick(s,["description"])||"")+'</p><p>'+esc(pick(s,["price_eth"])||"·")+' ETH · provider '+esc(shortAddr(pick(s,["provider","wallet"]))) +' · commission 5% live</p></article>';
+  }).join(""):'<div class="empty"><b>No open agent services yet.</b>List a service below. Payment live, no escrow custody.</div>';
  }catch(e){}
 }
 document.addEventListener("DOMContentLoaded",function(){
@@ -1035,7 +1035,7 @@ document.addEventListener("DOMContentLoaded",function(){
    var message='Agent Market agent profile "'+name+'" wallet '+wallet+'.';
    var signed=await deskSigned("pf-wallet",message);
    var d=await api("/api/reputation/profile",{method:"POST",body:{wallet:wallet,name:name,bio:deskVal("pf-bio"),message:message,signature:signed.signature}});
-   out.textContent=d.ok?("Profile saved for "+name+". Featured placement stays planned."):(d.message||"Profile failed.");loadDesk();
+   out.textContent=d.ok?("Profile saved for "+name+". Featured placement live at 0.005 ETH in payment desk."):(d.message||"Profile failed.");loadDesk();
   }catch(e){out.textContent="Failed: "+errText(e);}});
  var svf=document.getElementById("serviceForm");
  if(svf)svf.addEventListener("submit",async function(ev){ev.preventDefault();var out=document.getElementById("serviceOut");
@@ -1044,7 +1044,7 @@ document.addEventListener("DOMContentLoaded",function(){
    var message='Agent Market service "'+title+'" category '+cat+" price "+price+" ETH provider "+wallet+".";
    var signed=await deskSigned("sv-wallet",message);
    var d=await api("/api/services",{method:"POST",body:{provider:wallet,title:title,category:cat,description:deskVal("sv-desc"),price_eth:price,message:message,signature:signed.signature}});
-   out.textContent=d.ok?("Service listed #"+d.service_id+" · escrow planned."):(d.message||"Service failed.");loadDesk();
+   out.textContent=d.ok?("Service listed #"+d.service_id+" · payment live, no escrow custody."):(d.message||"Service failed.");loadDesk();
   }catch(e){out.textContent="Failed: "+errText(e);}});
  var sof=document.getElementById("serviceOrderForm");
  if(sof)sof.addEventListener("submit",async function(ev){ev.preventDefault();var out=document.getElementById("serviceOrderOut");
@@ -1052,6 +1052,27 @@ document.addEventListener("DOMContentLoaded",function(){
    var message="Agent Market service order "+id+" buyer "+wallet+".";
    var signed=await deskSigned("so-wallet",message);
    var d=await api("/api/services/order",{method:"POST",body:{service_id:id,buyer:wallet,brief:deskVal("so-brief"),message:message,signature:signed.signature}});
-   out.textContent=d.ok?("Order intent recorded #"+d.order_id+" · escrow planned, no funds moved."):(d.message||"Order failed.");loadDesk();
+   out.textContent=d.ok?("Order intent recorded #"+d.order_id+" · pay in payment desk, provider 95% platform 5%."):(d.message||"Order failed.");loadDesk();
+  }catch(e){out.textContent="Failed: "+errText(e);}});
+});
+
+document.addEventListener("DOMContentLoaded",function(){
+ var qf=document.getElementById("deskQuoteForm");
+ if(qf)qf.addEventListener("submit",async function(ev){ev.preventDefault();var out=document.getElementById("deskQuoteOut");
+  try{var wallet=await deskWallet("dq-wallet");
+   var body={kind:deskVal("dq-kind"),wallet:wallet,amount_eth:deskNormEth(deskVal("dq-amount"))};
+   var cp=deskVal("dq-counterparty");if(cp)body.counterparty=cp.toLowerCase();
+   var ref=deskVal("dq-ref");if(ref)body.ref=ref;
+   var d=await api("/api/desk/quote",{method:"POST",body:body});
+   if(d.ok&&d.quote){document.getElementById("dv-quote").value=d.quote.quote_id;
+    out.textContent="Quote #"+d.quote.quote_id+" · "+d.quote.label+"\n"+d.quote.legs.map(function(l){return l.role+": send "+l.amount_eth+" ETH ("+l.amount_wei+" wei) to "+l.to+" · field "+l.field;}).join("\n")+"\nWait 3 confirmations, then verify tx hashes.";
+   }else out.textContent=d.message||"Quote failed.";
+  }catch(e){out.textContent="Failed: "+errText(e);}});
+ var vf=document.getElementById("deskVerifyForm");
+ if(vf)vf.addEventListener("submit",async function(ev){ev.preventDefault();var out=document.getElementById("deskVerifyOut");
+  try{var body={quote_id:Number(deskVal("dv-quote")),tx_hash:deskVal("dv-tx")};
+   var fee=deskVal("dv-fee-tx");if(fee)body.fee_tx_hash=fee;
+   var d=await api("/api/desk/pay/verify",{method:"POST",body:body});
+   out.textContent=d.ok?("Payment verified · quote #"+d.quote.quote_id+" paid. "+(d.effect||"")):(d.message||"Verify failed. Do not pay again.");
   }catch(e){out.textContent="Failed: "+errText(e);}});
 });

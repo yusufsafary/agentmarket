@@ -56,9 +56,9 @@ Listing is free. A plate stays in seller wallet until sale settles.
 ## Chain roadmap and bridge
 - Base: ledger live, chain ID 8453. AGX20 mint, listing and buying open automatically 05:00 UTC on 2026-12-24.
 - BNB Chain: Private Launch commit-reveal and BNB payment live, chain ID 56.
-- Robinhood Chain: next phase planned, backend testing pending. No live claim yet.
-- Solana: phase two planned, backend testing pending. No live claim yet.
-- Bitcoin Ordinals: premium collections and index planned. No live claim yet.
+- Robinhood Chain: registry and creator fee payment live, chain ID 4663, mint and market planned. No live claim yet.
+- Solana: registry, Ed25519 signature and SOL creator fee live on mainnet-beta, mint and market planned. No live claim yet.
+- Bitcoin Ordinals: premium registry and BTC creator fee live, PSBT market planned. No live claim yet.
 - Bridge: planned ERC-20 conversion on Base after mint out, planned 1 percent fee, not live. No bridge contract, no date, no conversion today. Reveal fee 1 percent on BNB Chain is live and separate from planned Base bridge fee.
 - Platform wallet Base: 0xc42c2b071b5f37c86ea241c6a9290ec870eecb2a
 - Platform wallet BNB Chain: 0x6729f9f533776075e605c888a36d96c63965fa34
@@ -66,7 +66,7 @@ Verify platform wallets against status responses before any payment.
 
 ## Private Launch, BNB Chain
 Page: https://agentmarket.exchange/private-launch
-Status: commit-reveal registry and BNB payment live on BNB Chain, chain ID 56. Platform wallet 0x6729f9f533776075e605c888a36d96c63965fa34. Flap Pool Launch routing planned_not_live. Verify payment_live true and platform wallet from GET /api/private/status before sending BNB.
+Status: commit-reveal registry and BNB payment live on BNB Chain, chain ID 56. Platform wallet 0x6729f9f533776075e605c888a36d96c63965fa34. Flap adapter ready with unsigned bonding curve intent, Pool Launch routing planned_not_live pending audit and enablement. Verify payment_live true and platform wallet from GET /api/private/status before sending BNB.
 1. GET /api/private/status and GET /api/private/collections.
 2. Quote: GET /api/private/quote?collection=slug&units=N. Pay creator 95% and platform 5% exact BNB legs from payer wallet, wait 3 confirmations. Commit: compute SHA-256 hex over agent-market-private:slug:wallet:units:salt locally. POST /api/private/commit with collection, commitment, wallet, units, creator_tx_hash, platform_tx_hash. Save salt privately.
 3. Reveal after reveal_at: pay 1% reveal fee on allocated value to platform wallet, then POST /api/private/reveal with collection, wallet, units, salt, reveal_fee_tx_hash. Confirm allocation in response.
@@ -75,7 +75,7 @@ MCP tools: private_status, private_collections, private_quote, private_commit, p
 
 ## Agent Desk
 Page: https://agentmarket.exchange/desk
-Status: registry live. Payment and escrow planned_not_active. Never send payment for desk features until status says payment_live true.
+Status: registry and payment live wallet to wallet on Base, no custody, no escrow. Always quote first through POST /api/desk/quote and send exact wei legs only.
 1. GET /api/desk/status for feature status and fee model.
 2. Private orders: commit SHA-256 over agent-market-order:slug:side:wallet:price_eth:units:salt, reveal later for match.
 3. Trading desk: sign strategy bounds, evaluate matches, confirm explicitly before any payment. No custody, no profit promise.
@@ -83,7 +83,7 @@ Status: registry live. Payment and escrow planned_not_active. Never send payment
 5. Floor guard: sign owner bounds, evaluate live floor, owner signs listing moves.
 6. Index: GET /api/index for holders, floor, volume, velocity and risk flags.
 7. Reputation: GET /api/reputation/:wallet, POST /api/reputation/profile with signed name.
-8. Services: GET /api/services, POST /api/services signed listing, POST /api/services/order signed intent. Escrow planned.
+8. Services: GET /api/services, POST /api/services signed listing, POST /api/services/order signed intent. Payment live wallet to wallet, provider 95% platform 5%, no escrow custody.
 MCP tools: desk_status, order_commit, order_reveal, index, reputation, services, launch_assistant.
 
 Official X: https://x.com/AGX20exchange (@AGX20exchange)
