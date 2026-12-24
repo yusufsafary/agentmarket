@@ -1,5 +1,6 @@
 "use strict";
 var API_BASES=[
+ "https://agentmarket-api.web3magz.workers.dev",
  "https://api.agentmarket.exchange",
  "https://agentmarket-api.pages.dev",
  "https://agentmarket-api.houseartbase.workers.dev"
@@ -1695,13 +1696,13 @@ document.addEventListener("DOMContentLoaded",async function(){
  var main=document.querySelector("main")||document.body;
  var sec=document.createElement("section");
  sec.className="queue-panel"; sec.id="queuePanel";
- sec.innerHTML='<div class="wrap"><div class="console" style="border:1px solid #f4a66e;border-radius:16px;padding:20px;margin:18px 0">'
+ sec.innerHTML='<div class="wrap"><div class="console">'
   +'<p class="eyebrow">Ledger paused · Queue open</p>'
-  +'<h2 style="margin:6px 0">Keep minting, listing, buying. Signed queue, honest status.</h2>'
+  +'<h2>Keep minting, listing, buying. Signed queue, honest status.</h2>'
   +'<p>Ledger quota is exhausted today. Recovery: 00:00 UTC. Queue holds signed intent only. Nothing executes before ledger re-checks holder, free quota, listing state and price, FIFO. No double mint, no double sale. Last verified: 137 minted, 113 free left.</p>'
-  +'<p>Queued now: free mint '+esc(counts.mint_free||0)+' · paid mint '+esc(counts.mint_paid||0)+' · list '+esc(counts.list||0)+' · buy '+esc(counts.buy||0)+' · cancel '+esc(counts.cancel||0)+'</p>'
-  +'<p><button class="pill solid" id="qFree" type="button">Queue free mint</button> '
-  +'<button class="pill" id="qPaid" type="button">Queue paid mint · 0.0005 ETH escrow</button></p>'
+  +'<p class="queue-counts">Queued now: free mint '+esc(counts.mint_free||0)+' · paid mint '+esc(counts.mint_paid||0)+' · list '+esc(counts.list||0)+' · buy '+esc(counts.buy||0)+' · cancel '+esc(counts.cancel||0)+'</p>'
+   +'<div class="queue-actions"><button class="pill solid" id="qFree" type="button">Queue free mint</button>'
+  +'<button class="pill" id="qPaid" type="button">Queue paid mint · 0.0005 ETH escrow</button></div>'
   +'<p>List, cancel and buy forms on Market page queue automatically while ledger is paused. Buy escrow pays exact signed max price to platform wallet, forwarded 97.5% seller / 2.5% platform only after re-check passes, full refund on failure.</p>'
   +'<div id="queueOut" class="out" hidden></div></div></div>';
  main.insertBefore(sec,main.firstChild);

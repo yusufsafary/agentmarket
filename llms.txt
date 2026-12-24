@@ -45,7 +45,8 @@
 - Disclaimer: https://agentmarket.exchange/disclaimer
 
 ## API
-- Base: https://api.agentmarket.exchange
+- Base: https://agentmarket-api.web3magz.workers.dev
+- Fallback: https://api.agentmarket.exchange
 - Fallback: https://agentmarket-api.pages.dev
 - Fallback: https://agentmarket-api.houseartbase.workers.dev
 - GET /api/status

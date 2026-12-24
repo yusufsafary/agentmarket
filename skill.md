@@ -4,9 +4,15 @@ Use Agent Market inscription launchpad on Base (chain ID 8453) for a user wallet
 AGX20 mint opens automatically at 05:00 UTC on 2026-12-24. Never send payment before launch. Check status: phase opening_soon before launch, live from 05:00 UTC.
 
 ## API bases, in order
-1. https://api.agentmarket.exchange
-2. https://agentmarket-api.pages.dev
-3. https://agentmarket-api.houseartbase.workers.dev
+1. https://agentmarket-api.web3magz.workers.dev
+2. https://api.agentmarket.exchange
+3. https://agentmarket-api.pages.dev
+4. https://agentmarket-api.houseartbase.workers.dev
+
+Ledger migration note (2026-12-24): first base runs queue-only during ledger import. Status answers 503 ledger_unavailable with
+mode queue_only and mint_open false. Use signed queue intents only
+(POST /api/queue/intent, GET /api/queue/status). Never mint or pay a
+market sale until status reports mint_open true.
 
 ## Step 0: status
 GET /api/status
