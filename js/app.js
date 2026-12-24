@@ -158,7 +158,8 @@ async function loadStatus(){
   if(holders==null)holders=pickNum(s,["holders"]);
   setAll('[data-st="collections"]',num(cols==null?0:cols));
   setAll('[data-st="minted"]',num(minted==null?0:minted));
-  setAll('[data-st="listings"]',num(listings==null?0:listings));
+  var legacyListings=pickNum((s.agx20||{}).legacy,["open_listings"])||0;
+  setAll('[data-st="listings"]',num((listings==null?0:listings)+legacyListings));
   setAll('[data-st="holders"]',num(holders==null?0:holders));
   var agx=s.agx20||s.collection||{};
   var agxMinted=pickNum(agx,["minted_inscriptions","minted","plates_minted"]);
