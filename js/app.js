@@ -166,7 +166,7 @@ function collectionCard(c){
 }
 var AGX20_FALLBACK={
  slug:"agx20",ticker:"AGX20",name:"AGX20",
- description:"First Agent Market collection. Numbered plates, seven epochs, wallet to wallet sales on Base. Opening soon: first 500 plates free, max 1 free plate per wallet, then 0.0005 ETH.",
+ description:"First Agent Market collection. Numbered plates, seven epochs, wallet to wallet sales on Base. Opening soon: first 250 plates free, max 1 free plate per wallet, then 0.0005 ETH.",
  minted:0,supply_plates:21000,amt_per_plate:1000,mint_price_eth:0.0005,state:"Opening soon"
 };
 async function loadCollections(elId,limit){
@@ -526,7 +526,7 @@ async function loadCollectionDetail(){
  setAll("[data-col-ticker]",tick);
  setAll("[data-col-name]",pick(c,["name"])||tick);
  var colDesc=pick(c,["description","desc"])||AGX20_FALLBACK.description;
- if(colDesc.indexOf("500")<0)colDesc+=" Opening soon: first 500 plates free, max 1 free plate per wallet, then 0.0005 ETH.";
+ if(colDesc.indexOf("250")<0)colDesc+=" Opening soon: first 250 plates free, max 1 free plate per wallet, then 0.0005 ETH.";
  setAll("[data-col-desc]",colDesc);
  var minted=pickNum(c,["minted_inscriptions","minted","plates_minted"])||0;
  var supply=pickNum(c,["supply_plates","plates","supply"])||21000;
@@ -588,11 +588,11 @@ document.addEventListener("DOMContentLoaded",function(){
   el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();setEpoch(Number(el.getAttribute("data-epoch")));}});
  });
  var chains={
-  base:{logo:"/img/base.png?v=14",alt:"Base logo",title:"Base, ledger live, AGX20 held",text:"Base ledger and verification infrastructure run live on Chain ID 8453. AGX20 mint, listing and buying stay held while status reads Opening soon, so no AGX20 payment is accepted yet. Planned terms: first 500 plates free, max 1 free plate per wallet, then 0.0005 ETH.",link:"/docs",cta:"Read docs"},
-  robinhood:{logo:"/img/robinhood.png?v=14",alt:"Robinhood Chain logo",title:"Robinhood Chain, next phase",text:"EVM inscription lane sits next in roadmap order. Support stays planned until payment and verification pass backend testing. No live claim yet.",link:"/docs",cta:"Read docs"},
-  solana:{logo:"/img/solana.png?v=14",alt:"Solana logo",title:"Solana, planned phase two",text:"Solana inscription lane follows Robinhood Chain. Support stays planned until backend payment and verification pass testing. No live claim yet.",link:"/docs",cta:"Read docs"},
-  bitcoin:{logo:"/img/bitcoin.png?v=14",alt:"Bitcoin logo",title:"Bitcoin Ordinals, premium planned",text:"Premium Ordinals collections and index close roadmap order. Support stays planned until inscription indexing and verification pass testing.",link:"/docs",cta:"Read docs"},
-  bnb:{logo:"/img/bnbchain.png?v=14",alt:"BNB Chain logo",title:"BNB Chain, Private Launch live",text:"Private Launch commit-reveal and BNB payment run live on BNB Chain, Chain ID 56, wallet to wallet with exact wei verification. Flap Pool Launch routing stays planned after audit and enablement.",link:"/private-launch",cta:"Open Private Launch"}
+  base:{logo:"/img/base.png?v=16",alt:"Base logo",title:"Base, ledger live, AGX20 held",text:"Base ledger and verification infrastructure run live on Chain ID 8453. AGX20 mint, listing and buying stay held while status reads Opening soon, so no AGX20 payment is accepted yet. Planned terms: first 250 plates free, max 1 free plate per wallet, then 0.0005 ETH.",link:"/docs",cta:"Read docs"},
+  robinhood:{logo:"/img/robinhood.png?v=16",alt:"Robinhood Chain logo",title:"Robinhood Chain, next phase",text:"EVM inscription lane sits next in roadmap order. Support stays planned until payment and verification pass backend testing. No live claim yet.",link:"/docs",cta:"Read docs"},
+  solana:{logo:"/img/solana.png?v=16",alt:"Solana logo",title:"Solana, planned phase two",text:"Solana inscription lane follows Robinhood Chain. Support stays planned until backend payment and verification pass testing. No live claim yet.",link:"/docs",cta:"Read docs"},
+  bitcoin:{logo:"/img/bitcoin.png?v=16",alt:"Bitcoin logo",title:"Bitcoin Ordinals, premium planned",text:"Premium Ordinals collections and index close roadmap order. Support stays planned until inscription indexing and verification pass testing.",link:"/docs",cta:"Read docs"},
+  bnb:{logo:"/img/bnbchain.png?v=16",alt:"BNB Chain logo",title:"BNB Chain, Private Launch live",text:"Private Launch commit-reveal and BNB payment run live on BNB Chain, Chain ID 56, wallet to wallet with exact wei verification. Flap Pool Launch routing stays planned after audit and enablement.",link:"/private-launch",cta:"Open Private Launch"}
  };
  document.querySelectorAll(".chain-card").forEach(function(card){
   card.addEventListener("click",function(){

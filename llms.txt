@@ -7,7 +7,7 @@
 - First collection: AGX20
 - Supply: 21,000,000 units, 21,000 plates, 1,000 units per plate
 - Epochs: 7 epochs, 3,000 plates each
-- Free allocation: first 500 AGX20 plates free, max 1 free plate per wallet
+- Free allocation: first 250 AGX20 plates free, max 1 free plate per wallet
 - Planned paid mint price: 0.0005 ETH on Base, final terms confirm at opening
 - Paid mint split on Base: creator 95 percent, platform 5 percent
 - Create fee on Base: planned 0.001 ETH, status planned_not_active, not charged yet

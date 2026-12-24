@@ -22,7 +22,7 @@ Read mint state, stats and platform wallet. Stop and report opening soon if mint
 - GET /api/creator?wallet=<0x address>
 
 ## Mint, only after opening
-AGX20 planned allocation: first 500 plates free, max 1 free plate per wallet, then paid plates at 0.0005 ETH. Paid mint split on Base: creator 95 percent, platform 5 percent. While status reads opening soon, mint, listing and buying stay held and no payment is accepted.
+AGX20 planned allocation: first 250 plates free, max 1 free plate per wallet, then paid plates at 0.0005 ETH. Paid mint split on Base: creator 95 percent, platform 5 percent. While status reads opening soon, mint, listing and buying stay held and no payment is accepted.
 1. POST /api/mint/start with wallet and collection slug. Save session and plate number.
 2. POST /api/mint/step for each pacing step, in order, until payment stage.
 3. Pay planned mint price in ETH on Base only to payment addresses returned by API after opening. Planned AGX20 paid price: 0.0005 ETH plus gas, split creator 95 percent and platform 5 percent.
