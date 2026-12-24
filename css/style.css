@@ -372,3 +372,13 @@ footer p.blurb{color:var(--text3);margin-top:16px;max-width:36ch;font-size:14.5p
 section.block{scroll-margin-top:90px}
 .sec-head{align-items:end}
 @media(max-width:640px){.private-card{padding:22px}.status-rows p{flex-direction:column;gap:4px}.status-rows b{text-align:left}.fee-strip{gap:8px 18px;padding:16px}}
+/* v10 product narrative + full-home living plate field */
+body.page-index{background:radial-gradient(90% 60% at 50% 0%,rgba(0,164,255,.10),transparent 60%),radial-gradient(60% 40% at 88% 32%,rgba(240,185,11,.055),transparent 70%),radial-gradient(55% 38% at 8% 58%,rgba(91,49,255,.07),transparent 72%),radial-gradient(70% 45% at 50% 96%,rgba(0,164,255,.08),transparent 70%),var(--bg)}
+body.page-index:before{background-image:linear-gradient(rgba(115,192,250,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(115,192,250,.05) 1px,transparent 1px);background-size:54px 54px;mask-image:none;-webkit-mask-image:none;animation:homeFieldDrift 26s linear infinite}
+body.page-index:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:repeating-radial-gradient(circle at 88% 22%,transparent 0 54px,rgba(0,164,255,.045) 55px 56px,transparent 57px 112px),repeating-radial-gradient(circle at 6% 68%,transparent 0 54px,rgba(240,185,11,.035) 55px 56px,transparent 57px 112px),repeating-radial-gradient(circle at 50% 108%,transparent 0 64px,rgba(115,192,250,.04) 65px 66px,transparent 67px 132px)}
+@keyframes homeFieldDrift{to{background-position:54px 54px,54px 54px}}
+.page-index .block,.page-index .epochband,.page-index .darkband{position:relative}
+.page-index .epochband,.page-index .darkband{background:linear-gradient(180deg,rgba(16,17,20,.72),rgba(10,11,13,.86));backdrop-filter:blur(2px)}
+.page-index .chain-card,.page-index .private-card,.page-index .lane,.page-index .faq details,.page-index .stat{background:rgba(20,22,26,.88);backdrop-filter:blur(6px)}
+@media(max-width:640px){body.page-index:before{background-size:42px 42px;opacity:.75}body.page-index:after{opacity:.7}}
+@media(prefers-reduced-motion:reduce){body.page-index:before{animation:none}}

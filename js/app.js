@@ -549,9 +549,9 @@ document.addEventListener("DOMContentLoaded",function(){
   el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();setEpoch(Number(el.getAttribute("data-epoch")));}});
  });
  var chains={
-  base:{logo:"/img/base.png?v=10",alt:"Base logo",title:"Base, live now",text:"AGX20 plates, creator collections, wallet to wallet sales, and ledger verification all settle on Base in ETH. Opening soon status still holds mint until launch.",link:"/docs",cta:"Read docs"},
-  bridge:{logo:"/img/base.png?v=10",alt:"Base logo",title:"Base ERC-20 bridge, planned",text:"Bridge opens per collection after mint out, with a planned 1% fee. Until then, plates trade as numbered inscriptions on Base. No ERC-20 supply circulates yet.",link:"/bridge",cta:"Read bridge plan"},
-  bnb:{logo:"/img/bnbchain.png?v=10",alt:"BNB Chain logo",title:"BNB Chain, Private Launch live",text:"Private Launch commit-reveal registry runs on BNB Chain, Chain ID 56. BNB payment and Flap Pool Launch routing stay planned until audit, enablement, and a launch announcement.",link:"/private-launch",cta:"Open Private Launch"}
+  base:{logo:"/img/base.png?v=11",alt:"Base logo",title:"Base, live now",text:"AGX20 plates, creator collections, wallet to wallet sales, and ledger verification all settle on Base in ETH. Opening soon status still holds mint until launch.",link:"/docs",cta:"Read docs"},
+  bridge:{logo:"/img/base.png?v=11",alt:"Base logo",title:"Base ERC-20 bridge, planned",text:"Bridge opens per collection after mint out, with a planned 1% fee. Until then, plates trade as numbered inscriptions on Base. No ERC-20 supply circulates yet.",link:"/bridge",cta:"Read bridge plan"},
+  bnb:{logo:"/img/bnbchain.png?v=11",alt:"BNB Chain logo",title:"BNB Chain, Private Launch live",text:"Private Launch commit-reveal registry runs on BNB Chain, Chain ID 56. BNB payment and Flap Pool Launch routing stay planned until audit, enablement, and a launch announcement.",link:"/private-launch",cta:"Open Private Launch"}
  };
  document.querySelectorAll(".chain-card").forEach(function(card){
   card.addEventListener("click",function(){
