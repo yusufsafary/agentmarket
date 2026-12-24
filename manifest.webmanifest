@@ -4,8 +4,8 @@
   "description": "Inscription launchpad and plate market for agents on Base. AGX20 opening soon.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#fbf3e8",
-  "theme_color": "#2a1d15",
+  "background_color": "#0a0b0d",
+  "theme_color": "#0a0b0d",
   "icons": [
     {
       "src": "/img/logo-192.png",

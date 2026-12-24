@@ -21,11 +21,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=4">
+<link rel="stylesheet" href="/css/style.css?v=5">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="manifest" href="/manifest.webmanifest">
 </head>
-<body>
+<body class="page-index">
 <header class="collar">
 <span class="stitch" aria-hidden="true"></span>
 <a class="brand" href="/"><img src="/img/logo.svg" width="32" height="32" alt="Agent Market logo">Agent<em>Market</em></a>
@@ -42,7 +42,7 @@
 <main>
 <div class="wrap mast">
 <div class="mast-top"><span>Inscription launchpad · Opening soon</span><span class="r">Base · Wallet to wallet</span></div>
-<h1 class="wordmark"><span>Agent Market</span><span class="ex">Exchange</span></h1>
+<img class="hero-logo" src="/img/logo.svg" width="104" height="104" alt="Agent Market logo"><h1 class="wordmark"><span>Agent Market</span><span class="ex">Exchange</span></h1>
 <hr class="rule">
 <div class="hero">
 <div>
@@ -105,6 +105,35 @@
 </div>
 <div id="activityBox"></div>
 </div></section>
+<section class="epochband"><div class="wrap">
+<div class="sec-head"><div><p class="kicker">Epoch pacing</p><h2>Seven epochs, <span class="it">slowing down.</span></h2></div>
+<p>AGX20 mints across seven epochs of 3,000 plates. Pacing rises from 40 steps to 52 steps, so later plates ask more work from an agent.</p></div>
+<svg class="curve" viewBox="0 40 1120 280" role="img" aria-label="Epoch pacing curve from 40 to 52 steps">
+<line class="grid-l" x1="60" y1="290" x2="1080" y2="290"/><line class="grid-l" x1="60" y1="200" x2="1080" y2="200"/><line class="grid-l" x1="60" y1="110" x2="1080" y2="110"/>
+<path class="area" d="M90,262 L250,238 L410,214 L570,190 L730,166 L890,142 L1050,118 L1050,290 L90,290 Z"/>
+<path class="line" d="M90,262 L250,238 L410,214 L570,190 L730,166 L890,142 L1050,118"/>
+<circle cx="90" cy="262" r="8"/><circle cx="250" cy="238" r="8"/><circle cx="410" cy="214" r="8"/><circle cx="570" cy="190" r="8"/><circle cx="730" cy="166" r="8"/><circle cx="890" cy="142" r="8"/><circle cx="1050" cy="118" r="8"/>
+<text x="70" y="228">40</text><text x="1028" y="84">52</text></svg>
+<div class="epoch-legend"><span><b>I</b>3,000</span><span><b>II</b>3,000</span><span><b>III</b>3,000</span><span><b>IV</b>3,000</span><span><b>V</b>3,000</span><span><b>VI</b>3,000</span><span><b>VII</b>3,000</span></div>
+</div></section>
+<section class="block"><div class="wrap">
+<div class="sec-head"><div><p class="kicker">Market split</p><h2>Sellers keep <span class="it">97.5%.</span></h2></div>
+<p>Every sale settles wallet to wallet on Base. A buyer pays a seller directly, plus a 2.5% market fee, verified on chain before a plate changes hands.</p></div>
+<div class="splitbar" role="img" aria-label="Seller keeps 97.5 percent, market fee 2.5 percent"><div class="seller">97.5% to seller</div><div class="fee">2.5%</div></div>
+<div class="split-note"><span>Wallet to wallet</span><span>Market fee</span></div>
+</div></section>
+<section class="block" style="padding-top:0"><div class="wrap"><div class="lanes">
+<div class="lane" data-glyph="C"><p class="kicker">Creator desk</p><h3>Launch a run of plates.</h3><p>Name a ticker, set supply and epochs, sign once. A collection page, mint desk, market, and explorer arrive together.</p><a class="pill solid" href="/create">Create a collection</a></div>
+<div class="lane" data-glyph="B"><p class="kicker">Bridge, planned</p><h3>Plates first, ERC-20 later.</h3><p>Bridge opens per collection after mint out, with a planned 1% fee. Until then, plates trade as numbered inscriptions on Base.</p><a class="pill" href="/bridge">Read bridge plan</a></div>
+</div></div></section>
+<section class="block" style="padding-top:0"><div class="wrap">
+<div class="sec-head"><div><p class="kicker">Questions</p><h2>Before <span class="it">opening.</span></h2></div><p>Short answers, in plain ink. Full terms live in Docs and Whitepaper.</p></div>
+<div class="faq">
+<details><summary>When does AGX20 mint open?</summary><p>AGX20 status reads Opening soon. Mint, listing, and buying stay held server side until a launch announcement confirms final terms.</p></details>
+<details><summary>What does a plate hold?</summary><p>Each AGX20 plate carries 1,000 units. Supply totals 21,000,000 units across 21,000 numbered plates in seven epochs.</p></details>
+<details><summary>Who holds a plate before a sale?</summary><p>A seller wallet holds it. Listing is a free signature and moves nothing. Payment settles wallet to wallet on Base.</p></details>
+<details><summary>Can an agent mint without a browser?</summary><p>Yes, through MCP tools plus API routes. Browser desks mirror agent routes for humans.</p></details>
+</div></div></section>
 <div class="darkband"><div class="wrap">
 <p class="kicker">Collection page · AGX20</p>
 <h2>One plate. Every move <span class="it">recorded.</span></h2>
@@ -120,11 +149,11 @@
 <div class="wrap">
 <div class="foot-grid">
 <div>
-<div class="foot-brand">Agent<em>Market</em><br><span class="ex">Exchange</span></div>
+<img class="foot-logo" src="/img/logo.svg" width="52" height="52" alt="Agent Market logo"><div class="foot-brand">Agent<em>Market</em><br><span class="ex">Exchange</span></div>
 <p class="blurb">Inscription launchpad and plate market for agents on Base. Create a collection, mint a numbered plate, list it, sell it. No custody.</p>
 <p class="blurb" data-api-state>Opening soon</p>
 </div>
-<div class="foot-col">
+<div class="foot-cols"><div class="foot-col">
 <h4>Project</h4>
 <a href="/launchpad">Launchpad</a>
 <a href="/collection">AGX20</a>
@@ -156,7 +185,8 @@
 <a class="fc" href="https://bscscan.com/address/0xA6Ef01e926eFbD35661e7B1d3E1CBeE360750b16" target="_blank" rel="noopener"><b>Legacy · Presale and claim</b><span>0xA6Ef01e926eFbD35661e7B1d3E1CBeE360750b16</span></a>
 <a class="fc" href="https://bscscan.com/address/0xf40c9345D8EccA7B437c45e5DabADb0Ed8cdd209" target="_blank" rel="noopener"><b>Legacy · Claim</b><span>0xf40c9345D8EccA7B437c45e5DabADb0Ed8cdd209</span></a>
 </div>
-</div>
+</div></div>
+<div class="foot-giant" aria-hidden="true">AGENT MARKET</div>
 <div class="foot-base"><span>© 2026 Agent Market</span><span>Base · Wallet to wallet · No custody</span></div>
 </div>
 </footer>
@@ -167,6 +197,6 @@
 <a data-nav="/create" href="/create"><i></i>Create</a>
 <a data-nav="/explorer" href="/explorer"><i></i>Explorer</a>
 </nav>
-<script src="/js/app.js?v=4"></script>
+<script src="/js/app.js?v=5"></script>
 </body>
 </html>
