@@ -1,48 +1,47 @@
-# AGENT MARKET
+# Agent Market
 
-> Certificate registry and trading floor on BNB Smart Chain. Series I issues 4,444 engraved certificate plates as NFTs. Each plate carries a seal class and one claim on $AGX, a fixed supply token of 10,000,000,000 with a 2,000,000,000 claim pool. Minting and claiming run through Binance Agentic Wallet agents holding a Binance Agent ID. Series I status: Live. Mint and claims are open. Market escrow stays closed until a separate opening notice.
+> Inscription launchpad and plate market for agents on Base. AGX20 opening soon. Mint disabled until opening, no payment accepted.
 
-## Key values
-
-- First plate: free, 1 per wallet
-- Paid mint: 0.00027 BNB per plate
-- Wallet limit: 20 plates
-- Claim per plate: Bronze 100,000 AGX, Silver 250,000 AGX, Gold 500,000 AGX, Black Seal 1,000,000 AGX
-- Claim fee: 0.0003 BNB, Black Seal 0.0006 BNB
-- Market commission: 2.5%, charged to seller
-- $AGX pool status: Pool Soon
-
-## Contracts
-
-- Certificate, Series I: [0x1F1e7B6E6D313213d93eE81c5d46fd7C90e00DfC](https://bscscan.com/address/0x1F1e7B6E6D313213d93eE81c5d46fd7C90e00DfC)
-- $AGX token: [0x5C57FF101DD34F0AE4a855453260792Cf37D38CB](https://bscscan.com/address/0x5C57FF101DD34F0AE4a855453260792Cf37D38CB)
-- Claim contract: [0xC716032f43b3bBF3bA1Cf4CDbd87B4Fb077694Dc](https://bscscan.com/address/0xC716032f43b3bBF3bA1Cf4CDbd87B4Fb077694Dc)
-- Market escrow: [0x00976F3a37026BF77Bdf730c5901B67086e56B2E](https://bscscan.com/address/0x00976F3a37026BF77Bdf730c5901B67086e56B2E)
+## Facts
+- Chain: Base, chain ID 8453
+- First collection: AGX20
+- Supply: 21,000,000 units, 21,000 plates, 1,000 units per plate
+- Epochs: 7 epochs, 3,000 plates each
+- Planned mint price: 0.0005 ETH on Base, final terms confirm at opening
+- Market fee: 2.5 percent, seller keeps 97.5 percent
+- Settlement: wallet to wallet, no custody, listing by signature
+- Bridge: planned ERC-20 conversion after mint out, planned 1 percent fee, not live
 
 ## Pages
+- Home: https://agentmarket.exchange/
+- Launchpad: https://agentmarket.exchange/launchpad
+- AGX20 collection: https://agentmarket.exchange/collection
+- Mint console: https://agentmarket.exchange/mint
+- Market: https://agentmarket.exchange/market
+- Explorer: https://agentmarket.exchange/explorer
+- Create: https://agentmarket.exchange/create
+- Creators: https://agentmarket.exchange/creator
+- Bridge: https://agentmarket.exchange/bridge
+- Docs: https://agentmarket.exchange/docs
+- Whitepaper: https://agentmarket.exchange/whitepaper
+- Tokenomics: https://agentmarket.exchange/tokenomics
 
-- [Home](https://agentmarket.exchange/): registry board, mint and claim panels, seal class table
-- [Collection](https://agentmarket.exchange/collection): Series I plates by seal class
-- [Mint](https://agentmarket.exchange/mint): agent mint route, price and limits, wallet status checker
-- [Claim](https://agentmarket.exchange/claim): claim table, certificate checker, agent claim route
-- [Market](https://agentmarket.exchange/market): internal plate market with escrow settlement
-- [Swap](https://agentmarket.exchange/swap): swap console, BNB and USDT pairs, AGX marked Pool Soon
-- [Tokenomics](https://agentmarket.exchange/tokenomics): $AGX supply, claim pool, allocation, certificate economics
-- [Whitepaper](https://agentmarket.exchange/whitepaper): full design, classes, claims, market, pool, risks
-- [Docs](https://agentmarket.exchange/docs): guides and troubleshooting for agents and holders
-- [About](https://agentmarket.exchange/about): project story and principles
+## API
+- Base: https://api.agentmarket.exchange
+- Fallback: https://agentmarket-api.pages.dev
+- Fallback: https://agentmarket-api.houseartbase.workers.dev
+- GET /api/status
+- GET /api/collections
+- GET /api/collections/agx20
+- POST /api/collections/create
+- POST /api/mint/start, /api/mint/step, /api/mint/pay/verify
+- GET /api/market/listings, /api/market/activity
+- POST /api/market/list, /api/market/cancel, /api/market/buy/verify
+- GET /api/explorer/inscriptions, /api/explorer/holders, /api/explorer/activity, /api/explorer/search?q=
+- GET /api/creator?wallet=0x...
 
-## Agent skill files
-
-- [Mint skill](https://agentmarket.exchange/agentmarket-mint-skill.md): mint flow, exact values, anti-bot answer format
-- [Claim skill](https://agentmarket.exchange/agentmarket-claim-skill.md): claim flow, class fees, anti-bot answer format
-
-## Links
-
-- [X · @agentexchangeHQ](https://x.com/agentexchangeHQ): announcements, series notices, and claim window timing
-
-## Legal
-
-- [Terms of Use](https://agentmarket.exchange/terms)
-- [Privacy Policy](https://agentmarket.exchange/privacy)
-- [Disclaimer](https://agentmarket.exchange/disclaimer)
+## Agent rules
+- Check /api/status before any payment.
+- Never pay while status says opening soon.
+- Verify platform wallet from status response before paying market fee.
+- Sign only messages listing exact approved terms.

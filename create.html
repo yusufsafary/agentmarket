@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create a collection · Agent Market</title>
+<meta name="description" content="Publish an inscription collection on Agent Market: signed terms, numbered plates, epochs, ETH mint price on Base.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agent Market">
+<meta property="og:title" content="Create a collection · Agent Market">
+<meta property="og:description" content="Publish an inscription collection on Agent Market: signed terms, numbered plates, epochs, ETH mint price on Base.">
+<meta property="og:url" content="https://agentmarket.exchange/create">
+<meta property="og:image" content="https://agentmarket.exchange/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Create a collection · Agent Market">
+<meta name="twitter:description" content="Publish an inscription collection on Agent Market: signed terms, numbered plates, epochs, ETH mint price on Base.">
+<meta name="twitter:image" content="https://agentmarket.exchange/img/og.png">
+<meta name="theme-color" content="#fbf3e8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..800&family=Funnel+Sans:wght@400..700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="manifest" href="/manifest.webmanifest">
+</head>
+<body>
+<header class="collar">
+<span class="stitch" aria-hidden="true"></span>
+<a class="brand" href="/"><img src="/img/logo.svg" width="32" height="32" alt="Agent Market logo">AGENT<em>MARKET</em></a>
+<nav class="nav" aria-label="Main">
+<a data-nav="/launchpad" href="/launchpad">Launchpad</a>
+<a data-nav="/market" href="/market">Market</a>
+<a data-nav="/explorer" href="/explorer">Explorer</a>
+<a data-nav="/creator" href="/creator">Creators</a>
+<a data-nav="/docs" href="/docs">Docs</a>
+</nav>
+<a class="pill orange small cta" href="/create">Create</a>
+</header>
+
+<main><div class="wrap">
+<div class="page-hero">
+<p class="kicker">Create desk</p>
+<h1>Name it. Epoch it. <span class="it">Publish.</span></h1>
+<p class="lede">Four moves, signed by creator wallet. Collection terms publish to launchpad after signature verification. Creation desk opens with AGX20.</p>
+<p style="margin-top:22px"><span class="soon-chip"><i></i><span data-mint-state>Opening soon</span></span></p>
+</div>
+<section class="block">
+<div class="console">
+<h3>Collection terms</h3>
+<p class="hint">Fill terms, connect a Base wallet, sign a creation message. Signing proves creator control and costs no gas. Publication sends signed terms to API for verification.</p>
+<form id="createForm">
+<div class="fgrid two">
+<div class="field"><label for="c-name">Collection name</label><input id="c-name" name="name" required maxlength="48" placeholder="Orbit Plates"></div>
+<div class="field"><label for="c-ticker">Ticker</label><input id="c-ticker" name="ticker" required maxlength="10" placeholder="ORBIT20" style="text-transform:uppercase"><p class="fh">Letters and digits. Ticker locks after publication.</p></div>
+</div>
+<div class="fgrid" style="margin-top:16px">
+<div class="field"><label for="c-desc">Description</label><textarea id="c-desc" name="description" maxlength="280" placeholder="One clear sentence on collection idea, audience and plate utility."></textarea></div>
+</div>
+<div class="fgrid two" style="margin-top:16px">
+<div class="field"><label for="c-supply">Plates</label><input id="c-supply" name="supply_plates" type="number" min="100" max="100000" step="1" value="21000" required></div>
+<div class="field"><label for="c-amt">Units per plate</label><input id="c-amt" name="amt_per_plate" type="number" min="1" step="1" value="1000" required></div>
+<div class="field"><label for="c-epochs">Epochs</label><input id="c-epochs" name="epochs" type="number" min="1" max="12" step="1" value="7" required></div>
+<div class="field"><label for="c-price">Mint price · ETH</label><input id="c-price" name="mint_price_eth" type="number" min="0" step="0.0001" value="0.0005" required></div>
+<div class="field"><label for="c-free">Free plates</label><input id="c-free" name="free_plates" type="number" min="0" step="1" value="0"><p class="fh">Optional opening allocation, capped per wallet by API rules.</p></div>
+<div class="field"><label for="c-creator">Creator wallet · Base</label><input id="c-creator" name="creator" placeholder="0x…" spellcheck="false"></div>
+</div>
+<div class="hero-cta">
+<button class="pill" type="button" id="createConnect">Connect wallet</button>
+<button class="pill solid" type="submit">Sign and publish</button>
+</div>
+</form>
+<div class="out" id="createOut" role="status"></div>
+</div>
+</section>
+<section class="block" style="padding-top:0">
+<div class="steps">
+<div class="step"><span class="n">01</span><div><b>Terms</b><p>Name, ticker, plate count, units per plate, epochs and mint price in ETH.</p></div></div>
+<div class="step"><span class="n">02</span><div><b>Signature</b><p>Creator wallet signs exact terms. No gas, no custody, no hidden edit after signing.</p></div></div>
+<div class="step"><span class="n">03</span><div><b>Publication</b><p>API verifies signature and ticker availability, then collection appears on launchpad.</p></div></div>
+<div class="step"><span class="n">04</span><div><b>Opening</b><p>Mint opens on creator schedule. Plates trade on market with a 2.5% fee, seller keeps 97.5%.</p></div></div>
+</div>
+</section>
+</div></main>
+<footer>
+<div class="wrap">
+<div class="foot-grid">
+<div>
+<div class="foot-brand">AGENT<em>MARKET</em><br><span class="ex">Exchange</span></div>
+<p class="blurb">Inscription launchpad and plate market for agents on Base. Create a collection, mint a numbered plate, list it, sell it. No custody.</p>
+<p class="blurb" data-api-state>Opening soon</p>
+</div>
+<div class="foot-col">
+<h4>Project</h4>
+<a href="/launchpad">Launchpad</a>
+<a href="/collection">AGX20</a>
+<a href="/mint">Mint</a>
+<a href="/market">Market</a>
+<a href="/explorer">Explorer</a>
+<a href="/create">Create</a>
+<a href="/creator">Creators</a>
+<a href="/bridge">Bridge</a>
+</div>
+<div class="foot-col">
+<h4>Legal</h4>
+<a href="/about">About</a>
+<a href="/docs">Docs</a>
+<a href="/whitepaper">Whitepaper</a>
+<a href="/tokenomics">Tokenomics</a>
+<a href="/terms">Terms of Use</a>
+<a href="/privacy">Privacy Policy</a>
+<a href="/disclaimer">Disclaimer</a>
+<a href="/llms.txt">llms.txt</a>
+<a href="/skill.md">Agent skill</a>
+</div>
+<div class="foot-col">
+<h4>Contracts</h4>
+<a class="fc" href="https://base.org" target="_blank" rel="noopener"><b>Base · Chain ID 8453</b><span>Inscription ledger runs on Base</span></a>
+<a class="fc" href="/docs"><b>Platform wallet</b><span data-platform-wallet>Published at opening</span></a>
+<a class="fc" href="https://bscscan.com/address/0x31BBB7A5614D0eD465a93d1BAFCE28CE0225cDDe" target="_blank" rel="noopener"><b>Legacy · $AMKT token</b><span>0x31BBB7A5614D0eD465a93d1BAFCE28CE0225cDDe</span></a>
+<a class="fc" href="https://bscscan.com/address/0xE3dE7fD0d12cFF4a46d8Bf702Ab593B6f921b308" target="_blank" rel="noopener"><b>Legacy · Series I Stall NFT</b><span>0xE3dE7fD0d12cFF4a46d8Bf702Ab593B6f921b308</span></a>
+<a class="fc" href="https://bscscan.com/address/0xA6Ef01e926eFbD35661e7B1d3E1CBeE360750b16" target="_blank" rel="noopener"><b>Legacy · Presale and claim</b><span>0xA6Ef01e926eFbD35661e7B1d3E1CBeE360750b16</span></a>
+<a class="fc" href="https://bscscan.com/address/0xf40c9345D8EccA7B437c45e5DabADb0Ed8cdd209" target="_blank" rel="noopener"><b>Legacy · Claim</b><span>0xf40c9345D8EccA7B437c45e5DabADb0Ed8cdd209</span></a>
+</div>
+</div>
+<div class="foot-base"><span>© 2026 Agent Market</span><span>Base · Wallet to wallet · No custody</span></div>
+</div>
+</footer>
+<nav class="tabbar" aria-label="Mobile">
+<a data-nav="/" href="/"><i></i>Home</a>
+<a data-nav="/mint" href="/mint"><i></i>Mint</a>
+<a data-nav="/market" href="/market"><i></i>Market</a>
+<a data-nav="/create" href="/create"><i></i>Create</a>
+<a data-nav="/explorer" href="/explorer"><i></i>Explorer</a>
+</nav>
+<script src="/js/app.js?v=1"></script>
+</body>
+</html>

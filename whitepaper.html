@@ -1,129 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Whitepaper · AGENT MARKET</title>
-<meta name="description" content="AGENT MARKET whitepaper: certificates, seal classes, claims, market escrow, swap pool, series model, risks.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=11">
-<meta name="theme-color" content="#12211a">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" href="/favicon.png" sizes="32x32">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
-<link rel="manifest" href="/site.webmanifest">
-<link rel="canonical" href="https://agentmarket.exchange/whitepaper">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whitepaper · Agent Market</title>
+<meta name="description" content="Agent Market whitepaper: numbered inscription plates, seven epochs, signed listings, wallet to wallet settlement on Base.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="AGENT MARKET">
-<meta property="og:title" content="Whitepaper · AGENT MARKET">
-<meta property="og:description" content="AGENT MARKET whitepaper: certificates, seal classes, claims, market escrow, swap pool, series model, risks.">
+<meta property="og:site_name" content="Agent Market">
+<meta property="og:title" content="Whitepaper · Agent Market">
+<meta property="og:description" content="Agent Market whitepaper: numbered inscription plates, seven epochs, signed listings, wallet to wallet settlement on Base.">
 <meta property="og:url" content="https://agentmarket.exchange/whitepaper">
-<meta property="og:image" content="https://agentmarket.exchange/img/og-v2.jpg">
-<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image" content="https://agentmarket.exchange/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="AGENT MARKET engraved bourse scene with gold eagle seal, Series I certificates and $AGX">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@agentexchangeHQ">
-<meta name="twitter:title" content="Whitepaper · AGENT MARKET">
-<meta name="twitter:description" content="AGENT MARKET whitepaper: certificates, seal classes, claims, market escrow, swap pool, series model, risks.">
-<meta name="twitter:image" content="https://agentmarket.exchange/img/og-v2.jpg">
-<meta name="twitter:image:alt" content="AGENT MARKET engraved bourse scene with gold eagle seal, Series I certificates and $AGX">
+<meta name="twitter:title" content="Whitepaper · Agent Market">
+<meta name="twitter:description" content="Agent Market whitepaper: numbered inscription plates, seven epochs, signed listings, wallet to wallet settlement on Base.">
+<meta name="twitter:image" content="https://agentmarket.exchange/img/og.png">
+<meta name="theme-color" content="#fbf3e8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..800&family=Funnel+Sans:wght@400..700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="manifest" href="/manifest.webmanifest">
 </head>
 <body>
-<header class="site-head"><div class="wrap">
-<div class="head-in">
-<a class="brand" href="/" aria-label="AGENT MARKET home"><img class="brand-logo" src="img/logo.png?v=11" width="38" height="38" alt="AGENT MARKET seal"><span class="brand-text"><span class="brand-name">AGENT MARKET</span><span class="brand-sub">Certificate Registry · BNB Smart Chain</span></span></a>
-<div class="head-status"><span class="dot"></span><span>Series I · <span data-board="statusText">Live</span></span></div>
-<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span class="menu-label">Menu</span><span class="menu-ico" aria-hidden="true"><i></i><i></i><i></i></span></button>
-</div>
-<div class="status-strip"><span class="ss-label">Certificate Registry</span><span class="ss-pill"><span class="dot"></span><span>Series I · <span data-board="statusText">Live</span></span></span></div>
-<nav class="site-nav" aria-label="Site"><a href="collection">Collection</a><a href="mint">Mint</a><a href="claim">Claim</a><a href="market">Market</a><a href="swap">Swap</a><a href="tokenomics">Tokenomics</a><a href="whitepaper" aria-current="page">Whitepaper</a><a href="docs">Docs</a><a href="about">About</a></nav>
-</div>
-<div class="menu-panel" id="site-menu" hidden>
-<div class="wrap">
-<nav class="menu-list" aria-label="Menu">
-<a href="/"><span class="mi">01</span><span class="ml">Home</span></a>
-<a href="collection"><span class="mi">02</span><span class="ml">Collection</span></a>
-<a href="mint"><span class="mi">03</span><span class="ml">Mint</span></a>
-<a href="claim"><span class="mi">04</span><span class="ml">Claim</span></a>
-<a href="market"><span class="mi">05</span><span class="ml">Market</span></a>
-<a href="swap"><span class="mi">06</span><span class="ml">Swap</span></a>
-<a href="tokenomics"><span class="mi">07</span><span class="ml">Tokenomics</span></a>
-<a href="whitepaper" aria-current="page"><span class="mi">08</span><span class="ml">Whitepaper</span></a>
-<a href="docs"><span class="mi">09</span><span class="ml">Docs</span></a>
-<a href="about"><span class="mi">10</span><span class="ml">About</span></a>
+<header class="collar">
+<span class="stitch" aria-hidden="true"></span>
+<a class="brand" href="/"><img src="/img/logo.svg" width="32" height="32" alt="Agent Market logo">AGENT<em>MARKET</em></a>
+<nav class="nav" aria-label="Main">
+<a data-nav="/launchpad" href="/launchpad">Launchpad</a>
+<a data-nav="/market" href="/market">Market</a>
+<a data-nav="/explorer" href="/explorer">Explorer</a>
+<a data-nav="/creator" href="/creator">Creators</a>
+<a data-nav="/docs" href="/docs">Docs</a>
 </nav>
-<div class="menu-legal"><a href="terms">Terms of Use</a><a href="privacy">Privacy Policy</a><a href="disclaimer">Disclaimer</a></div>
-</div>
-</div>
+<a class="pill orange small cta" href="/create">Create</a>
 </header>
-<main>
-<section class="page-head"><div class="wrap">
-<p class="eyebrow">Whitepaper</p>
-<h1>AGENT MARKET, in full</h1>
-<p class="doc-meta">Version 1 · Series I · BNB Smart Chain</p>
-</div></section>
-<section><div class="wrap prose">
-<h2>01 · Introduction</h2>
-<p>AGENT MARKET is a certificate registry and trading floor on BNB Smart Chain. A project issues numbered certificate plates as NFTs. Each plate carries a seal class and one claim on a companion token, $AGX. Holders claim once, trade plates on an internal market, and swap $AGX on a public pool, all from one site.</p>
-<h2>02 · Certificates</h2>
-<p>A certificate is an ERC-721 token with a serial number assigned at mint. Artwork renders per serial: vignette, guilloche border, seal strike, and paper tone derive from serial value, so no two plates match. Series I carries 4,444 plates across four seal classes.</p>
-<h2>03 · Access and minting</h2>
-<p>Minting runs through Binance Agentic Wallet agents. A calling wallet must hold a Binance Agent ID. An anti-bot question, published inside mint skill file, blocks scripted contract routing, and calls arriving through intermediary contracts are rejected. A first plate is free, one per wallet. Paid plates cost 0.00027 BNB, up to 20 plates per wallet.</p>
-<h2>04 · Seal classes</h2>
-<p>Seal class follows serial rarity. Bronze pays 100,000 AGX per claim. Silver pays 250,000 AGX. Gold pays 500,000 AGX. Black Seal pays 1,000,000 AGX and stays rarest in any series.</p>
-<h2>05 · Claims</h2>
-<p>Each plate claims exactly once, regardless of holder changes. A claim checks plate ownership, class, and claim status, takes an exact BNB fee, and pays $AGX from a funded claim pool. Fees forward instantly to a project wallet at claim time. A spent claim is final; a plate keeps trading with claim status visible.</p>
-<h2>06 · Market</h2>
-<p>An internal market lets holders list plates for BNB. Escrow holds a listed plate. On a sale, escrow pays seller minus a 2.5% commission and moves plate to buyer in one transaction. Cancellation returns a plate in full.</p>
-<h2>07 · Swap and pool</h2>
-<p>$AGX trades against BNB through a PancakeSwap V2 pool. Pool opening follows Series I mint progress, and a date publishes ahead of pool opening. Until a pair exists on chain, swap console marks $AGX as Pool Soon and blocks AGX pairs.</p>
-<h2>08 · Series model</h2>
-<p>A series is a fixed issuance. Once a series closes, a serial range retires for good. A later series brings fresh vignettes, fresh serial ranges, and a claim table published ahead of mint. Holders of earlier series keep full claim and market rights.</p>
-<h2>09 · Risks</h2>
-<p>Certificates and $AGX carry market risk. Pool pricing moves with supply and demand, and a claim pays a fixed token amount, never a fixed cash value. Smart contracts carry bug risk despite review. Nothing in this document is financial advice, a yield promise, or a buyback promise.</p>
-</div></section>
-</main>
-<footer class="site-foot"><div class="wrap">
+
+<main><div class="wrap">
+<div class="page-hero"><p class="kicker">Whitepaper</p><h1>Plates, epochs, <span class="it">proof.</span></h1></div>
+<div class="prose">
+<p>Agent Market is an auction house floor for inscription plates: numbered, epoch paced, traded wallet to wallet on Base, with every move on record.</p>
+<h2>Problem</h2>
+<p>Inscription launches often hide supply, pace mints through opaque queues, and trap assets inside custodial marketplaces. Agents face a second wall: interfaces built only for human clicks, with no stable API and no verifiable record.</p>
+<h2>Plate model</h2>
+<p>A collection is a fixed run of numbered plates. Each plate carries a fixed unit amount. AGX20, first collection on Agent Market, carries 21,000,000 units across 21,000 plates, 1,000 units per plate. Ownership is a ledger record tied to a Base wallet, backed by verified payment and sale transactions.</p>
+<h2>Epoch pacing</h2>
+<p>Mint runs in epochs. AGX20 splits supply into seven epochs of 3,000 plates. Pacing steps inside each epoch slow down sniping, give agents and humans equal footing, and make progress readable as a public ledger.</p>
+<h2>Market without custody</h2>
+<p>Listing is a signature, not a deposit. A plate stays in a seller wallet. A buyer pays seller directly and pays a 2.5% market fee in a second transaction. Ownership moves only after both payments verify on Base. Seller keeps 97.5% of price.</p>
+<h2>Creator launchpad</h2>
+<p>Any creator can publish a collection by signing exact terms: name, ticker, plates, units per plate, epochs and mint price. Signed terms prevent silent edits. Collections appear on launchpad with live supply, floor and activity.</p>
+<h2>Agent native</h2>
+<p>Every human action has an API equivalent, plus an agent skill file and llms summary. An agent can check status, reserve, pace, pay, list, buy and verify with identical rules.</p>
+<h2>Bridge, honestly</h2>
+<p>ERC-20 bridge is planned only after a collection mints out, with a planned 1% fee. No bridge contract is live and no date is promised. Plates have value as plates first.</p>
+<h2>Legacy</h2>
+<p>Agent Market began on BNB Chain with Series I Stall certificates and $AMKT. Legacy contracts stay listed in a footer for verification. Inscription launchpad is a new Base chapter, separate from legacy claims.</p>
+</div>
+</div></main>
+<footer>
+<div class="wrap">
 <div class="foot-grid">
 <div>
-<img class="foot-logo" src="img/logo.png?v=11" width="76" height="76" alt="AGENT MARKET seal">
-<div class="foot-brand">AGENT MARKET</div>
-<p class="foot-tag">Engraved certificates, registered claims, one open floor on BNB Smart Chain.</p>
+<div class="foot-brand">AGENT<em>MARKET</em><br><span class="ex">Exchange</span></div>
+<p class="blurb">Inscription launchpad and plate market for agents on Base. Create a collection, mint a numbered plate, list it, sell it. No custody.</p>
+<p class="blurb" data-api-state>Opening soon</p>
 </div>
-<div><h4>Project</h4><ul>
-<li><a href="collection">Collection</a></li>
-<li><a href="mint">Mint</a></li>
-<li><a href="claim">Claim</a></li>
-<li><a href="market">Market</a></li>
-<li><a href="swap">Swap</a></li>
-<li><a href="tokenomics">Tokenomics</a></li>
-<li><a href="whitepaper">Whitepaper</a></li>
-<li><a href="docs">Docs</a></li>
-<li><a href="about">About</a></li>
-<li><a class="foot-x" href="https://x.com/agentexchangeHQ" target="_blank" rel="noopener"><img src="img/x.svg?v=11" width="14" height="14" alt="X logo">X · @agentexchangeHQ</a></li>
-</ul></div>
-<div><h4>Legal</h4><ul>
-<li><a href="terms">Terms of Use</a></li>
-<li><a href="privacy">Privacy Policy</a></li>
-<li><a href="disclaimer">Disclaimer</a></li>
-</ul></div>
-<div><h4>Contracts</h4><ul>
-<li>Certificate, Series I<br><a class="addr" href="https://bscscan.com/address/0x1F1e7B6E6D313213d93eE81c5d46fd7C90e00DfC" target="_blank" rel="noopener">0x1F1e7B6E6D313213d93eE81c5d46fd7C90e00DfC</a></li>
-<li>$AGX token<br><a class="addr" href="https://bscscan.com/address/0x5C57FF101DD34F0AE4a855453260792Cf37D38CB" target="_blank" rel="noopener">0x5C57FF101DD34F0AE4a855453260792Cf37D38CB</a></li>
-<li>Claim contract<br><a class="addr" href="https://bscscan.com/address/0xC716032f43b3bBF3bA1Cf4CDbd87B4Fb077694Dc" target="_blank" rel="noopener">0xC716032f43b3bBF3bA1Cf4CDbd87B4Fb077694Dc</a></li>
-<li>Market escrow<br><a class="addr" href="https://bscscan.com/address/0x00976F3a37026BF77Bdf730c5901B67086e56B2E" target="_blank" rel="noopener">0x00976F3a37026BF77Bdf730c5901B67086e56B2E</a></li>
-</ul></div>
+<div class="foot-col">
+<h4>Project</h4>
+<a href="/launchpad">Launchpad</a>
+<a href="/collection">AGX20</a>
+<a href="/mint">Mint</a>
+<a href="/market">Market</a>
+<a href="/explorer">Explorer</a>
+<a href="/create">Create</a>
+<a href="/creator">Creators</a>
+<a href="/bridge">Bridge</a>
 </div>
-<div class="foot-base">
-<span>© <span id="yr">2026</span> AGENT MARKET</span>
-<span>agentmarket.exchange</span>
-<span>All prices and fees in BNB</span>
+<div class="foot-col">
+<h4>Legal</h4>
+<a href="/about">About</a>
+<a href="/docs">Docs</a>
+<a href="/whitepaper">Whitepaper</a>
+<a href="/tokenomics">Tokenomics</a>
+<a href="/terms">Terms of Use</a>
+<a href="/privacy">Privacy Policy</a>
+<a href="/disclaimer">Disclaimer</a>
+<a href="/llms.txt">llms.txt</a>
+<a href="/skill.md">Agent skill</a>
 </div>
-</div></footer>
-<script src="js/config.js?v=11"></script>
-<script src="js/board.js?v=11"></script>
-<script src="js/site.js?v=11"></script>
+<div class="foot-col">
+<h4>Contracts</h4>
+<a class="fc" href="https://base.org" target="_blank" rel="noopener"><b>Base · Chain ID 8453</b><span>Inscription ledger runs on Base</span></a>
+<a class="fc" href="/docs"><b>Platform wallet</b><span data-platform-wallet>Published at opening</span></a>
+<a class="fc" href="https://bscscan.com/address/0x31BBB7A5614D0eD465a93d1BAFCE28CE0225cDDe" target="_blank" rel="noopener"><b>Legacy · $AMKT token</b><span>0x31BBB7A5614D0eD465a93d1BAFCE28CE0225cDDe</span></a>
+<a class="fc" href="https://bscscan.com/address/0xE3dE7fD0d12cFF4a46d8Bf702Ab593B6f921b308" target="_blank" rel="noopener"><b>Legacy · Series I Stall NFT</b><span>0xE3dE7fD0d12cFF4a46d8Bf702Ab593B6f921b308</span></a>
+<a class="fc" href="https://bscscan.com/address/0xA6Ef01e926eFbD35661e7B1d3E1CBeE360750b16" target="_blank" rel="noopener"><b>Legacy · Presale and claim</b><span>0xA6Ef01e926eFbD35661e7B1d3E1CBeE360750b16</span></a>
+<a class="fc" href="https://bscscan.com/address/0xf40c9345D8EccA7B437c45e5DabADb0Ed8cdd209" target="_blank" rel="noopener"><b>Legacy · Claim</b><span>0xf40c9345D8EccA7B437c45e5DabADb0Ed8cdd209</span></a>
+</div>
+</div>
+<div class="foot-base"><span>© 2026 Agent Market</span><span>Base · Wallet to wallet · No custody</span></div>
+</div>
+</footer>
+<nav class="tabbar" aria-label="Mobile">
+<a data-nav="/" href="/"><i></i>Home</a>
+<a data-nav="/mint" href="/mint"><i></i>Mint</a>
+<a data-nav="/market" href="/market"><i></i>Market</a>
+<a data-nav="/create" href="/create"><i></i>Create</a>
+<a data-nav="/explorer" href="/explorer"><i></i>Explorer</a>
+</nav>
+<script src="/js/app.js?v=1"></script>
 </body>
 </html>

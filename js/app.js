@@ -1,0 +1,532 @@
+"use strict";
+var API_BASES=[
+ "https://api.agentmarket.exchange",
+ "https://agentmarket-api.pages.dev",
+ "https://agentmarket-api.houseartbase.workers.dev"
+];
+var apiBase=null;
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function num(v){
+ if(v==null||v==="")return null;
+ var n=Number(v); if(!isFinite(n))return String(v);
+ return n.toLocaleString("en-US");
+}
+function pick(o,keys){
+ if(!o)return null;
+ for(var i=0;i<keys.length;i++){if(o[keys[i]]!=null&&o[keys[i]]!=="")return o[keys[i]];}
+ return null;
+}
+function shortAddr(a){
+ a=String(a||""); if(a.length<14)return a;
+ return a.slice(0,6)+"…"+a.slice(-4);
+}
+function eth(v){
+ if(v==null||v==="")return "·";
+ var n=Number(v); if(!isFinite(n))return String(v);
+ return (Math.round(n*1000000)/1000000).toString()+" ETH";
+}
+function when(ts){
+ if(!ts)return "·";
+ var d=new Date(typeof ts==="number"&&ts<1e12?ts*1000:ts);
+ if(isNaN(d))return String(ts);
+ return d.toISOString().slice(0,16).replace("T"," ")+" UTC";
+}
+async function api(path,opts){
+ opts=opts||{};
+ var bases=apiBase?[apiBase].concat(API_BASES.filter(function(b){return b!==apiBase;})):API_BASES;
+ var lastErr=null;
+ for(var i=0;i<bases.length;i++){
+  try{
+   var ctl=new AbortController();
+   var timer=setTimeout(function(){ctl.abort();},7000);
+   var res=await fetch(bases[i]+path,{
+    method:opts.method||"GET",
+    headers:opts.body?{"Content-Type":"application/json"}:undefined,
+    body:opts.body?JSON.stringify(opts.body):undefined,
+    signal:ctl.signal
+   });
+   clearTimeout(timer);
+   var data=null;
+   try{data=await res.json();}catch(e){}
+   if(res.ok&&data){apiBase=bases[i];return data;}
+   if(data&&(data.error||data.status)){apiBase=bases[i];return data;}
+   lastErr=new Error("HTTP "+res.status);
+  }catch(e){lastErr=e;}
+ }
+ throw lastErr||new Error("API unreachable");
+}
+function setAll(sel,text){
+ document.querySelectorAll(sel).forEach(function(el){el.textContent=text;});
+}
+function apiState(live,label){
+ document.querySelectorAll("[data-api-state]").forEach(function(el){
+  el.innerHTML='<span class="api-dot'+(live?" live":"")+'"></span>'+esc(label);
+ });
+}
+var STATUS=null;
+async function loadStatus(){
+ try{
+  var s=await api("/api/status");
+  STATUS=s;
+  var st=s.stats||s;
+  var cols=pick(st,["collections","collection_count","total_collections"]);
+  var minted=pick(st,["plates_minted","minted","total_minted","inscriptions","total_inscriptions"]);
+  var listings=pick(st,["open_listings","listings","active_listings"]);
+  var holders=pick(st,["holders","holder_count","wallets"]);
+  setAll('[data-st="collections"]',cols==null?"0":num(cols));
+  setAll('[data-st="minted"]',minted==null?"0":num(minted));
+  setAll('[data-st="listings"]',listings==null?"0":num(listings));
+  setAll('[data-st="holders"]',holders==null?"0":num(holders));
+  var agx=s.agx20||s.collection||{};
+  var agxMinted=pick(agx,["minted","plates_minted"])||pick(st,["agx20_minted"]);
+  if(agxMinted!=null)setAll('[data-st="agx20-minted"]',num(agxMinted));
+  var price=pick(agx,["mint_price_eth","price_eth","mint_price"])||pick(st,["mint_price_eth"]);
+  if(price!=null)setAll('[data-st="mint-price"]',eth(price));
+  var wallet=pick(s,["platform_wallet","treasury","fee_wallet","project_wallet"]);
+  if(wallet){
+   document.querySelectorAll("[data-platform-wallet]").forEach(function(el){
+    el.textContent=wallet;
+    var a=el.closest("a"); if(a)a.href="https://basescan.org/address/"+wallet;
+   });
+  }
+  var open=pick(s,["mint_open","mintOpen","open"]);
+  setAll("[data-mint-state]",open===true?"Mint open":"Opening soon");
+  apiState(true,"API live · Base");
+  return s;
+ }catch(e){
+  setAll('[data-st="collections"]',"1");
+  setAll('[data-st="minted"]',"0");
+  setAll('[data-st="listings"]',"0");
+  setAll('[data-st="holders"]',"0");
+  setAll('[data-st="agx20-minted"]',"0");
+  setAll("[data-mint-state]","Opening soon");
+  apiState(false,"Opening soon · API warming up");
+  return null;
+ }
+}
+function collectionCard(c){
+ var tick=String(pick(c,["ticker","tick","symbol"])||"AGX20").toUpperCase();
+ var half=Math.ceil(tick.length/2);
+ var tickHtml=esc(tick.slice(0,half))+"<span>"+esc(tick.slice(half))+"</span>";
+ var name=pick(c,["name","title"])||tick;
+ var slug=pick(c,["slug","id"])||tick.toLowerCase();
+ var href=slug==="agx20"?"/collection":"/collection?c="+encodeURIComponent(slug);
+ var minted=pick(c,["minted","plates_minted","minted_count"]);
+ var supply=pick(c,["supply_plates","plates","supply","max_plates"]);
+ var floor=pick(c,["floor_eth","floor","floor_price_eth"]);
+ var price=pick(c,["mint_price_eth","price_eth","mint_price"]);
+ var state=pick(c,["state","status"])||"Opening soon";
+ return '<a class="card" href="'+href+'">'
+  +'<div class="card-plate"><div class="cp-top"><span>Specimen plate</span><span>'+esc(state)+'</span></div>'
+  +'<div class="cp-tick">'+tickHtml+'</div>'
+  +'<div class="cp-sub">'+esc(num(pick(c,["amt_per_plate","amount_per_plate"])||1000))+' '+esc(tick)+' per plate</div></div>'
+  +'<div class="card-body"><h3>'+esc(name)+'</h3>'
+  +'<p>'+esc(pick(c,["description","desc"])||"Numbered inscription plates on Base. Mint, list, sell. No custody.")+'</p>'
+  +'<div class="kv"><span>Minted</span><b>'+(minted==null?"0":num(minted))+(supply?" / "+num(supply):"")+'</b></div>'
+  +'<div class="kv"><span>Mint price</span><b>'+(price==null?"At opening":eth(price))+'</b></div>'
+  +'<div class="kv"><span>Floor</span><b>'+(floor==null?"No listings yet":eth(floor))+'</b></div>'
+  +'</div></a>';
+}
+var AGX20_FALLBACK={
+ slug:"agx20",ticker:"AGX20",name:"AGX20",
+ description:"First Agent Market collection. Numbered plates, seven epochs, wallet to wallet sales on Base.",
+ minted:0,supply_plates:21000,amt_per_plate:1000,mint_price_eth:0.0005,state:"Opening soon"
+};
+async function loadCollections(elId,limit){
+ var el=document.getElementById(elId); if(!el)return;
+ try{
+  var d=await api("/api/collections");
+  var list=Array.isArray(d)?d:(d.collections||d.items||[]);
+  if(!list.length)list=[AGX20_FALLBACK];
+  if(limit)list=list.slice(0,limit);
+  el.innerHTML=list.map(collectionCard).join("");
+ }catch(e){
+  el.innerHTML=collectionCard(AGX20_FALLBACK);
+ }
+}
+function activityRow(a){
+ var kind=String(pick(a,["type","kind","event","op"])||"activity").toUpperCase();
+ var tick=pick(a,["ticker","tick","collection"])||"AGX20";
+ var no=pick(a,["inscription_id","plate","number","id","token_id"]);
+ var price=pick(a,["price_eth","price","amount_eth"]);
+ var who=pick(a,["wallet","from","seller","buyer","owner"]);
+ return "<tr><td class='mono'>"+esc(kind)+"</td>"
+  +"<td><b>"+esc(String(tick).toUpperCase())+"</b>"+(no!=null?" · Nº "+esc(String(no).padStart(4,"0")):"")+"</td>"
+  +"<td class='mono'>"+(price==null?"·":eth(price))+"</td>"
+  +"<td class='mono'>"+esc(shortAddr(who))+"</td>"
+  +"<td class='mono'>"+esc(when(pick(a,["ts","time","created_at","timestamp"])))+"</td></tr>";
+}
+async function loadActivity(elId,limit){
+ var el=document.getElementById(elId); if(!el)return;
+ try{
+  var d=await api("/api/market/activity?limit="+(limit||12));
+  var list=Array.isArray(d)?d:(d.activity||d.items||d.events||[]);
+  if(!list.length)throw new Error("empty");
+  el.innerHTML='<div class="ledger-wrap"><table class="ledger"><thead><tr><th>Move</th><th>Plate</th><th>Price</th><th>Wallet</th><th>Time</th></tr></thead><tbody>'
+   +list.map(activityRow).join("")+"</tbody></table></div>";
+ }catch(e){
+  el.innerHTML='<div class="empty"><b>Ledger opens with AGX20</b>First mint, first listing and first sale land here, verified on Base. Nothing is shown before it happens.</div>';
+ }
+}
+async function loadTape(){
+ var el=document.getElementById("tapeTrack"); if(!el)return;
+ var items=["AGX20 opening soon","21,000 plates · 7 epochs","1,000 AGX20 per plate","Seller keeps 97.5%","Base · wallet to wallet","No custody"];
+ try{
+  var d=await api("/api/market/activity?limit=10");
+  var list=Array.isArray(d)?d:(d.activity||d.items||[]);
+  if(list.length){
+   items=list.map(function(a){
+    var kind=String(pick(a,["type","kind","event"])||"move").toUpperCase();
+    var no=pick(a,["inscription_id","plate","number","id"]);
+    var price=pick(a,["price_eth","price"]);
+    return kind+" "+String(pick(a,["ticker","tick"])||"AGX20").toUpperCase()
+     +(no!=null?" Nº "+String(no).padStart(4,"0"):"")+(price!=null?" · "+eth(price):"");
+   });
+  }
+ }catch(e){}
+ var half=items.map(function(t){return "<span>"+esc(t)+"&nbsp;&nbsp;·</span>";}).join("");
+ el.innerHTML=half+half;
+}
+function listingCard(l){
+ var tick=String(pick(l,["ticker","tick","collection"])||"AGX20").toUpperCase();
+ var no=pick(l,["inscription_id","plate","number","token_id","id"]);
+ var price=pick(l,["price_eth","price"]);
+ var seller=pick(l,["seller","wallet","owner"]);
+ var id=pick(l,["listing_id","id"]);
+ return '<div class="card"><div class="card-plate"><div class="cp-top"><span>'+esc(tick)+'</span><span>Listed</span></div>'
+  +'<div class="cp-tick" style="font-size:44px">Nº '+esc(String(no==null?"·":no).padStart(4,"0"))+'</div>'
+  +'<div class="cp-sub">1,000 '+esc(tick)+' · one plate</div></div>'
+  +'<div class="card-body">'
+  +'<div class="kv"><span>Price</span><b>'+eth(price)+'</b></div>'
+  +'<div class="kv"><span>Seller</span><b class="mono">'+esc(shortAddr(seller))+'</b></div>'
+  +'<div class="kv"><span>Seller receives</span><b>'+(price==null?"·":eth(Number(price)*0.975))+'</b></div>'
+  +'<p style="margin-top:16px"><button class="pill solid small" data-buy="'+esc(id==null?"":id)
+  +'" data-price="'+esc(price==null?"":price)+'" data-seller="'+esc(seller||"")+'">Buy plate</button></p>'
+  +'</div></div>';
+}
+async function loadListings(elId){
+ var el=document.getElementById(elId); if(!el)return;
+ try{
+  var d=await api("/api/market/listings?limit=60");
+  var list=Array.isArray(d)?d:(d.listings||d.items||[]);
+  if(!list.length)throw new Error("empty");
+  el.innerHTML=list.map(listingCard).join("");
+ }catch(e){
+  el.innerHTML='<div class="empty" style="grid-column:1/-1"><b>No open listings yet</b>AGX20 mint opens first. Listings appear here after holders sign a sale price. Seller keeps 97.5%, market fee is 2.5%.</div>';
+ }
+}
+function out(el,html,show){
+ if(!el)return;
+ el.innerHTML=html;
+ el.classList.toggle("show",show!==false);
+}
+async function connectWallet(){
+ if(!window.ethereum)throw new Error("No browser wallet found. Install a Base compatible wallet, or send a prompt to your agent instead.");
+ var accounts=await window.ethereum.request({method:"eth_requestAccounts"});
+ return accounts[0];
+}
+async function signMessage(wallet,message){
+ var hex="0x"+Array.from(new TextEncoder().encode(message)).map(function(b){
+  return b.toString(16).padStart(2,"0");}).join("");
+ return window.ethereum.request({method:"personal_sign",params:[hex,wallet]});
+}
+function validWallet(w){return /^0x[0-9a-fA-F]{40}$/.test(String(w||"").trim());}
+
+/* create collection */
+function initCreate(){
+ var form=document.getElementById("createForm"); if(!form)return;
+ var box=document.getElementById("createOut");
+ form.addEventListener("submit",async function(ev){
+  ev.preventDefault();
+  var fd=new FormData(form);
+  var payload={
+   name:String(fd.get("name")||"").trim(),
+   ticker:String(fd.get("ticker")||"").trim().toUpperCase(),
+   description:String(fd.get("description")||"").trim(),
+   supply_plates:Number(fd.get("supply_plates")),
+   amt_per_plate:Number(fd.get("amt_per_plate")),
+   epochs:Number(fd.get("epochs")),
+   mint_price_eth:Number(fd.get("mint_price_eth")),
+   free_plates:Number(fd.get("free_plates")||0),
+   creator:String(fd.get("creator")||"").trim()
+  };
+  try{
+   if(!payload.name||!payload.ticker)throw new Error("Name and ticker are required.");
+   if(!validWallet(payload.creator)){
+    out(box,"Connecting wallet…");
+    payload.creator=await connectWallet();
+    form.querySelector('[name="creator"]').value=payload.creator;
+   }
+   var message="Agent Market · create collection\n"
+    +"Name: "+payload.name+"\nTicker: "+payload.ticker+"\n"
+    +"Plates: "+payload.supply_plates+"\nPer plate: "+payload.amt_per_plate+"\n"
+    +"Epochs: "+payload.epochs+"\nMint price ETH: "+payload.mint_price_eth+"\n"
+    +"Free plates: "+payload.free_plates+"\nCreator: "+payload.creator;
+   out(box,"Sign creation message in your wallet…");
+   payload.signature=await signMessage(payload.creator,message);
+   payload.message=message;
+   out(box,"Signature received. Publishing collection…");
+   var d=await api("/api/collections/create",{method:"POST",body:payload});
+   if(d.error||d.status==="opening_soon"){
+    out(box,'<span class="warn">Opening soon.</span> Creation desk is not accepting collections yet. Your signed terms stay valid for review at opening.\n'+esc(JSON.stringify(d,null,2)));
+   }else{
+    out(box,'<span class="ok">Collection published.</span>\n'+esc(JSON.stringify(d,null,2))
+     +'\n\nView it on <a href="/launchpad" style="color:#f4a66e">Launchpad</a>.');
+   }
+  }catch(e){
+   out(box,'<span class="bad">'+esc(e.message||e)+'</span>\nNothing was published. Check fields and try again, or wait for opening if API is still warming up.');
+  }
+ });
+ var connectBtn=document.getElementById("createConnect");
+ if(connectBtn)connectBtn.addEventListener("click",async function(){
+  try{
+   var w=await connectWallet();
+   form.querySelector('[name="creator"]').value=w;
+   out(box,'<span class="ok">Wallet connected:</span> '+esc(w));
+  }catch(e){out(box,'<span class="bad">'+esc(e.message||e)+'</span>');}
+ });
+}
+
+/* mint console: opening soon, button stays disabled by design */
+function initMint(){
+ var form=document.getElementById("mintForm"); if(!form)return;
+ var box=document.getElementById("mintOut");
+ form.addEventListener("submit",function(ev){
+  ev.preventDefault();
+  out(box,'<span class="warn">Opening soon.</span> AGX20 mint is not open and no payment is accepted. '
+   +'When opening lands, mint runs in three moves: reserve a plate, pace through epoch steps, pay in ETH on Base and verify. '
+   +'Watch status on <a href="/collection" style="color:#f4a66e">AGX20 collection page</a>.');
+ });
+}
+
+/* market seller desk + buy verify */
+function initMarket(){
+ var listForm=document.getElementById("listForm");
+ var box=document.getElementById("marketOut");
+ if(listForm)listForm.addEventListener("submit",async function(ev){
+  ev.preventDefault();
+  var fd=new FormData(listForm);
+  var payload={
+   ticker:String(fd.get("ticker")||"AGX20").trim().toUpperCase(),
+   inscription_id:Number(fd.get("inscription_id")),
+   price_eth:Number(fd.get("price_eth")),
+   seller:String(fd.get("seller")||"").trim()
+  };
+  try{
+   if(!validWallet(payload.seller)){
+    out(box,"Connecting wallet…");
+    payload.seller=await connectWallet();
+    listForm.querySelector('[name="seller"]').value=payload.seller;
+   }
+   var message="Agent Market · list plate\nTicker: "+payload.ticker
+    +"\nPlate: "+payload.inscription_id+"\nPrice ETH: "+payload.price_eth
+    +"\nSeller: "+payload.seller;
+   out(box,"Sign listing in your wallet. Signing is free, plate stays in your wallet…");
+   payload.signature=await signMessage(payload.seller,message);
+   payload.message=message;
+   var d=await api("/api/market/list",{method:"POST",body:payload});
+   if(d.error||d.status==="opening_soon"){
+    out(box,'<span class="warn">Opening soon.</span> Listing desk opens with AGX20 mint.\n'+esc(JSON.stringify(d,null,2)));
+   }else{
+    out(box,'<span class="ok">Plate listed.</span>\n'+esc(JSON.stringify(d,null,2)));
+    loadListings("listingsGrid");
+   }
+  }catch(e){
+   out(box,'<span class="bad">'+esc(e.message||e)+'</span>\nNo listing was created.');
+  }
+ });
+ var cancelForm=document.getElementById("cancelForm");
+ if(cancelForm)cancelForm.addEventListener("submit",async function(ev){
+  ev.preventDefault();
+  var fd=new FormData(cancelForm);
+  var payload={listing_id:String(fd.get("listing_id")||"").trim(),
+   seller:String(fd.get("seller")||"").trim()};
+  try{
+   if(!validWallet(payload.seller)){payload.seller=await connectWallet();}
+   var message="Agent Market · cancel listing\nListing: "+payload.listing_id+"\nSeller: "+payload.seller;
+   payload.signature=await signMessage(payload.seller,message);
+   payload.message=message;
+   var d=await api("/api/market/cancel",{method:"POST",body:payload});
+   out(box,esc(JSON.stringify(d,null,2)));
+   loadListings("listingsGrid");
+  }catch(e){out(box,'<span class="bad">'+esc(e.message||e)+'</span>');}
+ });
+ var buyForm=document.getElementById("buyForm");
+ if(buyForm)buyForm.addEventListener("submit",async function(ev){
+  ev.preventDefault();
+  var fd=new FormData(buyForm);
+  var payload={
+   listing_id:String(fd.get("listing_id")||"").trim(),
+   buyer:String(fd.get("buyer")||"").trim(),
+   seller_tx:String(fd.get("seller_tx")||"").trim(),
+   fee_tx:String(fd.get("fee_tx")||"").trim()
+  };
+  try{
+   out(box,"Verifying both Base transactions…");
+   var d=await api("/api/market/buy/verify",{method:"POST",body:payload});
+   out(box,esc(JSON.stringify(d,null,2)));
+   loadListings("listingsGrid"); loadActivity("activityBox",12);
+  }catch(e){
+   out(box,'<span class="bad">'+esc(e.message||e)+'</span>\nOwnership moves only after seller payment and market fee both verify on Base.');
+  }
+ });
+ document.addEventListener("click",function(ev){
+  var btn=ev.target.closest("[data-buy]"); if(!btn)return;
+  var desk=document.getElementById("buyDesk");
+  if(desk){
+   desk.scrollIntoView({behavior:"smooth"});
+   var idInput=document.querySelector('#buyForm [name="listing_id"]');
+   if(idInput)idInput.value=btn.getAttribute("data-buy")||"";
+  }
+  out(box,"Buy in two Base transactions, wallet to wallet:\n"
+   +"1. Pay seller 97.5% · "+esc(btn.getAttribute("data-seller")||"")+"\n"
+   +"2. Pay market fee 2.5% to platform wallet shown in footer.\n"
+   +"Price: "+esc(eth(btn.getAttribute("data-price")))+"\n"
+   +"Paste both transaction hashes into buy verify form. Ownership moves after verification.");
+ });
+}
+
+/* explorer */
+function initExplorer(){
+ var tabs=document.querySelectorAll("[data-explorer-tab]");
+ if(!tabs.length)return;
+ var box=document.getElementById("explorerBox");
+ var current="inscriptions";
+ async function render(kind,q){
+  current=kind;
+  tabs.forEach(function(t){t.classList.toggle("on",t.getAttribute("data-explorer-tab")===kind);});
+  box.innerHTML='<div class="empty"><b>Reading ledger…</b>Fetching verified records from API.</div>';
+  try{
+   var path=q?"/api/explorer/search?q="+encodeURIComponent(q)
+    :"/api/explorer/"+kind+"?limit=50";
+   var d=await api(path);
+   var list=Array.isArray(d)?d:(d[kind]||d.results||d.items||d.activity||[]);
+   if(!list.length)throw new Error("empty");
+   if(kind==="holders"&&!q){
+    box.innerHTML='<div class="ledger-wrap"><table class="ledger"><thead><tr><th>Wallet</th><th>Plates</th><th>Balance</th></tr></thead><tbody>'
+     +list.map(function(h){
+       return "<tr><td class='mono'>"+esc(pick(h,["wallet","owner","address"])||"·")+"</td>"
+        +"<td>"+esc(num(pick(h,["plates","count","inscriptions"])||0))+"</td>"
+        +"<td>"+esc(num(pick(h,["balance","amount"])||0))+"</td></tr>";
+      }).join("")+"</tbody></table></div>";
+   }else if(kind==="activity"&&!q){
+    box.innerHTML='<div class="ledger-wrap"><table class="ledger"><thead><tr><th>Move</th><th>Plate</th><th>Price</th><th>Wallet</th><th>Time</th></tr></thead><tbody>'
+     +list.map(activityRow).join("")+"</tbody></table></div>";
+   }else{
+    box.innerHTML='<div class="ledger-wrap"><table class="ledger"><thead><tr><th>Plate</th><th>Collection</th><th>Owner</th><th>Status</th></tr></thead><tbody>'
+     +list.map(function(r){
+       var no=pick(r,["inscription_id","plate","number","id","token_id"]);
+       return "<tr><td><b>Nº "+esc(String(no==null?"·":no).padStart(4,"0"))+"</b></td>"
+        +"<td>"+esc(String(pick(r,["ticker","tick","collection"])||"AGX20").toUpperCase())+"</td>"
+        +"<td class='mono'>"+esc(shortAddr(pick(r,["owner","wallet"])))+"</td>"
+        +"<td>"+esc(pick(r,["status","state"])||"Held")+"</td></tr>";
+      }).join("")+"</tbody></table></div>";
+   }
+  }catch(e){
+   box.innerHTML='<div class="empty"><b>No records yet</b>Explorer fills from first AGX20 mint. '
+    +'Search accepts a wallet address, plate number or ticker once records exist.</div>';
+  }
+ }
+ tabs.forEach(function(t){
+  t.addEventListener("click",function(){render(t.getAttribute("data-explorer-tab"));});
+ });
+ var form=document.getElementById("explorerSearch");
+ if(form)form.addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var q=form.querySelector("input").value.trim();
+  if(q)render(current,q);
+ });
+ render("inscriptions");
+}
+
+/* creator lookup */
+function initCreator(){
+ var form=document.getElementById("creatorForm"); if(!form)return;
+ var box=document.getElementById("creatorBox");
+ async function lookup(wallet){
+  if(!validWallet(wallet)){
+   box.innerHTML='<div class="empty"><b>Enter a valid wallet</b>Creator lookup needs a full 0x address on Base.</div>';
+   return;
+  }
+  box.innerHTML='<div class="empty"><b>Reading creator record…</b>'+esc(shortAddr(wallet))+'</div>';
+  try{
+   var d=await api("/api/creator?wallet="+encodeURIComponent(wallet));
+   var cols=d.collections||[];
+   var plates=d.plates||d.inscriptions||[];
+   var sales=d.sales||[];
+   box.innerHTML='<div class="facts">'
+    +'<div class="kv"><span>Creator wallet</span><b class="mono">'+esc(wallet)+'</b></div>'
+    +'<div class="kv"><span>Collections</span><b>'+esc(num(cols.length))+'</b></div>'
+    +'<div class="kv"><span>Plates held</span><b>'+esc(num(plates.length))+'</b></div>'
+    +'<div class="kv"><span>Sales</span><b>'+esc(num(sales.length))+'</b></div>'
+    +'<div class="kv"><span>Volume</span><b>'+esc(eth(pick(d,["volume_eth","volume"])||0))+'</b></div>'
+    +'</div>'
+    +(cols.length?'<div class="grid">'+cols.map(collectionCard).join("")+"</div>"
+      :'<div class="empty"><b>No collections from this wallet yet</b>Publish one from <a href="/create" style="color:#c96d34;font-weight:700">Create desk</a> once opening lands.</div>');
+  }catch(e){
+   box.innerHTML='<div class="empty"><b>No creator record yet</b>Records start at AGX20 opening. '
+    +'Wallet checked: <span class="mono">'+esc(shortAddr(wallet))+'</span></div>';
+  }
+ }
+ form.addEventListener("submit",function(ev){
+  ev.preventDefault();
+  lookup(form.querySelector("input").value.trim());
+ });
+ var q=new URLSearchParams(location.search).get("wallet");
+ if(q){form.querySelector("input").value=q;lookup(q);}
+}
+
+/* collection detail */
+async function loadCollectionDetail(){
+ var el=document.getElementById("collectionDetail"); if(!el)return;
+ var slug=new URLSearchParams(location.search).get("c")||"agx20";
+ var c=AGX20_FALLBACK;
+ try{
+  var d=await api("/api/collections/"+encodeURIComponent(slug));
+  c=d.collection||d;
+ }catch(e){}
+ var tick=String(pick(c,["ticker","tick"])||"AGX20").toUpperCase();
+ setAll("[data-col-ticker]",tick);
+ setAll("[data-col-name]",pick(c,["name"])||tick);
+ setAll("[data-col-desc]",pick(c,["description","desc"])||AGX20_FALLBACK.description);
+ var minted=pick(c,["minted","plates_minted"])||0;
+ var supply=pick(c,["supply_plates","plates","supply"])||21000;
+ setAll("[data-col-minted]",num(minted)+" / "+num(supply));
+ setAll("[data-col-price]",eth(pick(c,["mint_price_eth","price_eth"])||0.0005));
+ setAll("[data-col-floor]",pick(c,["floor_eth","floor"])==null?"No listings yet":eth(pick(c,["floor_eth","floor"])));
+ setAll("[data-col-holders]",num(pick(c,["holders","holder_count"])||0));
+ setAll("[data-col-state]",pick(c,["state","status"])||"Opening soon");
+ var pct=supply?Math.min(100,(Number(minted)/Number(supply))*100):0;
+ document.querySelectorAll("[data-col-progress]").forEach(function(b){b.style.width=pct+"%";});
+ var epochBox=document.getElementById("epochLedger");
+ if(epochBox){
+  var epochs=c.epochs||null;
+  var roman=["I","II","III","IV","V","VI","VII"];
+  var per=Math.floor(Number(supply)/7);
+  epochBox.innerHTML=roman.map(function(r,i){
+   var e=epochs&&epochs[i]?epochs[i]:{};
+   var eMinted=pick(e,["minted"])!=null?Number(pick(e,["minted"]))
+    :Math.max(0,Math.min(per,Number(minted)-i*per));
+   var ePct=per?Math.min(100,(eMinted/per)*100):0;
+   return '<div class="epoch"><span class="rn">'+r+'</span>'
+    +'<div><b>Epoch '+r+'</b><span>'+num(eMinted)+' / '+num(per)+' plates</span></div>'
+    +'<div class="bar"><i style="width:'+ePct+'%"></i></div></div>';
+  }).join("");
+ }
+}
+
+document.addEventListener("DOMContentLoaded",function(){
+ var path=location.pathname.replace(/\/+$/,"")||"/";
+ document.querySelectorAll("[data-nav]").forEach(function(a){
+  if(a.getAttribute("data-nav")===path)a.classList.add("on");
+ });
+ loadStatus();
+ loadTape();
+ loadCollections("collectionsGrid",6);
+ loadCollections("launchpadGrid",0);
+ loadListings("listingsGrid");
+ loadActivity("activityBox",12);
+ loadCollectionDetail();
+ initCreate(); initMint(); initMarket(); initExplorer(); initCreator();
+});
