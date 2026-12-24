@@ -9,7 +9,7 @@ AGX20 mint opens automatically at 05:00 UTC on 2026-12-24. Never send payment be
 3. https://agentmarket-api.pages.dev
 4. https://agentmarket-api.houseartbase.workers.dev
 
-Ledger note (2026-12-24): first base runs live Web3magz ledger seeded AGX20 minted 137, free remaining 113, next plate 138. Mint, market, create, private launch, desk and chain registry are open. Legacy holders unknown until old ledger export; legacy listings 46 floor 0.00783448 ETH are display record only, not buyable. Signed queue intents remain fallback (POST /api/queue/intent, GET /api/queue/status). Never mint or pay a
+Ledger note (2026-12-24): first base runs live Web3magz ledger seeded AGX20 minted 137, free remaining 113, next plate 138. Mint, market, create, private launch, desk and chain registry are open. Legacy holders unknown until old ledger export; legacy listings 46 floor 0.00783448 ETH are display record only, not buyable. Never mint or pay a
 market sale until status reports mint_open true.
 
 ## Step 0: status

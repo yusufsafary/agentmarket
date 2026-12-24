@@ -1,9 +1,8 @@
 "use strict";
 var API_BASES=[
- "https://agentmarket-api.web3magz.workers.dev",
  "https://api.agentmarket.exchange",
- "https://agentmarket-api.pages.dev",
- "https://agentmarket-api.houseartbase.workers.dev"
+ "https://agentmarket-api.web3magz.workers.dev",
+ "https://agentmarket-api.pages.dev"
 ];
 var apiBase=null;
 function scalar(v){
@@ -89,8 +88,9 @@ async function api(path,opts){
    clearTimeout(timer);
    var data=null;
    try{data=await res.json();}catch(e){}
-   if(res.ok&&data){apiBase=bases[i];return data;}
-   if(data&&(data.error||data.status)){apiBase=bases[i];return data;}
+   if(res.ok&&data&&!data.error){apiBase=bases[i];return data;}
+   if(isPost&&data&&(data.error||data.status)){return data;}
+   if(data&&data.error)lastErr=new Error(data.message||data.error);
    lastErr=new Error("HTTP "+res.status);
   }catch(e){lastErr=e;}
  }
@@ -179,12 +179,8 @@ async function loadStatus(){
   return s;
  }catch(e){
   setAll('[data-st="collections"]',"1");
-  setAll('[data-st="minted"]',"0");
-  setAll('[data-st="listings"]',"0");
-  setAll('[data-st="holders"]',"0");
-  setAll('[data-st="agx20-minted"]',"0");
   applyMintState();
-  apiState(false,"Opens 05:00 UTC · API warming up");
+  apiState(false,"API warming up · retrying");
   return null;
  }
 }
@@ -1629,99 +1625,3 @@ document.addEventListener("DOMContentLoaded",function(){
   }).catch(function(){});
  }
 });
-
-/* signed-intent queue while ledger quota is exhausted (2026-12-24) */
-var ledgerDown=false, queueIntent=null;
-function weiFromEth(v){
- var raw=String(v||"").trim(); if(!/^(0|[1-9]\d*)(\.\d{1,18})?$/.test(raw))return null;
- var p=raw.split("."),frac=(p[1]||"")+"000000000000000000";
- return BigInt(p[0])*1000000000000000000n+BigInt(frac.slice(0,18));
-}
-function ethFromWei(w){w=BigInt(w);var f=(w%1000000000000000000n).toString().padStart(18,"0").replace(/0+$/,"");return (w/1000000000000000000n).toString()+(f?"."+f:"");}
-function queueParams(action,raw){
- if(action==="mint_free")return {};
- if(action==="mint_paid")return {amount_wei:"500000000000000"};
- if(action==="list"){var w=weiFromEth(raw.price_eth);return {inscription_number:Number(raw.inscription_number),price_eth:ethFromWei(w),price_wei:w.toString()};}
- if(action==="buy"){var w2=weiFromEth(raw.price_eth);return {listing_id:Number(raw.listing_id),price_eth:ethFromWei(w2),price_wei:w2.toString(),seller:raw.seller?String(raw.seller).toLowerCase():null};}
- if(action==="cancel")return {listing_id:Number(raw.listing_id)};
- return {};
-}
-async function signQueue(action,raw){
- var wallet=(await baseWallet()).toLowerCase();
- var params=queueParams(action,raw);
- var nonce="n"+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
- var expiry=new Date(Date.now()+48*3600*1000).toISOString();
- var message=["Agent Market queue intent v1","Action: "+action,"Wallet: "+wallet,"Collection: agx20","Params: "+JSON.stringify(params),"Nonce: "+nonce,"Expiry: "+expiry].join("\n");
- var signature=await window.ethereum.request({method:"personal_sign",params:[message,wallet]});
- var d=await api("/api/queue/intent",{method:"POST",body:{action:action,wallet:wallet,params:params,nonce:nonce,expiry:expiry,signature:signature}});
- if(!d.ok)throw new Error(errText(d));
- queueIntent={intent_id:d.intent_id,wallet:wallet,action:action,escrow:d.escrow};
- try{localStorage.setItem("am-queue-intent",JSON.stringify(queueIntent));}catch(e){}
- return d;
-}
-function queueSay(html){var el=document.getElementById("queueOut");if(el){el.hidden=false;el.innerHTML=html;}}
-async function queueAction(action,raw){
- try{
-  queueSay("Sign queue intent in wallet. Signing is free…");
-  var d=await signQueue(action,raw);
-  var esc=d.escrow&&d.escrow.state!=="paid";
-  queueSay('<span class="ok">Queued.</span> Intent '+esc(d.intent_id)+' · '+esc(action)+(d.duplicate?" · already queued, first intent wins":"")+'\nNot executed yet. Ledger re-checks FIFO after recovery, 00:00 UTC. No plate, listing, sale or cancel is final before re-check.'+(esc?'\nEscrow optional now, required before execution: '+esc(d.escrow.amount_eth)+' ETH to '+esc(d.escrow.to)+' on Base. Full refund if re-check fails. <button class="pill solid small" id="queuePayBtn" type="button">Pay escrow</button>':""));
-  var btn=document.getElementById("queuePayBtn");
-  if(btn)btn.addEventListener("click",queuePayEscrow);
- }catch(e){queueSay('<span class="bad">'+esc(errText(e))+"</span>\nNothing was queued or paid.");}
-}
-async function queuePayEscrow(){
- try{
-  if(!queueIntent||!queueIntent.escrow)throw new Error("Queue a paid intent first.");
-  var wallet=queueIntent.wallet, esc=queueIntent.escrow;
-  queueSay("Confirm escrow payment in wallet: "+esc(esc.amount_eth)+" ETH to "+esc(esc.to)+" on Base…");
-  var hash=await window.ethereum.request({method:"eth_sendTransaction",params:[{from:wallet,to:esc.to,value:"0x"+BigInt(esc.amount_wei).toString(16)}]});
-  queueSay("Escrow sent: "+esc(hash)+"\nWaiting for Base confirmation. Do not pay again…");
-  var receipt=await waitReceipt(hash);
-  if(receipt&&receipt.status!=="0x1")throw new Error("Escrow transaction reverted: "+hash);
-  var message="Agent Market queue escrow payment\nIntent: "+queueIntent.intent_id+"\nWallet: "+wallet+"\nTx: "+hash.toLowerCase();
-  var signature=await window.ethereum.request({method:"personal_sign",params:[message,wallet]});
-  var d=await api("/api/queue/payment",{method:"POST",body:{intent_id:queueIntent.intent_id,wallet:wallet,tx_hash:hash,signature:signature}});
-  if(!d.ok)throw new Error(errText(d)+" Do not pay again. Tx: "+hash);
-  queueSay('<span class="ok">Escrow verified on Base.</span> Intent '+esc(d.intent_id)+' queued_paid.\nExecution waits for ledger recovery re-check. Full refund if re-check fails.');
- }catch(e){queueSay('<span class="bad">'+esc(errText(e))+"</span>");}
-}
-document.addEventListener("DOMContentLoaded",async function(){
- var path=location.pathname.replace(/\/$/,"")||"/";
- if(["/","/mint","/market","/collection"].indexOf(path)<0)return;
- var s=null; try{s=await api("/api/status");}catch(e){}
- if(!s||s.error!=="ledger_unavailable")return;
- ledgerDown=true;
- var q=null; try{q=await api("/api/queue/status");}catch(e){}
- var counts=q&&q.queued?q.queued:{};
- var main=document.querySelector("main")||document.body;
- var sec=document.createElement("section");
- sec.className="queue-panel"; sec.id="queuePanel";
- sec.innerHTML='<div class="wrap"><div class="console">'
-  +'<p class="eyebrow">Ledger paused · Queue open</p>'
-  +'<h2>Keep minting, listing, buying. Signed queue, honest status.</h2>'
-  +'<p>Ledger quota is exhausted today. Recovery: 00:00 UTC. Queue holds signed intent only. Nothing executes before ledger re-checks holder, free quota, listing state and price, FIFO. No double mint, no double sale. Last verified: 137 minted, 113 free left.</p>'
-  +'<p class="queue-counts">Queued now: free mint '+esc(counts.mint_free||0)+' · paid mint '+esc(counts.mint_paid||0)+' · list '+esc(counts.list||0)+' · buy '+esc(counts.buy||0)+' · cancel '+esc(counts.cancel||0)+'</p>'
-   +'<div class="queue-actions"><button class="pill solid" id="qFree" type="button">Queue free mint</button>'
-  +'<button class="pill" id="qPaid" type="button">Queue paid mint · 0.0005 ETH escrow</button></div>'
-  +'<p>List, cancel and buy forms on Market page queue automatically while ledger is paused. Buy escrow pays exact signed max price to platform wallet, forwarded 97.5% seller / 2.5% platform only after re-check passes, full refund on failure.</p>'
-  +'<div id="queueOut" class="out" hidden></div></div></div>';
- main.insertBefore(sec,main.firstChild);
- document.getElementById("qFree").addEventListener("click",function(){queueAction("mint_free",{});});
- document.getElementById("qPaid").addEventListener("click",function(){queueAction("mint_paid",{});});
-});
-document.addEventListener("submit",function(ev){
- if(!ledgerDown)return;
- var id=ev.target&&ev.target.id;
- if(id!=="listForm"&&id!=="cancelForm"&&id!=="buyForm")return;
- ev.preventDefault(); ev.stopPropagation();
- var fd=new FormData(ev.target);
- if(id==="listForm")queueAction("list",{inscription_number:fd.get("inscription_id"),price_eth:String(fd.get("price_eth")||"").trim()});
- else if(id==="cancelForm")queueAction("cancel",{listing_id:fd.get("listing_id")});
- else{
-  var price=null,seller=null;
-  var sel=window.__selectedListing; if(sel){seller=sel.seller; if(sel.sellerWei&&sel.feeWei)price=ethFromWei(BigInt(sel.sellerWei)+BigInt(sel.feeWei));}
-  if(!price){queueSay('<span class="warn">Pick a listing first, or queue buy from a listing card.</span> Price must be signed exactly. Nothing was paid.');return;}
-  queueAction("buy",{listing_id:fd.get("listing_id"),price_eth:price,seller:seller});
- }
-},true);
