@@ -544,7 +544,7 @@ document.addEventListener("DOMContentLoaded",function(){
   var pe=document.getElementById("plateEpoch");
   if(pe)pe.textContent="Epoch "+roman[i]+" of VII · 21,000 plates";
  }
- document.querySelectorAll(".epoch-pick .ep,.curve-pt").forEach(function(el){
+ document.querySelectorAll(".epoch-channels .ep,.curve-pt").forEach(function(el){
   el.addEventListener("click",function(){setEpoch(Number(el.getAttribute("data-epoch")));});
   el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();setEpoch(Number(el.getAttribute("data-epoch")));}});
  });
