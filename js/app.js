@@ -107,7 +107,7 @@ function apiState(live,label){
 var STATUS=null;
 var AGX20_LAUNCH_AT=Date.UTC(2026,11,24,5,0,0); /* 2026-12-24 05:00 UTC */
 var mintOpen=Date.now()>AGX20_LAUNCH_AT, launchAt=AGX20_LAUNCH_AT, serverOffset=0, launchPollFast=0;
-var freeAvailable=null, mintBusy=false;
+var freeAvailable=null, freeRemaining=null, mintBusy=false;
 function fmtCountdown(ms){
  if(ms<=0)return "00:00:00";
  var t=Math.ceil(ms/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60),sec=t%60;
@@ -130,7 +130,8 @@ function applyMintState(){
   el.setAttribute("aria-disabled",mintOpen&&!mintBusy?"false":"true");
   el.textContent=!mintOpen?"Mint with Wallet · Opens 05:00 UTC"
    :mintBusy?"Minting… keep this page open"
-   :freeAvailable===0?"Mint with Wallet · 0.0005 ETH"
+   :freeAvailable===0&&freeRemaining===0?"Mint with Wallet · 0.0005 ETH"
+   :freeAvailable===0?"Mint with Wallet · Free reserved, retry"
    :freeAvailable!=null?"Mint with Wallet · Free plate"
    :"Mint with Wallet";
  });
@@ -139,7 +140,7 @@ function applyMintState(){
   el.textContent=mintOpen?(k==="mint"?"Mint now":"Open"):"Opens 05:00 UTC";
   var act=el.closest(".act"); if(act)act.classList.toggle("off",!mintOpen&&k==="mint");
  });
- document.querySelectorAll("[data-spec-status]").forEach(function(el){el.textContent=!mintOpen?"Opens 05:00 UTC":freeAvailable===0?"Mint open · Paid 0.0005 ETH":"Mint open";});
+ document.querySelectorAll("[data-spec-status]").forEach(function(el){el.textContent=!mintOpen?"Opens 05:00 UTC":freeAvailable===0&&freeRemaining===0?"Mint open · Paid 0.0005 ETH":freeAvailable===0?"Mint open · Free plates reserved":"Mint open";});
  if(!mintOpen&&remain<=0&&launchPollFast<12){launchPollFast++;loadStatus();}
 }
 setInterval(applyMintState,1000);
@@ -172,7 +173,7 @@ async function loadStatus(){
   if(price!=null)setAll('[data-st="mint-price"]',eth(price));
   /* Footer platform wallets stay static and copyable. Verify against status before paying. */
   mintOpen=s.mint_open===true||agx.mint_open===true;
-  var fr=pickNum(agx,["free_remaining"]); if(fr!=null)setAll('[data-st="free-left"]',num(fr));
+  var fr=pickNum(agx,["free_remaining"]); if(fr!=null){freeRemaining=fr;setAll('[data-st="free-left"]',num(fr));}
   var fa=pickNum(agx,["free_available"]);
   if(fa==null)fa=pickNum(agx,["free_remaining"]);
   if(fa!=null)freeAvailable=fa;
