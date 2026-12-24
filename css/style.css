@@ -1,4 +1,4 @@
-/* Agent Market v5 — o1 intro language, plate-room sections. Near-black, blue, Manrope/Inter, engraved plates, ledger rows, epoch curve. */
+/* Agent Market v6 - Plate Grid logo (option 6), o1 intro language, plate-room sections. Near-black, blue, Manrope/Inter. */
 :root{--bg:#0a0b0d;--band:#101114;--card:#14161a;--card2:#1a1d23;--card3:#22262f;--text:#f2f4f7;--text2:#a7adb8;--text3:#717885;--border:#24262d;--border2:#343842;--accent:#00a4ff;--accent-hover:#33b6ff;--deep:#0080cf;--launch:#73c0fa;--launch2:#a6d6fc;--on:#04121f;--pos:#2fbf82;--disp:"Manrope","Inter",sans-serif;--sans:"Inter",-apple-system,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--g:20px;--sec:76px}
 @media(min-width:900px){:root{--g:32px;--sec:112px}}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
@@ -22,7 +22,7 @@ img{max-width:100%}a{color:inherit}.wrap{width:min(1200px,100% - var(--g)*2);mar
 .pill.solid:hover,.pill.orange:hover{filter:brightness(1.12)}
 .pill.small{padding:11px 22px;font-size:14px}
 .pill.disabled,.pill[disabled]{background:var(--card);border:1px dashed var(--border2);color:var(--text2);cursor:not-allowed;pointer-events:none}
-/* intro — o1 rhythm, real logo mark */
+/* intro - o1 rhythm, real logo mark */
 .mast{position:relative;padding:118px 0 70px;text-align:center}
 @media(min-width:900px){.mast{padding:150px 0 96px}}
 .mast:before{content:"";position:absolute;inset:-66px calc(50% - 50vw) auto;height:760px;pointer-events:none;background:radial-gradient(55% 62% at 50% 38%,rgba(0,164,255,.17),rgba(10,11,13,.4) 55%,transparent)}
@@ -51,7 +51,7 @@ img{max-width:100%}a{color:inherit}.wrap{width:min(1200px,100% - var(--g)*2);mar
 .hero-logo,.mast h1,.hero .kicker,.hero h2,.hero .lede,.hero-cta,.hero-note{animation:.65s cubic-bezier(.19,1,.22,1) backwards rise}
 .hero .kicker{animation-delay:.14s}.hero h2{animation-delay:.22s}.hero .lede{animation-delay:.3s}.hero-cta{animation-delay:.38s}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-/* specimen plate — engraved, screws, barcode */
+/* specimen plate - engraved, screws, barcode */
 .plate{position:relative;width:100%;max-width:920px;margin:64px auto 0;text-align:left;border-radius:28px;overflow:hidden;border:1px solid var(--border2);padding:40px 26px 30px;background:radial-gradient(130% 150% at 88% -10%,#1a3550 0%,#11141a 52%,#0c0e12 100%);box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08)}
 @media(min-width:700px){.plate{padding:48px 52px 38px}}
 .plate:before{content:"";position:absolute;inset:14px;border:1px solid rgba(115,192,250,.28);border-radius:20px;pointer-events:none;z-index:2}
@@ -78,7 +78,7 @@ img{max-width:100%}a{color:inherit}.wrap{width:min(1200px,100% - var(--g)*2);mar
 .stat b:after{content:"";display:block;width:34px;height:3px;background:var(--accent);margin-top:16px;border-radius:2px}
 .stat span{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--text3);display:block;margin-top:13px}
 @media(min-width:900px){.stats{grid-template-columns:repeat(4,1fr)}.stat{border-bottom:0!important;padding:40px 30px 36px 0}.stat+.stat{border-left:1px solid var(--border);padding-left:30px}}
-/* tape — blue band */
+/* tape - blue band */
 .tape{background:linear-gradient(90deg,var(--deep),var(--accent),var(--deep));color:var(--on);overflow:hidden;padding:13px 0;transform:rotate(-.6deg) scale(1.02);margin:34px 0 6px}
 .tape-track{display:flex;width:max-content;animation:tape 36s linear infinite;font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
 .tape-track span{padding:0 28px}@keyframes tape{to{transform:translateX(-50%)}}
@@ -90,7 +90,7 @@ section.block{padding:var(--sec) 0}
 .sec-head h2{font-family:var(--disp);font-weight:550;font-size:clamp(38px,7vw,62px);line-height:1.02;letter-spacing:-.03em}
 .sec-head h2 .it{color:var(--accent)}
 .sec-head>p{max-width:44ch;color:var(--text2);font-size:17.5px;line-height:1.62;border-left:2px solid var(--accent);padding-left:20px}
-/* index rows — giant outline numerals */
+/* index rows - giant outline numerals */
 .erow{display:grid;grid-template-columns:74px 1fr;gap:6px 18px;padding:34px 0;border-top:1px solid var(--border);align-items:start;position:relative}
 .erow:last-child{border-bottom:1px solid var(--border)}
 .erow .no{font-family:var(--disp);font-weight:800;font-size:52px;line-height:.9;color:transparent;-webkit-text-stroke:1.5px var(--accent)}
@@ -160,7 +160,7 @@ a.card:hover{transform:translateY(-5px);border-color:rgba(0,164,255,.55);box-sha
 .act span{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--launch);text-align:right}
 .act.fill{background:linear-gradient(180deg,var(--launch),var(--accent));color:var(--on)}.act.fill span{color:rgba(4,18,31,.75)}
 .act.off{opacity:.5;pointer-events:none}
-/* inner hero — left ledger style, distinct from home intro */
+/* inner hero - left ledger style, distinct from home intro */
 .page-hero{padding:132px 0 58px;border-bottom:1px solid var(--border2);position:relative}
 @media(min-width:900px){.page-hero{padding:168px 0 76px}}
 .page-hero .kicker{margin-bottom:26px}
@@ -169,7 +169,7 @@ a.card:hover{transform:translateY(-5px);border-color:rgba(0,164,255,.55);box-sha
 .page-hero .lede{margin:26px 0 0;max-width:560px}
 .page-hero .hero-cta{margin-top:34px;justify-content:flex-start}
 @media(min-width:700px){.page-hero .hero-cta{justify-content:flex-start}}
-/* console — terminal desk */
+/* console - terminal desk */
 .console{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border2);border-radius:26px;padding:30px 24px;position:relative;box-shadow:0 30px 70px rgba(0,0,0,.4)}
 @media(min-width:820px){.console{padding:46px}}
 .console:before{content:"";position:absolute;top:0;left:28px;right:28px;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--accent),transparent)}
@@ -204,7 +204,7 @@ a.card:hover{transform:translateY(-5px);border-color:rgba(0,164,255,.55);box-sha
 .searchbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
 .searchbar input{flex:1;min-width:min(240px,100%);background:var(--card);border:1px solid var(--border2);border-radius:16px;padding:17px 22px;font:inherit;font-size:16px;outline:none;color:var(--text)}
 .searchbar input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(0,164,255,.18)}
-/* prose — numbered editorial */
+/* prose - numbered editorial */
 .prose{max-width:800px;padding:64px 0 96px;counter-reset:sec}
 .prose h2{font-family:var(--disp);font-weight:650;font-size:clamp(29px,5vw,42px);line-height:1.1;letter-spacing:-.025em;margin:60px 0 18px;counter-increment:sec}
 .prose h2:before{content:counter(sec,decimal-leading-zero);display:block;font-family:var(--mono);font-size:12px;letter-spacing:.24em;color:var(--accent);margin-bottom:14px}
@@ -225,7 +225,7 @@ a.card:hover{transform:translateY(-5px);border-color:rgba(0,164,255,.55);box-sha
 .epoch .bar{grid-column:2;width:100%;height:9px;background:var(--card2);border-radius:999px;overflow:hidden}
 .epoch .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--deep),var(--launch));border-radius:999px;width:0}
 @media(min-width:820px){.epoch{grid-template-columns:80px 1fr 220px}.epoch .bar{grid-column:auto}}
-/* footer — giant wordmark */
+/* footer - giant wordmark */
 footer{border-top:1px solid var(--border);padding:70px 0 128px;overflow:hidden}
 @media(min-width:900px){footer{padding-bottom:44px}}
 .foot-grid{display:grid;gap:44px;padding-bottom:52px}
@@ -244,7 +244,7 @@ footer p.blurb{color:var(--text3);margin-top:16px;max-width:36ch;font-size:14.5p
 .foot-col a.fc span{font-family:var(--mono);font-size:10.5px;color:var(--text3);overflow-wrap:anywhere}
 .foot-giant{font-family:var(--disp);font-weight:800;letter-spacing:-.04em;line-height:.85;font-size:clamp(58px,13.5vw,168px);color:transparent;-webkit-text-stroke:1px rgba(115,192,250,.35);white-space:nowrap;margin:8px 0 34px;user-select:none}
 .foot-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:28px;font-size:14px;color:var(--text3)}
-/* tabbar — labeled, active pill */
+/* tabbar - labeled, active pill */
 .tabbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:70;background:rgba(16,18,22,.94);backdrop-filter:blur(16px);border:1px solid var(--border2);border-radius:22px;display:grid;grid-template-columns:repeat(5,1fr);padding:8px;box-shadow:0 22px 55px rgba(0,0,0,.6)}
 .tabbar a{text-decoration:none;text-align:center;font-weight:600;font-size:12.5px;color:var(--text3);padding:9px 2px;border-radius:15px}
 .tabbar a i{display:block;width:18px;height:3px;border-radius:2px;background:var(--border2);margin:0 auto 7px}
