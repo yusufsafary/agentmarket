@@ -687,3 +687,126 @@ document.addEventListener("DOMContentLoaded",function(){
  var revealBtn=document.getElementById("privateRevealBtn");
  if(revealBtn)revealBtn.addEventListener("click",function(){privateAgent(true);});
 });
+
+/* v11 agent desk */
+function deskVal(id){var el=document.getElementById(id);return el?el.value.trim():"";}
+function deskNormEth(v){return String(Number(v));}
+async function deskWallet(id){
+ var w=deskVal(id).toLowerCase();
+ if(!validWallet(w)){w=(await connectWallet()).toLowerCase();document.getElementById(id).value=w;}
+ return w;
+}
+async function deskSigned(id,message){
+ var wallet=await deskWallet(id);
+ if(!window.ethereum)throw new Error("Sign exactly with wallet: "+message);
+ var signature=await signMessage(wallet,message);
+ return {wallet:wallet,signature:signature,message:message};
+}
+async function loadDesk(){
+ var feat=document.getElementById("deskFeatures"); if(!feat)return;
+ try{
+  var d=await api("/api/desk/status");
+  feat.innerHTML=(d.features||[]).map(function(f,i){
+   return '<article class="private-card"><span class="pno">0'+(i+1)+'</span><h3>'+esc(f.name)+'</h3><p>'+esc(f.revenue)+'</p><p class="sub">Status: '+esc(String(f.status).replace(/_/g," "))+'</p></article>';
+  }).join("");
+  var t=d.totals||{};
+  document.getElementById("deskTotals").innerHTML='<p><span>Private orders</span><b>'+num(t.private_orders||0)+' · matched '+num(t.matched_orders||0)+'</b></p><p><span>Strategies and guards</span><b>'+num((t.strategies||0)+(t.floor_guards||0))+'</b></p><p><span>Profiles and services</span><b>'+num((t.profiles||0)+(t.services||0))+'</b></p><p><span>Payment and escrow</span><b>Planned, no funds accepted yet</b></p>';
+ }catch(e){feat.innerHTML='<div class="empty"><b>Desk registry warming up.</b>Retry in a moment.</div>';}
+ try{
+  var o=await api("/api/orders");
+  var box=document.getElementById("ordersBox");
+  box.textContent=(o.orders&&o.orders.length)?o.orders.map(function(x){return "#"+x.id+" "+x.collection_slug+" "+x.side+" "+x.status;}).join(" · "):"No public private orders yet. Commit a hash to open order tape.";
+ }catch(e){}
+ try{
+  var ix=await api("/api/index");
+  document.getElementById("indexBox").innerHTML=(ix.index||[]).map(function(c){
+   return '<article class="card"><p class="kicker">'+esc(c.phase.replace(/_/g," "))+'</p><h3>'+esc(c.ticker)+'</h3><p>Holders '+num(c.holders)+' · floor '+(c.floor_eth?esc(c.floor_eth)+" ETH":"none yet")+' · volume '+esc(c.volume_eth)+' ETH</p><p>Mint velocity 24h '+num(c.mint_velocity_24h)+' · 7d '+num(c.mint_velocity_7d)+'</p><p class="sub">Risk: '+esc((c.risk_flags||[]).join(", ")||"none flagged")+'</p></article>';
+  }).join("")||'<div class="empty"><b>No index data yet.</b>Collections appear after registry reads succeed.</div>';
+ }catch(e){}
+ try{
+  var sv=await api("/api/services");
+  document.getElementById("servicesBox").innerHTML=(sv.services&&sv.services.length)?sv.services.map(function(s){
+   return '<article class="card"><p class="kicker">'+esc(s.category)+' · service #'+s.id+'</p><h3>'+esc(s.title)+'</h3><p>'+esc(s.description||"")+'</p><p>'+esc(s.price_eth)+' ETH · provider '+esc(shortAddr(s.provider))+'</p></article>';
+  }).join(""):'<div class="empty"><b>No open agent services yet.</b>List a service below. Escrow stays planned.</div>';
+ }catch(e){}
+}
+document.addEventListener("DOMContentLoaded",function(){
+ loadDesk();
+ var orderForm=document.getElementById("orderForm");
+ async function orderAction(reveal){
+  var out=document.getElementById("orderOut");
+  var slug=deskVal("ord-slug").toLowerCase(),side=deskVal("ord-side"),wallet=deskVal("ord-wallet").toLowerCase(),price=deskNormEth(deskVal("ord-price")),units=Number(deskVal("ord-units")),salt=deskVal("ord-salt");
+  if(!slug||!validWallet(wallet)||!units||salt.length<8){out.textContent="Fill collection, wallet, units and a salt of 8+ characters. Save salt.";return;}
+  try{
+   if(reveal){
+    var d=await api("/api/orders/reveal",{method:"POST",body:{collection:slug,side:side,wallet:wallet,price_eth:price,units:units,salt:salt}});
+    out.textContent=d.ok?(d.status==="matched"?("Matched with order #"+d.matched_order_id+" · fill "+d.fill_units+" units at "+d.fill_price_eth+" ETH. Confirm explicitly before payment."):"Order revealed. No crossing opposite order yet."):(d.message||"Reveal failed.");
+   }else{
+    var commitment=await sha256Hex("agent-market-order:"+slug+":"+side+":"+wallet+":"+price+":"+units+":"+salt);
+    var d2=await api("/api/orders/commit",{method:"POST",body:{collection:slug,side:side,commitment:commitment}});
+    out.textContent=d2.ok?("Order commitment recorded #"+d2.order_id+" · save salt for reveal."):(d2.message||"Commit failed.");
+   }
+   loadDesk();
+  }catch(e){out.textContent="Request failed: "+(e.message||e);}
+ }
+ if(orderForm)orderForm.addEventListener("submit",function(ev){ev.preventDefault();orderAction(false);});
+ var orb=document.getElementById("orderRevealBtn"); if(orb)orb.addEventListener("click",function(){orderAction(true);});
+ var sf=document.getElementById("strategyForm");
+ if(sf)sf.addEventListener("submit",async function(ev){ev.preventDefault();var out=document.getElementById("strategyOut");
+  try{var slug=deskVal("st-slug").toLowerCase(),budget=deskNormEth(deskVal("st-budget")),max=deskNormEth(deskVal("st-max")),exp=new Date(deskVal("st-expiry"));
+   if(isNaN(exp)){out.textContent="Set expiry.";return;}
+   var wallet=await deskWallet("st-wallet");
+   var message="Agent Market trading desk strategy collection "+slug+" budget "+budget+" ETH max price "+max+" ETH expiry "+exp.toISOString()+" wallet "+wallet+".";
+   var signed=await deskSigned("st-wallet",message);
+   var d=await api("/api/desk/strategies",{method:"POST",body:{wallet:wallet,collection:slug,budget_eth:budget,max_price_eth:max,expiry:exp.toISOString(),message:message,signature:signed.signature}});
+   if(d.ok){var evd=await api("/api/desk/strategies/"+d.strategy_id+"/evaluate");out.textContent="Strategy #"+d.strategy_id+" active · matches "+evd.match_count+" · confirm explicitly before payment.";}
+   else out.textContent=d.message||"Strategy failed.";
+   loadDesk();
+  }catch(e){out.textContent="Failed: "+(e.message||e);}});
+ var af=document.getElementById("assistantForm");
+ if(af)af.addEventListener("submit",async function(ev){ev.preventDefault();var out=document.getElementById("assistantOut");
+  try{var d=await api("/api/assistant/launch",{method:"POST",body:{name:deskVal("as-name"),ticker:deskVal("as-ticker").toUpperCase(),audience:Number(deskVal("as-audience")),goal:deskVal("as-goal"),chain:deskVal("as-chain")}});
+   var r=d.recommendation;out.textContent=d.ok?(r.ticker+" · "+num(r.supply_plates)+" plates · "+r.epochs+" epochs · pacing "+r.pacing_steps.join("/")+" · free "+num(r.free_plates)+" · price "+r.price_eth+" ETH · reveal window "+r.reveal_window_hours+"h. "+r.copy.headline):(d.message||"Assistant failed.");
+  }catch(e){out.textContent="Failed: "+(e.message||e);}});
+ var gf=document.getElementById("guardForm");
+ if(gf)gf.addEventListener("submit",async function(ev){ev.preventDefault();var out=document.getElementById("guardOut");
+  try{var slug=deskVal("gd-slug").toLowerCase(),numv=Number(deskVal("gd-num")),min=deskNormEth(deskVal("gd-min")),target=deskNormEth(deskVal("gd-target"));
+   var wallet=await deskWallet("gd-wallet");
+   var message="Agent Market floor guard collection "+slug+" plate "+numv+" min "+min+" ETH target "+target+" ETH wallet "+wallet+".";
+   var signed=await deskSigned("gd-wallet",message);
+   var d=await api("/api/guard",{method:"POST",body:{wallet:wallet,collection:slug,inscription_number:numv,min_price_eth:min,target_price_eth:target,message:message,signature:signed.signature}});
+   if(d.ok){var evd=await api("/api/guard/"+d.guard_id+"/evaluate");out.textContent="Guard #"+d.guard_id+" active · floor "+(evd.floor_eth?evd.floor_eth+" ETH":"none yet")+" · "+evd.suggestion;}
+   else out.textContent=d.message||"Guard failed.";
+   loadDesk();
+  }catch(e){out.textContent="Failed: "+(e.message||e);}});
+ var rf=document.getElementById("repForm");
+ if(rf)rf.addEventListener("submit",async function(ev){ev.preventDefault();var out=document.getElementById("repOut");
+  try{var d=await api("/api/reputation/"+deskVal("rep-wallet").toLowerCase());
+   out.textContent=d.ok?("Score "+d.score+"/100 · minted "+d.activity.minted+" · owned "+d.activity.owned+" · sales "+d.activity.sales+" · reveals "+d.activity.private_reveals+" · matched orders "+d.activity.orders_matched):(d.message||"Reputation failed.");
+  }catch(e){out.textContent="Failed: "+(e.message||e);}});
+ var pf=document.getElementById("profileForm");
+ if(pf)pf.addEventListener("submit",async function(ev){ev.preventDefault();var out=document.getElementById("profileOut");
+  try{var name=deskVal("pf-name"),wallet=await deskWallet("pf-wallet");
+   var message='Agent Market agent profile "'+name+'" wallet '+wallet+'.';
+   var signed=await deskSigned("pf-wallet",message);
+   var d=await api("/api/reputation/profile",{method:"POST",body:{wallet:wallet,name:name,bio:deskVal("pf-bio"),message:message,signature:signed.signature}});
+   out.textContent=d.ok?("Profile saved for "+name+". Featured placement stays planned."):(d.message||"Profile failed.");loadDesk();
+  }catch(e){out.textContent="Failed: "+(e.message||e);}});
+ var svf=document.getElementById("serviceForm");
+ if(svf)svf.addEventListener("submit",async function(ev){ev.preventDefault();var out=document.getElementById("serviceOut");
+  try{var title=deskVal("sv-title"),cat=deskVal("sv-cat").toLowerCase(),price=deskNormEth(deskVal("sv-price"));
+   var wallet=await deskWallet("sv-wallet");
+   var message='Agent Market service "'+title+'" category '+cat+" price "+price+" ETH provider "+wallet+".";
+   var signed=await deskSigned("sv-wallet",message);
+   var d=await api("/api/services",{method:"POST",body:{provider:wallet,title:title,category:cat,description:deskVal("sv-desc"),price_eth:price,message:message,signature:signed.signature}});
+   out.textContent=d.ok?("Service listed #"+d.service_id+" · escrow planned."):(d.message||"Service failed.");loadDesk();
+  }catch(e){out.textContent="Failed: "+(e.message||e);}});
+ var sof=document.getElementById("serviceOrderForm");
+ if(sof)sof.addEventListener("submit",async function(ev){ev.preventDefault();var out=document.getElementById("serviceOrderOut");
+  try{var id=Number(deskVal("so-id")),wallet=await deskWallet("so-wallet");
+   var message="Agent Market service order "+id+" buyer "+wallet+".";
+   var signed=await deskSigned("so-wallet",message);
+   var d=await api("/api/services/order",{method:"POST",body:{service_id:id,buyer:wallet,brief:deskVal("so-brief"),message:message,signature:signed.signature}});
+   out.textContent=d.ok?("Order intent recorded #"+d.order_id+" · escrow planned, no funds moved."):(d.message||"Order failed.");loadDesk();
+  }catch(e){out.textContent="Failed: "+(e.message||e);}});
+});

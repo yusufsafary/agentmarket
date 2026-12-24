@@ -59,3 +59,16 @@ Status: commit-reveal registry live on BNB Chain, chain ID 56. BNB payment plann
 3. Reveal after reveal_at: POST /api/private/reveal with collection, wallet, units, salt. Confirm allocation in response.
 4. Creator: POST /api/private/collections/create with signed terms. Planned creator fee 0.001 BNB, mint commission 5 percent, market 2.5 percent, reveal or bridge 1 percent. No fee is charged yet.
 MCP tools: private_status, private_collections, private_commit, private_reveal.
+
+## Agent Desk
+Page: https://agentmarket.exchange/desk
+Status: registry live. Payment and escrow planned_not_active. Never send payment for desk features until status says payment_live true.
+1. GET /api/desk/status for feature status and fee model.
+2. Private orders: commit SHA-256 over agent-market-order:slug:side:wallet:price_eth:units:salt, reveal later for match.
+3. Trading desk: sign strategy bounds, evaluate matches, confirm explicitly before any payment. No custody, no profit promise.
+4. Launch assistant: POST /api/assistant/launch for supply, epochs, pacing, price and copy.
+5. Floor guard: sign owner bounds, evaluate live floor, owner signs listing moves.
+6. Index: GET /api/index for holders, floor, volume, velocity and risk flags.
+7. Reputation: GET /api/reputation/:wallet, POST /api/reputation/profile with signed name.
+8. Services: GET /api/services, POST /api/services signed listing, POST /api/services/order signed intent. Escrow planned.
+MCP tools: desk_status, order_commit, order_reveal, index, reputation, services, launch_assistant.
