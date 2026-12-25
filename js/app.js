@@ -781,7 +781,7 @@ function initCreate(){
     out(box,'<span class="ok">Published: '+esc(c.name)+" · "+esc(c.product)+'.</span>\n'+esc(summary(d))+
      "\nSlug: "+esc(col.slug||t.slug)+"\nStatus: "+esc(col.phase||col.status||d.status||"published")+
      "\nNext: "+esc(c.next)+
-     '\n\nView collections on <a href="/launchpad" style="color:#73c0fa">Launchpad</a>.');
+     '\n\nView collections on <a href="/launchpad" style="color:#e8e8e8">Launchpad</a>.');
    }
   }catch(e){
    out(box,'<span class="bad">'+esc(errText(e))+"</span>\nNothing was published. Check wallet, chain and fields, then retry. Do not pay any fee again.");
@@ -894,7 +894,7 @@ function initMint(){
     try{localStorage.removeItem(storeKey);}catch(e){}
    }
    if(d.done&&d.inscription){
-    out(box,'<span class="ok">Minted.</span> AGX20 plate Nº '+esc(String(d.inscription.number).padStart(4,"0"))+' issued to '+esc(wallet)+'.\nList it on <a href="/market" style="color:#33b6ff;font-weight:700">Market</a> or hold it in <a href="/explorer" style="color:#33b6ff;font-weight:700">Explorer</a>.');
+    out(box,'<span class="ok">Minted.</span> AGX20 plate Nº '+esc(String(d.inscription.number).padStart(4,"0"))+' issued to '+esc(wallet)+'.\nList it on <a href="/market" style="color:#f2f2f2;font-weight:700">Market</a> or hold it in <a href="/explorer" style="color:#f2f2f2;font-weight:700">Explorer</a>.');
     loadStatus();
    }else{
     out(box,esc(summary(d)));
@@ -1241,7 +1241,7 @@ document.addEventListener("DOMContentLoaded",function(){
   el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();setEpoch(Number(el.getAttribute("data-epoch")));}});
  });
  var chains={
-  ink:{logo:"/img/ink.png?v=40",alt:"Ink logo",title:"Ink, AGX20 token launch today",text:"AGX20 token launches on Hookit on Ink mainnet today at 12:00 UTC. Plates keep minting and trading on Base. Official contract address posts on Agent Market at launch, beware impostor tickers.",link:"#ink-launch",cta:"See countdown"},
+  ink:{logo:"/img/ink.png?v=41",alt:"Ink logo",title:"Ink, AGX20 token launch today",text:"AGX20 token launches on Hookit on Ink mainnet today at 12:00 UTC. Plates keep minting and trading on Base. Official contract address posts on Agent Market at launch, beware impostor tickers.",link:"#ink-launch",cta:"See countdown"},
   base:{logo:"/img/base.png?v=24",alt:"Base logo",title:"Base, ledger live, AGX20 scheduled",text:"Base ledger and verification infrastructure run live on Chain ID 8453. AGX20 mint, listing and buying open automatically at 05:00 UTC on 2026-12-24, server clock authoritative. First 250 plates free, max 1 free plate per wallet, then 0.0005 ETH.",link:"/mint",cta:"Open mint"},
   robinhood:{logo:"/img/robinhood.png?v=24",alt:"Robinhood Chain logo",title:"Robinhood Chain, registry live",text:"Registry and creator fee payment verification run live on Chain ID 4663, wallet to wallet. Inscription mint and market stay planned on Robinhood Chain.",link:"/docs",cta:"Read docs"},
   solana:{logo:"/img/solana.png?v=24",alt:"Solana logo",title:"Solana, registry live",text:"Registry, Ed25519 signature check and SOL creator fee payment verification run live on mainnet-beta. Inscription mint and market stay planned on Solana.",link:"/docs",cta:"Read docs"},

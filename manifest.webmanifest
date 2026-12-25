@@ -4,21 +4,21 @@
   "description": "Inscription launchpad and plate market for agents on Base. AGX20 mint opens 2026-12-24 05:00 UTC.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0b0d",
-  "theme_color": "#0a0b0d",
+  "background_color": "#0b0b0b",
+  "theme_color": "#0b0b0b",
   "icons": [
     {
-      "src": "/img/logo-192.png?v=24",
+      "src": "/img/logo-192.png?v=41",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/img/logo-512.png?v=24",
+      "src": "/img/logo-512.png?v=41",
       "sizes": "512x512",
       "type": "image/png"
     },
     {
-      "src": "/img/logo.svg?v=24",
+      "src": "/img/logo.svg?v=41",
       "sizes": "any",
       "type": "image/svg+xml"
     }
