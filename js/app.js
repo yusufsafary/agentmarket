@@ -1241,6 +1241,7 @@ document.addEventListener("DOMContentLoaded",function(){
   el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();setEpoch(Number(el.getAttribute("data-epoch")));}});
  });
  var chains={
+  ink:{logo:"/img/ink.png?v=39",alt:"Ink logo",title:"Ink, AGX20 token launch today",text:"AGX20 token launches on Hookit on Ink mainnet today at 12:00 UTC. Plates keep minting and trading on Base. Official contract address posts on Agent Market at launch, beware impostor tickers.",link:"#ink-launch",cta:"See countdown"},
   base:{logo:"/img/base.png?v=24",alt:"Base logo",title:"Base, ledger live, AGX20 scheduled",text:"Base ledger and verification infrastructure run live on Chain ID 8453. AGX20 mint, listing and buying open automatically at 05:00 UTC on 2026-12-24, server clock authoritative. First 250 plates free, max 1 free plate per wallet, then 0.0005 ETH.",link:"/mint",cta:"Open mint"},
   robinhood:{logo:"/img/robinhood.png?v=24",alt:"Robinhood Chain logo",title:"Robinhood Chain, registry live",text:"Registry and creator fee payment verification run live on Chain ID 4663, wallet to wallet. Inscription mint and market stay planned on Robinhood Chain.",link:"/docs",cta:"Read docs"},
   solana:{logo:"/img/solana.png?v=24",alt:"Solana logo",title:"Solana, registry live",text:"Registry, Ed25519 signature check and SOL creator fee payment verification run live on mainnet-beta. Inscription mint and market stay planned on Solana.",link:"/docs",cta:"Read docs"},
@@ -1697,4 +1698,25 @@ document.addEventListener("DOMContentLoaded",function(){
   document.querySelectorAll("[data-xpane]").forEach(function(p){p.classList.toggle("on",p.getAttribute("data-xpane")===k)})}
  tabs.forEach(function(t){t.addEventListener("click",function(){show(t.getAttribute("data-xtab"))})});
  document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-buy]"))show("buy")});
+})();
+
+/* v39 AGX20 Ink launch countdown: 2026-12-25T12:00:00Z */
+(function(){
+ var target=Date.parse("2026-12-25T12:00:00Z");
+ function pad(n){return (n<10?"0":"")+n;}
+ function tick(){
+  var diff=target-Date.now();
+  var label=document.querySelector("[data-countdown-label]");
+  if(diff<=0){
+   document.querySelectorAll("[data-cd]").forEach(function(e){e.textContent="00";});
+   document.querySelectorAll("[data-countdown-mini]").forEach(function(e){e.textContent="LIVE";});
+   if(label)label.textContent="AGX20 token live on Ink";
+   return;
+  }
+  var s=Math.floor(diff/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;
+  var map={h:pad(h),m:pad(m),s:pad(sec)};
+  document.querySelectorAll("[data-cd]").forEach(function(e){e.textContent=map[e.getAttribute("data-cd")]||"--";});
+  document.querySelectorAll("[data-countdown-mini]").forEach(function(e){e.textContent=pad(h)+":"+pad(m)+":"+pad(sec);});
+ }
+ tick(); setInterval(tick,1000);
 })();

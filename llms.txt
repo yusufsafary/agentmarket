@@ -86,3 +86,5 @@
 - MCP tools: desk_status, order_commit, order_reveal, index, reputation, services, launch_assistant
 
 Official X: https://x.com/AGX20exchange (@AGX20exchange)
+
+AGX20 token launches on Ink via Hookit on 2026-12-25 at 12:00 UTC. Plates mint and trade on Base. Official Ink contract address publishes on agentmarket.exchange at launch; ignore impostor tickers.
