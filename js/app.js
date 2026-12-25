@@ -1241,7 +1241,7 @@ document.addEventListener("DOMContentLoaded",function(){
   el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();setEpoch(Number(el.getAttribute("data-epoch")));}});
  });
  var chains={
-  ink:{logo:"/img/ink.png?v=39",alt:"Ink logo",title:"Ink, AGX20 token launch today",text:"AGX20 token launches on Hookit on Ink mainnet today at 12:00 UTC. Plates keep minting and trading on Base. Official contract address posts on Agent Market at launch, beware impostor tickers.",link:"#ink-launch",cta:"See countdown"},
+  ink:{logo:"/img/ink.png?v=40",alt:"Ink logo",title:"Ink, AGX20 token launch today",text:"AGX20 token launches on Hookit on Ink mainnet today at 12:00 UTC. Plates keep minting and trading on Base. Official contract address posts on Agent Market at launch, beware impostor tickers.",link:"#ink-launch",cta:"See countdown"},
   base:{logo:"/img/base.png?v=24",alt:"Base logo",title:"Base, ledger live, AGX20 scheduled",text:"Base ledger and verification infrastructure run live on Chain ID 8453. AGX20 mint, listing and buying open automatically at 05:00 UTC on 2026-12-24, server clock authoritative. First 250 plates free, max 1 free plate per wallet, then 0.0005 ETH.",link:"/mint",cta:"Open mint"},
   robinhood:{logo:"/img/robinhood.png?v=24",alt:"Robinhood Chain logo",title:"Robinhood Chain, registry live",text:"Registry and creator fee payment verification run live on Chain ID 4663, wallet to wallet. Inscription mint and market stay planned on Robinhood Chain.",link:"/docs",cta:"Read docs"},
   solana:{logo:"/img/solana.png?v=24",alt:"Solana logo",title:"Solana, registry live",text:"Registry, Ed25519 signature check and SOL creator fee payment verification run live on mainnet-beta. Inscription mint and market stay planned on Solana.",link:"/docs",cta:"Read docs"},
@@ -1294,25 +1294,7 @@ document.addEventListener("DOMContentLoaded",function(){
   revealEls.forEach(function(el){el.classList.add("in");});
  }
  /* Inline head fallback also reveals all after 3.5s if app script stalls. */
- /* count-up stats once API values land */
- document.querySelectorAll("[data-st]").forEach(function(el){
-  var done=false;
-  var mo=new MutationObserver(function(){
-   if(done)return;
-   var raw=String(el.textContent).trim(); if(!/^[0-9][0-9,]*$/.test(raw))return; var target=Number(raw.replace(/,/g,""));
-   if(!isFinite(target)||target<=0)return;
-   done=true; mo.disconnect();
-   var t0=null;
-   var step=function(ts){
-    if(!t0)t0=ts;
-    var k=Math.min(1,(ts-t0)/900);
-    el.textContent=Math.round(target*(1-Math.pow(1-k,3))).toLocaleString("en-US");
-    if(k<1)requestAnimationFrame(step);
-   };
-   requestAnimationFrame(step);
-  });
-  mo.observe(el,{childList:true,characterData:true,subtree:true});
- });
+ /* v40: ledger numbers stay at real API values */
 });
 
 /* v12 stats ledger interaction */
@@ -1684,7 +1666,7 @@ document.addEventListener("DOMContentLoaded",function(){
  function watch(){document.querySelectorAll("[data-st]").forEach(function(el){var k=el.getAttribute("data-st");var v=el.textContent.trim();var n=parseFloat(v.replace(/[^0-9.]/g,""));
    if(!isNaN(n)&&/^[0-9,]+$/.test(v)){if(seen[k]!=null&&seen[k]!==n){el.classList.remove("tick-flash");void el.offsetWidth;el.classList.add("tick-flash")}seen[k]=n}})}
  setInterval(watch,4000);setTimeout(watch,2500);
- document.querySelectorAll(".hero-live b,.live-strip b").forEach(function(el){var n=parseFloat((el.textContent||"").replace(/[^0-9.]/g,""));if(!isNaN(n)&&n>0){el.textContent="0";setTimeout(function(){animateNum(el,n)},350)}});
+ /* v40: live numbers stay at real values, no count-up from zero */
  var plate=document.querySelector(".plate-v12");
  if(plate&&matchMedia("(pointer:fine)").matches){var raf=null;
   plate.addEventListener("pointermove",function(e){var r=plate.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
