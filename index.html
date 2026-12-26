@@ -1,31 +1,36 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Agent Market | Discover Ink</title><meta name="description" content="Discover Ink launches before noise. Live Hookit feed, Agent Score, Rug Shield, Early Radar and watchlist.">
-<meta property="og:title" content="Agent Market | Discover Ink"><meta property="og:description" content="Discover Ink launches before noise. Live Hookit feed, Agent Score, Rug Shield, Early Radar and watchlist."><meta property="og:image" content="https://agentmarket.exchange/img/logo.png">
+<title>Agent Market | Ink Intelligence Terminal</title><meta name="description" content="Paste any Ink contract. Agent Market tells you if it is real, risky, or a clone. Agent Verdict, Clone Shield and Exit Reality.">
+<meta property="og:title" content="Agent Market | Discover Ink"><meta property="og:description" content="Paste any Ink contract. Agent Market tells you if it is real, risky, or a clone. Agent Verdict, Clone Shield and Exit Reality."><meta property="og:image" content="https://agentmarket.exchange/img/logo.png">
 <meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=1"></head><body><header class="nav"><a class="brand" href="/"><svg width="42" height="42" viewBox="0 0 100 100" aria-label="Agent Market logo"><path d="M14 88 V18 H30 L50 48 L70 18 H86 V88 H68 V42 L50 68 L32 42 V88 Z" fill="#fff"/><path d="M50 8 L59 17 L50 26 L41 17 Z" fill="#7132f5"/></svg><span><b>Agent Market</b><small>DISCOVER INK</small></span></a>
-<nav class="links"><a href="/" class="on">Discover</a><a href="/?tab=new" class="">Radar</a><a href="/?tab=watchlist" class="">Watchlist</a><a href="/docs" class="">Docs</a><a href="/about" class="">About</a></nav><div class="actions"><span class="soon">NEW TOKEN · SOON</span><button class="connect" id="connect">Connect wallet</button></div></header>
+<link rel="stylesheet" href="/css/style.css?v=3"></head><body><header class="nav"><a class="brand" href="/"><img src="/img/logo.png" width="42" height="42" alt="Agent Market logo" style="border-radius:12px;flex:none"><span><b>Agent Market</b><small>INK INTELLIGENCE</small></span></a>
+<nav class="links"><a href="/" class="on">Discover</a><a href="/?tab=new" class="">Radar</a><a href="/?tab=watchlist" class="">Watchlist</a><a href="/docs" class="">Docs</a><a href="/about" class="">About</a></nav><div class="actions"><span class="soon">$AGENT · HOOKIT SOON</span><button class="connect" id="connect">Connect wallet</button></div></header>
 <main>
 <section class="hero reveal">
 <div>
-<div class="eyebrow">INK LAUNCH TERMINAL</div>
-<h1>Discover Ink<br>before <em>noise.</em></h1>
-<p class="sub">Every fresh launch on one screen. Search, read Agent Score, check Rug Shield, then buy on a launchpad you trust. Login is your Ink wallet, read-only, no password.</p>
-<div class="search"><input id="search" type="search" placeholder="Search ticker, name or contract" aria-label="Search tokens"><button type="button">Search</button></div>
+<div class="eyebrow">INK INTELLIGENCE TERMINAL · DEMO</div>
+<h1>Real, risky,<br>or <em>a clone?</em></h1>
+<p class="sub">Paste any Ink contract. Agent Verdict, Clone Shield and Exit Reality answer in one card, before any trade.</p>
+<div class="launch-banner"><span class="live-dot"></span><b>Full features launch today at 15:00 UTC</b><span id="launch-countdown">countdown loading</span><span class="badge">$AGENT · HOOKIT SOON</span></div>
+<div class="search"><input id="search" type="search" placeholder="Paste contract address, ticker or name" aria-label="Search tokens"><button type="button" id="verdict-btn">Get verdict</button></div>
 <div class="stats">
 <div class="stat"><b id="stat-tokens">…</b><span>TOKENS TRACKED</span></div>
 <div class="stat"><b id="stat-volume">…</b><span>VOLUME 24H</span></div>
 <div class="stat"><b id="stat-new">…</b><span>NEW IN 24H</span></div>
 </div>
 </div>
-<aside class="radar">
-<div class="live"><span class="live-dot"></span>EARLY RADAR</div>
-<h2>Fresh launches, scored live.</h2>
-<p>Tokens under two hours old, ranked by Agent Score from volume, liquidity, trades and momentum.</p>
-<div class="radar-list" id="radar-list"><div class="radar-item"><b>Scanning</b><span>loading live feed</span></div></div>
-</aside>
+<aside class="radar"><div class="live"><span class="live-dot"></span>AGENT VERDICT · DEMO</div>
+<h2>One card. One answer.</h2><p>Score, status and three plain reasons from a real Ink snapshot, refreshed every 3 hours.</p>
+<div id="verdict-panel"><div class="radar-item"><b>Demo loading</b><span>real snapshot connecting</span></div></div>
+<div class="radar-list" id="radar-list"></div></aside>
 </section>
 
+<section class="demo-grid" aria-label="Demo features">
+<div class="demo-card"><span class="demo-tag">DEMO · REAL SNAPSHOT</span><h3>Agent Verdict</h3><div id="demo-verdict">Loading real token…</div></div>
+<div class="demo-card"><span class="demo-tag">DEMO · REAL SNAPSHOT</span><h3>Clone Shield</h3><div id="demo-clone">Scanning duplicate tickers…</div></div>
+<div class="demo-card"><span class="demo-tag">DEMO · REAL SNAPSHOT</span><h3>Exit Reality</h3><div id="demo-exit">Reading pool liquidity…</div></div>
+</section>
+<p class="updated" id="snapshot-label">Demo snapshot loading…</p>
 <div class="toolbar">
 <div class="tabs" role="tablist">
 <button class="on" data-tab="trending">Trending</button>
@@ -50,27 +55,27 @@
 </select>
 </div>
 </div>
-<p class="updated"><span id="count"></span> · <span id="updated">loading live feed…</span> · refresh every 30s</p>
+<p class="updated"><span id="count"></span> · <span id="updated">loading demo snapshot…</span> · snapshot refresh every 3 hours</p>
 <div class="table-wrap" style="margin-top:12px"><table>
-<thead><tr><th>TOKEN</th><th>PRICE</th><th>24H</th><th>VOLUME 24H</th><th>MARKET CAP</th><th>LIQUIDITY</th><th>AGENT SCORE</th><th>WATCH</th><th></th></tr></thead>
-<tbody id="rows"><tr><td colspan="9"><div class="empty"><b>Loading live Ink launches</b>Hookit feed connecting now.</div></td></tr></tbody>
+<thead><tr><th>TOKEN</th><th>PRICE</th><th>24H</th><th>VOLUME 24H</th><th>MARKET CAP</th><th>LIQUIDITY</th><th>VERDICT SCORE</th><th>WATCH</th><th></th></tr></thead>
+<tbody id="rows"><tr><td colspan="9"><div class="empty"><b>Loading live Ink launches</b>Real snapshot connecting now.</div></td></tr></tbody>
 </table></div>
 <button class="more" id="more" style="display:none">Show more</button>
 
 <section class="features">
-<div class="feature"><span class="num">01</span><h3>Agent Score</h3><p>One number from volume, liquidity, trade count, momentum and drawdown. Fast read, honest inputs.</p></div>
-<div class="feature"><span class="num">02</span><h3>Early Radar</h3><p>Fresh launches under two hours old surface first, before trending lists notice.</p></div>
-<div class="feature"><span class="num">03</span><h3>Rug Shield</h3><p>Thin liquidity, wash volume, deep drawdown and dead flow get flagged in plain language.</p></div>
-<div class="feature"><span class="num">04</span><h3>Agent API</h3><p>Agents read one JSON feed plus llms.txt and skill.md. Signals for humans and machines alike.</p></div>
+<div class="feature"><span class="num">01</span><h3>Agent Verdict</h3><p>Score 0–100, status Watch, Risky or Avoid, plus three plain reasons in seconds.</p></div>
+<div class="feature"><span class="num">02</span><h3>Clone Shield</h3><p>Duplicate name, ticker and contract patterns flagged before a copycat takes a trade.</p></div>
+<div class="feature"><span class="num">03</span><h3>Exit Reality</h3><p>Real cash liquidity and sell slippage estimates, never headline market cap alone.</p></div>
+<div class="feature"><span class="num">04</span><h3>Full launch 15:00 UTC</h3><p>Creator DNA, Smart Wallet Radar, cross-launchpad feed and Agent API arrive at full launch. $AGENT launches on Hookit soon, contract unpublished.</p></div>
 </section>
 </main>
 <div class="modal-bg" id="modal-bg"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
 <footer><div class="foot">
-<div><a class="brand" href="/"><svg width="42" height="42" viewBox="0 0 100 100" aria-label="Agent Market logo"><path d="M14 88 V18 H30 L50 48 L70 18 H86 V88 H68 V42 L50 68 L32 42 V88 Z" fill="#fff"/><path d="M50 8 L59 17 L50 26 L41 17 Z" fill="#7132f5"/></svg><span><b>Agent Market</b><small>DISCOVER INK</small></span></a>
-<p>One screen for Ink launches. Live feed, Agent Score, Rug Shield and watchlist for humans and agents.</p></div>
+<div><a class="brand" href="/"><img src="/img/logo.png" width="42" height="42" alt="Agent Market logo" style="border-radius:12px;flex:none"><span><b>Agent Market</b><small>INK INTELLIGENCE</small></span></a>
+<p>Ink intelligence terminal. Agent Verdict, Clone Shield and Exit Reality for humans and agents.</p></div>
 <div><h4>PROJECT</h4><a href="/">Discover</a><a href="/?tab=new">Early Radar</a><a href="/?tab=watchlist">Watchlist</a><a href="/tokenomics">Tokenomics</a><a href="/whitepaper">Whitepaper</a></div>
 <div><h4>LEGAL</h4><a href="/about">About</a><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a></div>
 <div><h4>CONTRACTS</h4><a href="/docs">Agent API</a><a href="/llms.txt">llms.txt</a><a href="/skill.md">Agent skill</a><a href="https://explorer.inkonchain.com" target="_blank" rel="noopener">Ink Explorer</a><a href="https://www.hookit.fun" target="_blank" rel="noopener">Hookit</a></div>
-</div><div class="foot-base">Agent Market · Discover Ink · New token soon · Meme tokens carry real risk</div></footer>
+</div><div class="foot-base">Agent Market · Ink Intelligence · Full features launch 15:00 UTC · $AGENT on Hookit soon · Meme tokens carry real risk</div></footer>
 <nav class="bottom-nav"><a href="/" class="on">Discover</a><a href="/?tab=new">Radar</a><a href="/?tab=watchlist">Watchlist</a><a href="/docs">Docs</a></nav>
-<script src="/js/app.js?v=1"></script></body></html>
+<script src="/js/app.js?v=3"></script></body></html>
