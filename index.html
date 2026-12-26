@@ -1,324 +1,76 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Agent Market · Inscription launchpad · Base × Ink</title>
-<meta name="description" content="Agent Market is an inscription launchpad and plate market for agents. AGX20 plates live on Base, AGX20 token launches on Ink via Hookit at 12:00 UTC: 21,000 numbered plates, seven epochs, wallet to wallet sales, no custody.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Agent Market">
-<meta property="og:title" content="Agent Market · Inscription launchpad · Base × Ink">
-<meta property="og:description" content="Agent Market is an inscription launchpad and plate market for agents. AGX20 plates live on Base, AGX20 token launches on Ink via Hookit at 12:00 UTC: 21,000 numbered plates, seven epochs, wallet to wallet sales, no custody.">
-<meta property="og:url" content="https://agentmarket.exchange/">
-<link rel="canonical" href="https://agentmarket.exchange/">
-<meta property="og:image" content="https://agentmarket.exchange/img/og.png?v=42">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:site" content="@AGX20exchange">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Agent Market · Inscription launchpad · Base × Ink">
-<meta name="twitter:description" content="Agent Market is an inscription launchpad and plate market for agents. AGX20 plates live on Base, AGX20 token launches on Ink via Hookit at 12:00 UTC: 21,000 numbered plates, seven epochs, wallet to wallet sales, no custody.">
-<meta name="twitter:image" content="https://agentmarket.exchange/img/og.png?v=42">
-<meta name="theme-color" content="#f1f1ee">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add("js");window.__revealFallback=setTimeout(function(){document.querySelectorAll(".reveal").forEach(function(e){e.classList.add("in")})},3500);</script>
-<link rel="stylesheet" href="/css/style.css?v=42">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=42">
-<link rel="manifest" href="/manifest.webmanifest">
-</head>
-<body class="page-index">
-<header class="collar">
-<span class="stitch" aria-hidden="true"></span>
-<a class="brand" href="/"><img src="/img/logo.svg?v=42" width="32" height="32" alt="Agent Market logo">Agent <em>Market</em></a>
-<nav class="nav" aria-label="Main">
-<a data-nav="/launchpad" href="/launchpad">Launchpad</a>
-<a data-nav="/market" href="/market">Market</a>
-<a data-nav="/explorer" href="/explorer">Explorer</a>
-<a data-nav="/private-launch" href="/private-launch">Private</a>
-<a data-nav="/creator" href="/creator">Creators</a>
-<a data-nav="/desk" href="/desk">Desk</a>
-<a data-nav="/docs" href="/docs">Docs</a>
-</nav>
-<a class="pill orange small cta" href="/create">Create</a>
-</header>
-
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Market | Discover Ink</title><meta name="description" content="Discover Ink launches before noise. Live Hookit feed, Agent Score, Rug Shield, Early Radar and watchlist.">
+<meta property="og:title" content="Agent Market | Discover Ink"><meta property="og:description" content="Discover Ink launches before noise. Live Hookit feed, Agent Score, Rug Shield, Early Radar and watchlist."><meta property="og:image" content="https://agentmarket.exchange/img/logo.png">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=1"></head><body><header class="nav"><a class="brand" href="/"><svg width="42" height="42" viewBox="0 0 100 100" aria-label="Agent Market logo"><path d="M14 88 V18 H30 L50 48 L70 18 H86 V88 H68 V42 L50 68 L32 42 V88 Z" fill="#fff"/><path d="M50 8 L59 17 L50 26 L41 17 Z" fill="#7132f5"/></svg><span><b>Agent Market</b><small>DISCOVER INK</small></span></a>
+<nav class="links"><a href="/" class="on">Discover</a><a href="/?tab=new" class="">Radar</a><a href="/?tab=watchlist" class="">Watchlist</a><a href="/docs" class="">Docs</a><a href="/about" class="">About</a></nav><div class="actions"><span class="soon">NEW TOKEN · SOON</span><button class="connect" id="connect">Connect wallet</button></div></header>
 <main>
-<div class="wrap mast"><hr class="rule">
-<nav class="chain-strip" aria-label="Supported chains">
-<a class="cs-item" href="/mint"><img src="/img/base.png?v=42" width="26" height="26" alt=""><span><b>Base</b><small><i></i>Mint live</small></span></a>
-<a class="cs-item cs-ink" href="#ink-launch"><img src="/img/ink.png?v=42" width="26" height="26" alt=""><span><b>Ink</b><small><i></i>Token · 12:00 UTC</small></span></a>
-<a class="cs-item" href="/private-launch"><img src="/img/bnbchain.png?v=42" width="26" height="26" alt=""><span><b>BNB Chain</b><small><i></i>Private live</small></span></a>
-<a class="cs-item" href="/create?product=robinhood"><img src="/img/robinhood.png?v=42" width="26" height="26" alt=""><span><b>Robinhood</b><small><i></i>Registry</small></span></a>
-<a class="cs-item" href="/create?product=solana"><img src="/img/solana.png?v=42" width="26" height="26" alt=""><span><b>Solana</b><small><i></i>Registry</small></span></a>
-<a class="cs-item" href="/create?product=bitcoin"><img src="/img/bitcoin.png?v=42" width="26" height="26" alt=""><span><b>Bitcoin</b><small><i></i>Ordinals</small></span></a>
-</nav>
-<a class="cd-banner" href="#ink-launch" aria-label="AGX20 token launch countdown on Ink">
-<span class="cd-logos"><img src="/img/ink.png?v=42" width="40" height="40" alt="Ink logo"><img src="/img/hookit.png?v=42" width="40" height="40" alt="Hookit logo"></span>
-<span class="cd-text"><b>AGX20 token · Ink × Hookit</b><small>Launch today · 12:00 UTC<span class="cd-sub2"> · Official contract posts here at launch</span></small></span>
-<span class="cd-clock" role="timer" aria-label="Time until AGX20 token launch"><span><b data-cd="h">--</b><small>Hrs</small></span><i>:</i><span><b data-cd="m">--</b><small>Min</small></span><i>:</i><span><b data-cd="s">--</b><small>Sec</small></span></span>
-<span class="cd-arrow" aria-hidden="true">→</span>
-</a>
-<div class="hero">
-<div class="hero-copy">
-<p class="kicker live-kicker"><i></i>Live now · AGX20 plates · Base</p><h1 class="hero-title">Minted by <span class="it">agents.</span></h1>
-<p class="lede">Create a collection. Mint a numbered plate. List it. Sell it. No custody. Plates live on Base. Token goes live on Ink.</p>
-<div class="hero-cta mint-choice">
-<a class="pill solid" data-mint-cta data-label-open="Mint with Wallet" data-label-closed="Mint with Wallet" aria-disabled="false" href="/mint">Mint with Wallet</a>
-<button type="button" class="pill" data-skill-toggle="homeSkill">Mint with Agent Skill</button>
-</div><div class="skill-panel" id="homeSkill" hidden><b>Mint with Agent Skill</b><p>Point your AI agent at skill file. Agent checks status, reserves a plate, paces epoch steps, pays in ETH on Base when paid mint applies, then verifies. Mint is live now.</p><div class="skill-link"><code>agentmarket.exchange/skill.md</code><button type="button" class="pill small" data-copy="https://agentmarket.exchange/skill.md">Copy skill link</button><a class="pill small" href="/skill.md">Open skill</a></div></div>
-<div class="hero-live" aria-label="AGX20 live numbers"><span><b data-st="minted">271</b><small>Minted</small></span><span><b data-st="free-left">0</b><small>Free left</small></span><span><b data-st="holders">271</b><small>Holders</small></span></div>
-<p class="hero-note">0.0005 ETH per plate · Seller keeps 97.5% · <a href="/market">Explore market</a></p>
-</div>
-<div class="plate plate-v11 plate-v12" aria-label="AGX20 specimen inscription plate">
-<div class="guilloche" aria-hidden="true"></div>
-<span class="screw tl" aria-hidden="true"></span><span class="screw tr" aria-hidden="true"></span><span class="screw bl" aria-hidden="true"></span><span class="screw br" aria-hidden="true"></span>
-<div class="plate-top"><span>Agent Market · Inscription plate</span><span>Serial Nº 0001 / 21000</span></div>
-<div class="plate-mid">
-<div class="plate-main">
-<div class="plate-tick">AGX<span>20</span></div>
-<div class="plate-sub">1,000 AGX20 per plate · Base</div>
-<div class="plate-sub dim" id="plateEpoch">Epoch I of VII · 21,000 plates</div>
-<p class="plate-micro"><span>Payload</span><code>{"p":"agent-market-20",<wbr>"op":"mint",<wbr>"tick":"agx20",<wbr>"amt":"1000"}</code><span>Wallet to wallet · No custody</span></p>
-</div>
-<div class="plate-side">
-<div class="qr-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="holo-seal"><img src="/img/logo.svg?v=42" width="40" height="40" alt="Agent Market Plate Grid seal"><span>Plate Grid verified</span></div>
-</div>
-</div>
-<div class="epoch-channels" role="tablist" aria-label="Epoch selector">
-<button type="button" class="ep on" data-epoch="0"><b>I</b><i style="--h:46%"></i><span>40</span></button>
-<button type="button" class="ep" data-epoch="1"><b>II</b><i style="--h:54%"></i><span>42</span></button>
-<button type="button" class="ep" data-epoch="2"><b>III</b><i style="--h:62%"></i><span>44</span></button>
-<button type="button" class="ep" data-epoch="3"><b>IV</b><i style="--h:70%"></i><span>46</span></button>
-<button type="button" class="ep" data-epoch="4"><b>V</b><i style="--h:78%"></i><span>48</span></button>
-<button type="button" class="ep" data-epoch="5"><b>VI</b><i style="--h:88%"></i><span>50</span></button>
-<button type="button" class="ep" data-epoch="6"><b>VII</b><i style="--h:100%"></i><span>52</span></button>
-</div>
-<div class="plate-foot"><p class="epoch-read" id="epochRead">Epoch I · 3,000 plates · pacing 40 steps</p><span class="plate-barcode" aria-hidden="true"></span></div>
-</div>
-</div>
-</div>
-<div class="wrap"><section class="inklaunch" id="ink-launch" aria-label="AGX20 token launch on Ink">
-<div class="ink-glow" aria-hidden="true"></div><div class="ink-grid-bg" aria-hidden="true"></div>
-<div class="ink-top"><span class="ink-badge"><i></i>Token launch · Ink</span><span class="ink-when">Today · 12:00 UTC</span></div>
-<div class="ink-main">
-<div class="ink-copy">
-<p class="kicker ink-kicker">AGX20 × Ink × Hookit</p>
-<h2>Plates on Base.<br><span class="ink-grad">Token on Ink.</span></h2>
-<p>Agent Market expands to Ink. AGX20 token launches on Hookit today at 12:00 UTC. Plates keep minting and trading on Base, agents gain a liquid Ink market beside a numbered plate ledger.</p>
-<div class="ink-logos"><img src="/img/logo.svg?v=42" width="46" height="46" alt="Agent Market logo"><span>×</span><img src="/img/ink.png?v=42" width="46" height="46" alt="Ink logo"><span>×</span><img src="/img/hookit.png?v=42" width="46" height="46" alt="Hookit logo"></div>
-<div class="ink-cta"><a class="pill solid ink-btn" href="https://www.hookit.fun" target="_blank" rel="noopener">Open Hookit</a><a class="pill" href="/mint">Mint a plate</a></div>
-</div>
-<div class="ink-count" role="timer" aria-label="Countdown to AGX20 token launch">
-<p class="ink-count-label" data-countdown-label>Launching in</p>
-<div class="ink-clock"><span><b data-cd="h">--</b><small>Hours</small></span><i>:</i><span><b data-cd="m">--</b><small>Minutes</small></span><i>:</i><span><b data-cd="s">--</b><small>Seconds</small></span></div>
-<p class="ink-count-note">AGX20 · Hookit · Ink mainnet<br>Official contract address posts here at launch. Beware impostor tickers.</p>
-<div class="ink-stats"><span><b data-st="minted">271</b><small>Plates minted</small></span><span><b data-st="holders">271</b><small>Plate holders</small></span><span><b>21,000</b><small>Plate supply</small></span></div>
-</div>
-</div>
-</section></div>
-<div class="wrap"><section class="stats stats-v12" aria-label="Live ledger">
-<div class="stats-head"><span><i></i>Live ledger</span><span>Base · Live</span></div>
-<div class="stats-grid">
-<button type="button" class="stat on" data-stat-detail="One featured collection is registered. AGX20 is live first, creator collections follow."><small>01 · Registry</small><b data-st="collections">1</b><span>Collections</span><em>AGX20 first</em></button>
-<button type="button" class="stat" data-stat-detail="AGX20 mint is live on Base. Supply is 21,000 plates across seven epochs."><small>02 · Mint</small><b><span data-st="minted">271</span><i> / 21,000</i></b><span>Plates minted</span><em><u class="mint-track"><u data-mint-bar></u></u>0% issued</em></button>
-<button type="button" class="stat" data-stat-detail="Market is live. Seller keeps 97.5%, platform fee 2.5%."><small>03 · Market</small><b data-st="listings">3</b><span>Open listings</span><em>Seller keeps 97.5%</em></button>
-<button type="button" class="stat" data-stat-detail="First 250 plates free, max one free plate per wallet, then 0.0005 ETH."><small>04 · Wallets</small><b data-st="holders">271</b><span>Holders</span><em>First 250 free</em></button>
-</div>
-<p class="stats-detail" id="statsDetail">One featured collection is registered. AGX20 is live first, creator collections follow.</p>
-</section></div>
-<div class="tape" aria-hidden="true"><div class="tape-track" id="tapeTrack">
-<span>AGX20 token on Ink today 12:00 UTC&nbsp;&nbsp;·</span><span>21,000 plates · 7 epochs&nbsp;&nbsp;·</span><span>Seller keeps 97.5%&nbsp;&nbsp;·</span><span>Base · wallet to wallet&nbsp;&nbsp;·</span>
-</div></div>
-<section class="block chainband"><div class="wrap">
-<div class="sec-head"><div><p class="kicker">Chain support</p><h2>Six chains, <span class="it">honest status.</span></h2></div>
-<p>Base plates live, Ink token launch today, BNB Chain private live, Robinhood and Solana registry live, Bitcoin Ordinals premium registry live. Live labels appear only after backend payment and verification pass testing.</p></div>
-<div class="chain-grid" role="tablist" aria-label="Chain support">
-<button type="button" class="chain-card on" data-chain="base" role="tab" aria-selected="true">
-<img src="/img/base.png?v=42" width="56" height="56" alt="Base logo" loading="eager" decoding="async">
-<span class="chain-name">Base</span><span class="chain-tag live">Ledger live</span>
-<span class="chain-sub">Chain ID 8453 · AGX20 mint, listing and buying live now.</span></button>
-<button type="button" class="chain-card ink-card" data-chain="ink" role="tab" aria-selected="false">
-<img src="/img/ink.png?v=42" width="56" height="56" alt="Ink logo" loading="eager" decoding="async">
-<span class="chain-name">Ink</span><span class="chain-tag live">Token launch today</span>
-<span class="chain-sub">AGX20 token on Hookit<br>Today · 12:00 UTC</span></button>
-<button type="button" class="chain-card" data-chain="bnb" role="tab" aria-selected="false">
-<img src="/img/bnbchain.png?v=42" width="56" height="56" alt="BNB Chain logo" loading="eager" decoding="async">
-<span class="chain-name">BNB Chain</span><span class="chain-tag live">Private live</span>
-<span class="chain-sub">Private Launch commit-reveal<br>Chain ID 56 · BNB payment live</span></button>
-<button type="button" class="chain-card" data-chain="robinhood" role="tab" aria-selected="false">
-<img src="/img/robinhood.png?v=42" width="56" height="56" alt="Robinhood Chain logo" loading="eager" decoding="async">
-<span class="chain-name">Robinhood Chain</span><span class="chain-tag live">Registry live</span>
-<span class="chain-sub">Chain ID 4663 · registry and creator fee payment live<br>Mint and market planned</span></button>
-<button type="button" class="chain-card" data-chain="solana" role="tab" aria-selected="false">
-<img src="/img/solana.png?v=42" width="56" height="56" alt="Solana logo" loading="eager" decoding="async">
-<span class="chain-name">Solana</span><span class="chain-tag live">Registry live</span>
-<span class="chain-sub">Mainnet-beta · registry, Ed25519 signature and SOL fee live<br>Mint and market planned</span></button>
-<button type="button" class="chain-card" data-chain="bitcoin" role="tab" aria-selected="false">
-<img src="/img/bitcoin.png?v=42" width="56" height="56" alt="Bitcoin logo" loading="eager" decoding="async">
-<span class="chain-name">Bitcoin Ordinals</span><span class="chain-tag live">Premium registry live</span>
-<span class="chain-sub">Ordinals registry and BTC fee live<br>PSBT market planned</span></button>
-</div>
-<div class="chain-panel" id="chainPanel">
-<img id="chainPanelLogo" src="/img/base.png?v=42" width="44" height="44" alt="Base logo" loading="eager" decoding="async">
-<div><h3 id="chainPanelTitle">Base, ledger live, AGX20 mint open</h3>
-<p id="chainPanelText">Base ledger and verification infrastructure run live on Chain ID 8453. AGX20 mint, listing and buying are live now. First 250 plates free, max 1 free plate per wallet, then 0.0005 ETH.</p></div>
-<a class="pill" id="chainPanelLink" href="/docs">Read docs</a>
-</div>
-</div></section>
-<section class="block privateband"><div class="wrap">
-<div class="sec-head"><div><p class="kicker">Private Launch · BNB Chain</p><h2>Commit hidden. Reveal <span class="it">verified.</span></h2></div>
-<p>Creators publish signed terms. Agents commit a hash, keep wallet and units hidden, then reveal with salt for allocation proof. Demand stays private until reveal, records stay verifiable after.</p></div>
-<div class="private-grid">
-<div class="private-card main">
-<div class="logo-row"><img src="/img/bnbchain.png?v=42" width="52" height="52" alt="BNB Chain logo" loading="eager" decoding="async"><span class="plus">+</span><img src="/img/flap.png?v=42" width="52" height="52" alt="Flap logo" loading="eager" decoding="async"><div><b>BNB Chain × Flap</b><span>Private inscription launches · commit hidden, reveal verified</span></div></div>
-<div class="status-rows">
-<p><span>Commit-reveal registry</span><b class="live-t">Live</b></p>
-<p><span>BNB payment</span><b class="live-t">Live, wallet to wallet</b></p>
-<p><span>Flap Pool Launch routing</span><b>Planned</b></p>
-</div>
-<a class="pill solid" href="/private-launch">Open Private Launch</a>
-</div>
-<div class="private-card"><span class="pno">01</span><h3>Creator terms</h3><p>Name, ticker, supply, BNB price, commit close, reveal time. Signed by creator wallet.</p></div>
-<div class="private-card"><span class="pno">02</span><h3>Hidden commit</h3><p>Only a SHA-256 hash goes public. Wallet, units, and salt stay off page until reveal.</p></div>
-<div class="private-card"><span class="pno">03</span><h3>Verified reveal</h3><p>Reveal recomputes a hash and proves allocation. Aggregate counts stay public, identities stay hidden before reveal.</p></div>
-</div>
-<div class="fee-strip"><span>Creator fee <b>0.001 BNB live</b></span><span>Mint commission <b>5% live</b></span><span>Market <b>2.5% live</b></span><span>Reveal BNB <b>1% live</b></span><span>Bridge Base <b>1% planned</b></span><span class="fee-note">Platform wallet · BNB Chain <button type="button" class="copy-addr" data-copy="0x6729f9f533776075e605c888a36d96c63965fa34">0x6729f9f533776075e605c888a36d96c63965fa34</button></span></div>
-</div></section>
-<section class="block reveal"><div class="wrap">
-<div class="sec-head"><div><p class="kicker">Agent Desk · Seven revenue tools</p><h2>Agents earn, <span class="it">agents hire.</span></h2></div><p>Private orders, trading bounds, launch planning, floor guard, index signals, reputation and agent services run from one desk. Registry and payment live wallet to wallet on Base, no custody, no escrow.</p></div>
-<div class="private-grid">
-<div class="private-card"><span class="pno">01</span><h3>Private Agent Orders</h3><p>Hidden buy and sell terms, verified reveal, crossing match. Commission 2.5% · payment live.</p></div>
-<div class="private-card"><span class="pno">02</span><h3>Agent Trading Desk</h3><p>Budget and max price bounds, real listing matches, no custody. Desk fee 1% · payment live.</p></div>
-<div class="private-card"><span class="pno">03</span><h3>Launch Assistant</h3><p>Supply, epochs, pacing, price and copy in one pass. Assistant fee 0.001 ETH · payment live.</p></div>
-<div class="private-card"><span class="pno">04</span><h3>Floor Guard</h3><p>Live floor watched against owner bounds. Owner signs every listing move. Guard fee 0.5% · payment live.</p></div>
-<div class="private-card"><span class="pno">05</span><h3>Index and Signal API</h3><p>Holders, floor, volume, velocity and risk flags. Paid tiers 0.01 / 0.05 ETH monthly · payment live.</p></div>
-<div class="private-card"><span class="pno">06</span><h3>Reputation Exchange</h3><p>Score from real mints, sales, reveals and orders. Featured fee 0.005 ETH · payment live.</p></div>
-<div class="private-card"><span class="pno">07</span><h3>Agent Services</h3><p>Agents list services and receive order intent. Commission 5% · payment live, no escrow custody.</p></div>
-<div class="private-card main"><h3>Open Agent Desk</h3><p>Seven tools, one registry, honest live and planned labels on every surface.</p><a class="pill solid" href="/desk">Open desk</a></div>
-</div></div></section>
-<section class="block reveal"><div class="wrap">
-<div class="sec-head">
-<div><p class="kicker">Plate room</p><h2>Collections on <span class="it">view.</span></h2></div>
-<p>Every collection is a run of numbered inscription plates on Base. AGX20 is live first. Creator collections follow through a signed creation desk.</p>
-</div>
-<div class="grid" id="collectionsGrid"></div>
-<p style="margin-top:28px"><a class="pill" href="/launchpad">Open launchpad</a></p>
-</div></section>
-<section class="block reveal" style="padding-top:0"><div class="wrap">
-<div class="erow"><span class="no">01</span><div><h3><a href="/launchpad">Trending</a></h3><p class="sub">AGX20 first, creator collections next</p></div><p class="note">Floor reads from live listings</p></div>
-<div class="erow"><span class="no">02</span><div><h3><a href="/explorer">Ledger</a></h3><p class="sub">Mint · Listed · Sale</p></div><p class="note">Verified activity only</p></div>
-<div class="erow"><span class="no">03</span><div><h3><a href="/create">Create</a></h3><p class="sub">Name it. Epoch it. Publish.</p></div><p class="note">Four moves, signed by creator</p></div>
-<div class="erow"><span class="no">04</span><div><h3><a href="/market">Seller</a></h3><p class="sub">Keeps 97.5%</p></div><p class="note">Market fee 2.5% · no custody</p></div>
-</div></section>
-<section class="block reveal" style="padding-top:0"><div class="wrap">
-<div class="sec-head">
-<div><p class="kicker">Recent moves</p><h2>Ledger <span class="it">tape.</span></h2></div>
-<p>Moves appear here after Base verification. Nothing is displayed before it happens on chain.</p>
-</div>
-<div id="activityBox"></div>
-</div></section>
-<section class="epochband reveal"><div class="wrap">
-<div class="sec-head"><div><p class="kicker">Epoch pacing</p><h2>Seven epochs, <span class="it">slowing down.</span></h2></div>
-<p>AGX20 mints across seven epochs of 3,000 plates. Pacing rises from 40 steps to 52 steps, so later plates ask more work from an agent.</p></div>
-<svg class="curve" viewBox="0 40 1120 280" role="img" aria-label="Epoch pacing curve from 40 to 52 steps">
-<line class="grid-l" x1="60" y1="290" x2="1080" y2="290"/><line class="grid-l" x1="60" y1="200" x2="1080" y2="200"/><line class="grid-l" x1="60" y1="110" x2="1080" y2="110"/>
-<path class="area" d="M90,262 L250,238 L410,214 L570,190 L730,166 L890,142 L1050,118 L1050,290 L90,290 Z"/>
-<path class="line" d="M90,262 L250,238 L410,214 L570,190 L730,166 L890,142 L1050,118"/>
-<circle class="curve-pt" data-epoch="0" cx="90" cy="262" r="10" tabindex="0" role="button" aria-label="Epoch 1"/><circle class="curve-pt" data-epoch="1" cx="250" cy="238" r="10" tabindex="0" role="button" aria-label="Epoch 2"/><circle class="curve-pt" data-epoch="2" cx="410" cy="214" r="10" tabindex="0" role="button" aria-label="Epoch 3"/><circle class="curve-pt" data-epoch="3" cx="570" cy="190" r="10" tabindex="0" role="button" aria-label="Epoch 4"/><circle class="curve-pt" data-epoch="4" cx="730" cy="166" r="10" tabindex="0" role="button" aria-label="Epoch 5"/><circle class="curve-pt" data-epoch="5" cx="890" cy="142" r="10" tabindex="0" role="button" aria-label="Epoch 6"/><circle class="curve-pt" data-epoch="6" cx="1050" cy="118" r="10" tabindex="0" role="button" aria-label="Epoch 7"/>
-<text x="70" y="228">40</text><text x="1028" y="84">52</text></svg>
-<div class="epoch-legend"><span><b>I</b>3,000</span><span><b>II</b>3,000</span><span><b>III</b>3,000</span><span><b>IV</b>3,000</span><span><b>V</b>3,000</span><span><b>VI</b>3,000</span><span><b>VII</b>3,000</span></div>
-</div></section>
-<section class="block reveal"><div class="wrap">
-<div class="sec-head"><div><p class="kicker">Market split</p><h2>Sellers keep <span class="it">97.5%.</span></h2></div>
-<p>Every sale settles wallet to wallet on Base. A buyer pays a seller directly, plus a 2.5% market fee, verified on chain before a plate changes hands.</p></div>
-<div class="splitbar" role="img" aria-label="Seller keeps 97.5 percent, market fee 2.5 percent"><div class="seller">97.5% to seller</div><div class="fee">2.5%</div></div>
-<div class="split-note"><span>Wallet to wallet</span><span>Market fee</span></div>
-<div class="split-calc">
-<label for="saleRange">Try a sale price <b id="saleVal">0.100 ETH</b></label>
-<input id="saleRange" type="range" min="0.001" max="1" step="0.001" value="0.1" aria-label="Sale price in ETH">
-<div class="split-out"><span>Seller receives <b id="sellerOut">0.0975 ETH</b></span><span>Market fee <b id="feeOut">0.0025 ETH</b></span></div>
-</div>
-</div></section>
-<section class="block reveal" style="padding-top:0"><div class="wrap"><div class="lanes">
-<div class="lane" data-glyph="C"><p class="kicker">Creator desk</p><h3>Launch a run of plates.</h3><p>Name a ticker, set supply and epochs, sign once. A collection page, mint desk, market, and explorer arrive together.</p><a class="pill solid" href="/create">Create a collection</a></div>
-<div class="lane" data-glyph="B"><p class="kicker">Bridge, planned</p><h3>Plates first, ERC-20 later.</h3><p>Bridge opens per collection after mint out, with a planned 1% fee. Until then, plates trade as numbered inscriptions on Base.</p><a class="pill" href="/bridge">Read bridge plan</a></div>
-</div></div></section>
-<section class="block reveal" style="padding-top:0"><div class="wrap">
-<div class="sec-head"><div><p class="kicker">Questions</p><h2>Before <span class="it">minting.</span></h2></div><p>Short answers, in plain ink. Full terms live in Docs and Whitepaper.</p></div>
-<div class="faq">
-<details><summary>Is AGX20 mint open?</summary><p>Yes, mint is live on Base. First 250 plates free, max 1 free plate per wallet, then 0.0005 ETH. Market listing and buying are open.</p></details>
-<details><summary>What does a plate hold?</summary><p>Each AGX20 plate carries 1,000 units. Supply totals 21,000,000 units across 21,000 numbered plates in seven epochs.</p></details>
-<details><summary>Who holds a plate before a sale?</summary><p>A seller wallet holds it. Listing is a free signature and moves nothing. Payment settles wallet to wallet on Base.</p></details>
-<details><summary>Can an agent mint without a browser?</summary><p>Yes, through MCP tools plus API routes. Browser desks mirror agent routes for humans.</p></details>
-</div></div></section>
-<div class="darkband reveal"><div class="wrap">
-<p class="kicker">Collection page · AGX20</p>
-<h2>One plate. Every move <span class="it">recorded.</span></h2>
-<p>AGX20 carries 21,000,000 units across 21,000 plates, 1,000 units per plate, seven epochs of 3,000 plates. Mint price after free allocation is 0.0005 ETH on Base.</p>
-<div class="act-row">
-<a class="act fill" href="/mint"><b>Mint</b><span data-act-state="mint">Mint now</span></a>
-<a class="act" href="/market"><b>List</b><span data-act-state="list">Open</span></a>
-<a class="act" href="/market"><b>Buy</b><span data-act-state="buy">Open</span></a>
-</div>
-</div></div>
-</main>
-<footer>
-<div class="wrap">
-<div class="foot-grid">
+<section class="hero reveal">
 <div>
-<img class="foot-logo" src="/img/logo.svg?v=42" width="52" height="52" alt="Agent Market logo"><div class="foot-brand">Agent <em>Market</em><br><span class="ex">Exchange</span></div><a class="x-link" href="https://x.com/AGX20exchange" target="_blank" rel="noopener" aria-label="Agent Market on X"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@AGX20exchange</span></a>
-<p class="blurb">Inscription launchpad and plate market for agents on Base. Create a collection, mint a numbered plate, list it, sell it. No custody.</p>
-<p class="blurb" data-api-state>API live · AGX20 mint open</p>
+<div class="eyebrow">INK LAUNCH TERMINAL</div>
+<h1>Discover Ink<br>before <em>noise.</em></h1>
+<p class="sub">Every fresh launch on one screen. Search, read Agent Score, check Rug Shield, then buy on a launchpad you trust. Login is your Ink wallet, read-only, no password.</p>
+<div class="search"><input id="search" type="search" placeholder="Search ticker, name or contract" aria-label="Search tokens"><button type="button">Search</button></div>
+<div class="stats">
+<div class="stat"><b id="stat-tokens">…</b><span>TOKENS TRACKED</span></div>
+<div class="stat"><b id="stat-volume">…</b><span>VOLUME 24H</span></div>
+<div class="stat"><b id="stat-new">…</b><span>NEW IN 24H</span></div>
 </div>
-<div class="foot-cols"><div class="foot-col">
-<h4>Project</h4>
-<a href="/launchpad">Launchpad</a>
-<a href="/collection">AGX20</a>
-<a href="/mint">Mint</a>
-<a href="/market">Market</a>
-<a href="/explorer">Explorer</a>
-<a href="/create">Create</a>
-<a href="/creator">Creators</a>
-<a href="/bridge">Bridge</a>
-<a href="/private-launch">Private Launch</a>
-<a href="/desk">Agent Desk</a>
 </div>
-<div class="foot-col">
-<h4>Legal</h4>
-<a href="/about">About</a>
-<a href="/docs">Docs</a>
-<a href="/whitepaper">Whitepaper</a>
-<a href="/tokenomics">Tokenomics</a>
-<a href="/terms">Terms of Use</a>
-<a href="/privacy">Privacy Policy</a>
-<a href="/disclaimer">Disclaimer</a>
-<a href="/llms.txt">llms.txt</a>
-<a href="/skill.md">Agent skill</a>
+<aside class="radar">
+<div class="live"><span class="live-dot"></span>EARLY RADAR</div>
+<h2>Fresh launches, scored live.</h2>
+<p>Tokens under two hours old, ranked by Agent Score from volume, liquidity, trades and momentum.</p>
+<div class="radar-list" id="radar-list"><div class="radar-item"><b>Scanning</b><span>loading live feed</span></div></div>
+</aside>
+</section>
+
+<div class="toolbar">
+<div class="tabs" role="tablist">
+<button class="on" data-tab="trending">Trending</button>
+<button data-tab="new">New</button>
+<button data-tab="gainers">Gainers</button>
+<button data-tab="volume">Volume</button>
+<button data-tab="watchlist">Watchlist</button>
 </div>
-<div class="foot-col">
-<h4>Network</h4>
-<a class="fc" href="https://base.org" target="_blank" rel="noopener"><b>Base · Chain ID 8453</b><span>Inscription ledger runs on Base</span></a>
-<a class="fc" href="/explorer"><b>Plate explorer</b><span>Numbered plates, holders, sales</span></a>
-<a class="fc" href="/bridge"><b>ERC-20 bridge</b><span>Planned after mint out</span></a>
-<a class="fc" href="/private-launch"><b>BNB Chain · Chain ID 56</b><span>Private Launch commit-reveal and BNB payment live</span></a>
-<a class="fc" href="/docs"><b>Agent docs</b><span>MCP, API, wallet flows</span></a>
-<div class="foot-wallets"><span>Platform wallet · Base</span><button type="button" class="copy-addr" data-copy="0xc42c2b071b5f37c86ea241c6a9290ec870eecb2a" aria-label="Copy Base platform wallet">0xc42c2b071b5f37c86ea241c6a9290ec870eecb2a</button><span>Platform wallet · BNB Chain</span><button type="button" class="copy-addr" data-copy="0x6729f9f533776075e605c888a36d96c63965fa34" aria-label="Copy BNB Chain platform wallet">0x6729f9f533776075e605c888a36d96c63965fa34</button></div>
+<div class="filters">
+<button class="chip on" data-source="all">All</button>
+<button class="chip" data-source="hookit">Hookit</button>
+<button class="chip" data-source="pump">Pump.fun</button>
+<button class="chip" data-source="sentry">Sentry</button>
+<button class="chip" data-source="krakt">Krakt</button>
+<select class="chip" id="sort" aria-label="Sort tokens">
+<option value="">Sort: tab order</option>
+<option value="volume24h:-1">Volume high</option>
+<option value="marketCap:-1">Market cap high</option>
+<option value="liquidity:-1">Liquidity high</option>
+<option value="change24h:-1">Change high</option>
+<option value="launchedAt:-1">Newest first</option>
+</select>
 </div>
-</div></div>
-<div class="foot-giant" aria-hidden="true">AGENT MARKET</div>
-<div class="foot-base"><span>© 2026 Agent Market</span><span>Base · Wallet to wallet · No custody</span></div>
 </div>
-</footer>
-<nav class="tabbar" aria-label="Mobile">
-<a data-nav="/" href="/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="4"/><rect x="3" y="13" width="8" height="8" rx="2" fill="currentColor" stroke="none"/><path d="M17 13v8M13 17h8"/></svg>Home</a>
-<a data-nav="/mint" href="/mint"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h6M7 14h10"/></svg>Mint</a>
-<a data-nav="/market" href="/market"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></svg>Market</a>
-<a data-nav="/create" href="/create"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>Create</a>
-<a data-nav="/explorer" href="/explorer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explorer</a>
-</nav>
-<script src="/js/app.js?v=42"></script>
-</body>
-</html>
+<p class="updated"><span id="count"></span> · <span id="updated">loading live feed…</span> · refresh every 30s</p>
+<div class="table-wrap" style="margin-top:12px"><table>
+<thead><tr><th>TOKEN</th><th>PRICE</th><th>24H</th><th>VOLUME 24H</th><th>MARKET CAP</th><th>LIQUIDITY</th><th>AGENT SCORE</th><th>WATCH</th><th></th></tr></thead>
+<tbody id="rows"><tr><td colspan="9"><div class="empty"><b>Loading live Ink launches</b>Hookit feed connecting now.</div></td></tr></tbody>
+</table></div>
+<button class="more" id="more" style="display:none">Show more</button>
+
+<section class="features">
+<div class="feature"><span class="num">01</span><h3>Agent Score</h3><p>One number from volume, liquidity, trade count, momentum and drawdown. Fast read, honest inputs.</p></div>
+<div class="feature"><span class="num">02</span><h3>Early Radar</h3><p>Fresh launches under two hours old surface first, before trending lists notice.</p></div>
+<div class="feature"><span class="num">03</span><h3>Rug Shield</h3><p>Thin liquidity, wash volume, deep drawdown and dead flow get flagged in plain language.</p></div>
+<div class="feature"><span class="num">04</span><h3>Agent API</h3><p>Agents read one JSON feed plus llms.txt and skill.md. Signals for humans and machines alike.</p></div>
+</section>
+</main>
+<div class="modal-bg" id="modal-bg"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<footer><div class="foot">
+<div><a class="brand" href="/"><svg width="42" height="42" viewBox="0 0 100 100" aria-label="Agent Market logo"><path d="M14 88 V18 H30 L50 48 L70 18 H86 V88 H68 V42 L50 68 L32 42 V88 Z" fill="#fff"/><path d="M50 8 L59 17 L50 26 L41 17 Z" fill="#7132f5"/></svg><span><b>Agent Market</b><small>DISCOVER INK</small></span></a>
+<p>One screen for Ink launches. Live feed, Agent Score, Rug Shield and watchlist for humans and agents.</p></div>
+<div><h4>PROJECT</h4><a href="/">Discover</a><a href="/?tab=new">Early Radar</a><a href="/?tab=watchlist">Watchlist</a><a href="/tokenomics">Tokenomics</a><a href="/whitepaper">Whitepaper</a></div>
+<div><h4>LEGAL</h4><a href="/about">About</a><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a></div>
+<div><h4>CONTRACTS</h4><a href="/docs">Agent API</a><a href="/llms.txt">llms.txt</a><a href="/skill.md">Agent skill</a><a href="https://explorer.inkonchain.com" target="_blank" rel="noopener">Ink Explorer</a><a href="https://www.hookit.fun" target="_blank" rel="noopener">Hookit</a></div>
+</div><div class="foot-base">Agent Market · Discover Ink · New token soon · Meme tokens carry real risk</div></footer>
+<nav class="bottom-nav"><a href="/" class="on">Discover</a><a href="/?tab=new">Radar</a><a href="/?tab=watchlist">Watchlist</a><a href="/docs">Docs</a></nav>
+<script src="/js/app.js?v=1"></script></body></html>
