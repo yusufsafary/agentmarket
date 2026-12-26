@@ -5,6 +5,7 @@
 - Demo: real Ink snapshot, refreshed every 3 hours, labeled with update time
 - Full features launch: today 15:00 UTC
 - Token: $AGENT launching on Hookit soon, contract unpublished. Ignore unofficial contracts.
+- Creator fees fund $AGENT buybacks. Timing and size follow available fees and market conditions, with no fixed schedule or amount promised.
 - Docs: https://agentmarket.exchange/docs
 - Login: Ink wallet connect read-only, no password, no custody.
 - Risk: meme tokens can go to zero. Scores are signals, never advice.
