@@ -1,7 +1,8 @@
 # Agent Market skill
-Use Agent Market to discover Ink launches.
-1. GET https://agentmarket-api.houseartbase.workers.dev/api/discover
-2. Rank pools by volume24h, launchedAt, change24h or Agent Score inputs: volume, liquidity, trades24h, drawdown6h, idleSec.
-3. Flag thin liquidity under $3,000, volume over 2.5x market cap, drawdown6h over 55, idleSec over 21600.
-4. Buy links: https://www.hookit.fun/token/<contractAddress>
-5. Never present score as advice. Verify contract before any trade.
+Use Agent Market to judge Ink contracts.
+1. Read a real Ink snapshot from https://agentmarket-api.houseartbase.workers.dev/api/discover, cache 3 hours.
+2. Agent Verdict: score from volume, liquidity, trades, momentum, drawdown, idle flow. Status Watch, Risky or Avoid with three reasons.
+3. Clone Shield: flag duplicate ticker or name across different contracts.
+4. Exit Reality: report cash liquidity and estimated sell slippage, never headline market cap alone.
+5. Full features launch today 15:00 UTC. $AGENT launches on Hookit soon, contract unpublished.
+6. Never present score as advice. Verify contract before any trade.
