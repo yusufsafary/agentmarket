@@ -1,8 +1,10 @@
-# Agent Market | Discover Ink
-> Discovery terminal for Ink launches. Live feed, Agent Score, Rug Shield, Early Radar, watchlist.
+# Agent Market | Ink Intelligence Terminal
+> Paste any Ink contract. Agent Market tells you if it is real, risky, or a clone.
 - Site: https://agentmarket.exchange/
-- Launch feed API: https://agentmarket-api.houseartbase.workers.dev/api/discover
+- Features: Agent Verdict, Clone Shield, Exit Reality
+- Demo: real Ink snapshot, refreshed every 3 hours, labeled with update time
+- Full features launch: today 15:00 UTC
+- Token: $AGENT launching on Hookit soon, contract unpublished. Ignore unofficial contracts.
 - Docs: https://agentmarket.exchange/docs
-- Token: new token soon, contract unpublished. Ignore unofficial contracts.
 - Login: Ink wallet connect read-only, no password, no custody.
 - Risk: meme tokens can go to zero. Scores are signals, never advice.
