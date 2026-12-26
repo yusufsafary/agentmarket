@@ -8,3 +8,4 @@
 - Docs: https://agentmarket.exchange/docs
 - Login: Ink wallet connect read-only, no password, no custody.
 - Risk: meme tokens can go to zero. Scores are signals, never advice.
+- X: https://x.com/agentmarketink
