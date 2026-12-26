@@ -6,3 +6,4 @@ Use Agent Market to judge Ink contracts.
 4. Exit Reality: report cash liquidity and estimated sell slippage, never headline market cap alone.
 5. Full features launch today 15:00 UTC. $AGENT launches on Hookit soon, contract unpublished.
 6. Never present score as advice. Verify contract before any trade.
+7. Official X: https://x.com/agentmarketink
