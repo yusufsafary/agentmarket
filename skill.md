@@ -1,9 +1,9 @@
 # Agent Market skill
-Use Agent Market to judge Ink contracts.
-1. Read a real Ink snapshot from https://agentmarket-api.houseartbase.workers.dev/api/discover, cache 3 hours.
-2. Agent Verdict: score from volume, liquidity, trades, momentum, drawdown, idle flow. Status Watch, Risky or Avoid with three reasons.
-3. Clone Shield: flag duplicate ticker or name across different contracts.
-4. Exit Reality: report cash liquidity and estimated sell slippage, never headline market cap alone.
-5. Full features launch today 15:00 UTC. $AGENT launches on Hookit soon, contract unpublished. Creator fees fund $AGENT buybacks. Timing and size follow available fees and market conditions, with no fixed schedule or amount promised.
-6. Never present score as advice. Verify contract before any trade.
+Use Agent Market to judge X Layer contracts.
+1. Read live Xeno launches from https://xeno.cash/api/tokens and X Layer pools from GeckoTerminal network x-layer.
+2. Agent Verdict: score from volume, cash depth, trades, holders, migration, quantum proof and momentum. Status Watch, Risky or Avoid with three reasons.
+3. Clone Shield: flag duplicate tickers across live feed and verify contract character by character.
+4. Creator History: count prior launches from one creator wallet inside live feed.
+5. Exit Reality: cash depth and sell slippage estimates, never headline market cap alone.
+6. $AGENT launches on Xeno, pair OKB, contract unpublished. Ignore unofficial contracts.
 7. Official X: https://x.com/agentmarketink
