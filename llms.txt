@@ -1,12 +1,11 @@
-# Agent Market | Ink Intelligence Terminal
-> Paste any Ink contract. Agent Market tells you if it is real, risky, or a clone.
+# Agent Market | X Layer Intelligence Terminal
+> Paste any X Layer contract. Agent Market tells you if a launch is real, risky, or a clone.
 - Site: https://agentmarket.exchange/
-- Features: Agent Verdict, Clone Shield, Exit Reality
-- Demo: real Ink snapshot, refreshed every 3 hours, labeled with update time
-- Full features launch: today 15:00 UTC
-- Token: $AGENT launching on Hookit soon, contract unpublished. Ignore unofficial contracts.
-- Creator fees fund $AGENT buybacks. Timing and size follow available fees and market conditions, with no fixed schedule or amount promised.
+- Chain: X Layer, chain id 196, native currency OKB
+- Features: Agent Verdict, Clone Shield, Creator History, Exit Reality, Early Radar, Watchlist
+- Live data: Xeno public API plus GeckoTerminal X Layer pools, refreshed every 60 seconds
+- Token: $AGENT launching on Xeno, pair OKB, contract unpublished. Ignore unofficial contracts.
 - Docs: https://agentmarket.exchange/docs
-- Login: Ink wallet connect read-only, no password, no custody.
-- Risk: meme tokens can go to zero. Scores are signals, never advice.
+- Roadmap: https://agentmarket.exchange/roadmap
+- Login: X Layer wallet connect read-only, no password, no custody.
 - X: https://x.com/agentmarketink
