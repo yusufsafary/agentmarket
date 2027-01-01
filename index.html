@@ -1,81 +1,77 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Agent Market | Ink Intelligence Terminal</title><meta name="description" content="Paste any Ink contract. Agent Market tells you if it is real, risky, or a clone. Agent Verdict, Clone Shield and Exit Reality.">
-<meta property="og:title" content="Agent Market | Discover Ink"><meta property="og:description" content="Paste any Ink contract. Agent Market tells you if it is real, risky, or a clone. Agent Verdict, Clone Shield and Exit Reality."><meta property="og:image" content="https://agentmarket.exchange/img/logo.png">
+<title>Agent Market | X Layer Intelligence Terminal</title><meta name="description" content="Paste any X Layer contract. Agent Market tells you if a launch is real, risky, or a clone. Agent Verdict, Clone Shield and Exit Reality.">
+<meta property="og:title" content="Agent Market | X Layer Intelligence Terminal"><meta property="og:description" content="Paste any X Layer contract. Agent Market tells you if a launch is real, risky, or a clone. Agent Verdict, Clone Shield and Exit Reality."><meta property="og:image" content="https://agentmarket.exchange/img/logo.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@agentmarketink"><link rel="icon" href="/img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=4"></head><body><header class="nav"><a class="brand" href="/"><img src="/img/logo.png" width="42" height="42" alt="Agent Market logo" style="border-radius:12px;flex:none"><span><b>Agent Market</b><small>INK INTELLIGENCE</small></span></a>
-<nav class="links"><a href="/" class="on">Discover</a><a href="/?tab=new" class="">Radar</a><a href="/?tab=watchlist" class="">Watchlist</a><a href="/docs" class="">Docs</a><a href="/about" class="">About</a></nav><div class="actions"><span class="soon">$AGENT · HOOKIT SOON</span><button class="connect" id="connect">Connect wallet</button></div></header>
-<main>
+<link rel="stylesheet" href="/css/style.css?v=5-20270101-2300"></head><body><header class="nav"><a class="brand" href="/"><img src="/img/logo.png" width="42" height="42" alt="Agent Market logo"><span><b>Agent Market</b><small>X LAYER INTELLIGENCE</small></span></a>
+<nav class="links"><a href="/" class="on">Discover</a><a href="/?tab=new" class="">Radar</a><a href="/?tab=watchlist" class="">Watchlist</a><a href="/roadmap" class="">Roadmap</a><a href="/docs" class="">Docs</a><a href="/about" class="">About</a></nav><div class="actions"><span class="soon">$AGENT · XENO LAUNCH</span><button class="connect" id="connect">Connect wallet</button></div></header><main>
 <section class="hero reveal">
 <div>
-<div class="eyebrow">INK INTELLIGENCE TERMINAL · DEMO</div>
+<div class="eyebrow">X LAYER INTELLIGENCE TERMINAL · LIVE</div>
 <h1>Real, risky,<br>or <em>a clone?</em></h1>
-<p class="sub">Paste any Ink contract. Agent Verdict, Clone Shield and Exit Reality answer in one card, before any trade.</p>
-<div class="launch-banner"><span class="live-dot"></span><b>Full features launch today at 15:00 UTC</b><span id="launch-countdown">countdown loading</span><span class="badge">$AGENT · HOOKIT SOON</span></div>
-<div class="search"><input id="search" type="search" placeholder="Paste contract address, ticker or name" aria-label="Search tokens"><button type="button" id="verdict-btn">Get verdict</button></div>
+<p class="sub">Paste any X Layer contract. Agent Verdict, Clone Shield and Exit Reality answer in one card, before any trade. Live Xeno launches and X Layer DEX pools, refreshed every 60 seconds.</p>
+<div class="launch-banner"><span class="live-dot"></span><b>$AGENT launching on Xeno</b><span>Pair OKB · contract unpublished · ignore unofficial contracts</span><span class="badge">X LAYER</span></div>
+<div class="search"><input id="search" type="search" aria-label="Search tokens by contract, ticker or name" autocomplete="off"><button type="button" id="verdict-btn">Get verdict</button></div>
 <div class="stats">
 <div class="stat"><b id="stat-tokens">…</b><span>TOKENS TRACKED</span></div>
 <div class="stat"><b id="stat-volume">…</b><span>VOLUME 24H</span></div>
 <div class="stat"><b id="stat-new">…</b><span>NEW IN 24H</span></div>
 </div>
 </div>
-<aside class="radar"><div class="live"><span class="live-dot"></span>AGENT VERDICT · DEMO</div>
-<h2>One card. One answer.</h2><p>Score, status and three plain reasons from a real Ink snapshot, refreshed every 3 hours.</p>
-<div id="verdict-panel"><div class="radar-item"><b>Demo loading</b><span>real snapshot connecting</span></div></div>
+<aside class="radar"><div class="live"><span class="live-dot"></span>AGENT VERDICT · LIVE</div>
+<h2>One card. One answer.</h2><p>Score, status and three plain reasons from live Xeno and X Layer DEX data, including quantum proof, migration, holders and creator history.</p>
+<div id="verdict-panel"><div class="radar-item"><b>Live feed connecting</b><span>Xeno plus X Layer DEX</span></div></div>
 <div class="radar-list" id="radar-list"></div></aside>
 </section>
-
-<section class="demo-grid" aria-label="Demo features">
-<div class="demo-card"><span class="demo-tag">DEMO · REAL SNAPSHOT</span><h3>Agent Verdict</h3><div id="demo-verdict">Loading real token…</div></div>
-<div class="demo-card"><span class="demo-tag">DEMO · REAL SNAPSHOT</span><h3>Clone Shield</h3><div id="demo-clone">Scanning duplicate tickers…</div></div>
-<div class="demo-card"><span class="demo-tag">DEMO · REAL SNAPSHOT</span><h3>Exit Reality</h3><div id="demo-exit">Reading pool liquidity…</div></div>
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee-track">Live X Layer flow loading</div></div>
+<section class="verdict-grid" aria-label="Verdict features">
+<div class="verdict-card"><span class="verdict-tag">LIVE · HIGHEST VOLUME</span><h3>Agent Verdict</h3><div id="card-verdict">Reading live feed…</div></div>
+<div class="verdict-card"><span class="verdict-tag">LIVE · DUPLICATE SCAN</span><h3>Clone Shield</h3><div id="card-clone">Scanning duplicate tickers…</div></div>
+<div class="verdict-card"><span class="verdict-tag">LIVE · CASH DEPTH</span><h3>Exit Reality</h3><div id="card-exit">Reading cash depth…</div></div>
 </section>
-<p class="updated" id="snapshot-label">Demo snapshot loading…</p>
 <div class="toolbar">
 <div class="tabs" role="tablist">
 <button class="on" data-tab="trending">Trending</button>
 <button data-tab="new">New</button>
 <button data-tab="gainers">Gainers</button>
-<button data-tab="volume">Volume</button>
+<button data-tab="volume">Active</button>
 <button data-tab="watchlist">Watchlist</button>
 </div>
 <div class="filters">
-<button class="chip on" data-source="all">All</button>
-<button class="chip" data-source="hookit">Hookit</button>
-<button class="chip" data-source="pump">Pump.fun</button>
-<button class="chip" data-source="sentry">Sentry</button>
-<button class="chip" data-source="krakt">Krakt</button>
+<button class="chip on" data-source="all">All X Layer</button>
+<button class="chip" data-source="xeno">Xeno</button>
+<button class="chip" data-source="dex">X Layer DEX</button>
 <select class="chip" id="sort" aria-label="Sort tokens">
 <option value="">Sort: tab order</option>
 <option value="volume24h:-1">Volume high</option>
 <option value="marketCap:-1">Market cap high</option>
-<option value="liquidity:-1">Liquidity high</option>
+<option value="liquidity:-1">Cash depth high</option>
+<option value="holders:-1">Holders high</option>
 <option value="change24h:-1">Change high</option>
 <option value="launchedAt:-1">Newest first</option>
 </select>
 </div>
 </div>
-<p class="updated"><span id="count"></span> · <span id="updated">loading demo snapshot…</span> · snapshot refresh every 3 hours</p>
+<p class="updated"><span id="count"></span> · <span id="updated">live feed connecting…</span></p>
 <div class="table-wrap" style="margin-top:12px"><table>
-<thead><tr><th>TOKEN</th><th>PRICE</th><th>24H</th><th>VOLUME 24H</th><th>MARKET CAP</th><th>LIQUIDITY</th><th>VERDICT SCORE</th><th>WATCH</th><th></th></tr></thead>
-<tbody id="rows"><tr><td colspan="9"><div class="empty"><b>Loading live Ink launches</b>Real snapshot connecting now.</div></td></tr></tbody>
+<thead><tr><th>TOKEN</th><th>PRICE</th><th>24H</th><th>VOLUME 24H</th><th>MARKET CAP</th><th>HOLDERS</th><th>VERDICT SCORE</th><th>WATCH</th><th></th></tr></thead>
+<tbody id="rows"><tr><td colspan="9"><div class="empty"><b>Loading live X Layer launches</b>Xeno plus DEX feed connecting now.</div></td></tr></tbody>
 </table></div>
 <button class="more" id="more" style="display:none">Show more</button>
-
 <section class="features">
-<div class="feature"><span class="num">01</span><h3>Agent Verdict</h3><p>Score 0–100, status Watch, Risky or Avoid, plus three plain reasons in seconds.</p></div>
-<div class="feature"><span class="num">02</span><h3>Clone Shield</h3><p>Duplicate name, ticker and contract patterns flagged before a copycat takes a trade.</p></div>
-<div class="feature"><span class="num">03</span><h3>Exit Reality</h3><p>Real cash liquidity and sell slippage estimates, never headline market cap alone.</p></div>
-<div class="feature"><span class="num">04</span><h3>Full launch 15:00 UTC</h3><p>Creator DNA, Smart Wallet Radar, cross-launchpad feed and Agent API arrive at full launch. $AGENT launches on Hookit soon, contract unpublished. Creator fees fund $AGENT buybacks.</p></div>
+<div class="feature"><span class="num">01</span><h3>Agent Verdict</h3><p>Score 1–99, status Watch, Risky or Avoid, plus three plain reasons in seconds.</p></div>
+<div class="feature"><span class="num">02</span><h3>Clone Shield</h3><p>Duplicate ticker and contract patterns flagged before a copycat takes a trade.</p></div>
+<div class="feature"><span class="num">03</span><h3>Creator History</h3><p>Prior launches from one creator wallet inside live feed, quantum proof and migration status in one view.</p></div>
+<div class="feature"><span class="num">04</span><h3>Exit Reality</h3><p>Cash depth and sell slippage estimates, never headline market cap alone.</p></div>
 </section>
 </main>
 <div class="modal-bg" id="modal-bg"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
 <footer><div class="foot">
-<div><a class="brand" href="/"><img src="/img/logo.png" width="42" height="42" alt="Agent Market logo" style="border-radius:12px;flex:none"><span><b>Agent Market</b><small>INK INTELLIGENCE</small></span></a>
-<p>Ink intelligence terminal. Agent Verdict, Clone Shield and Exit Reality for humans and agents.</p></div>
-<div><h4>PROJECT</h4><a href="/">Discover</a><a href="/?tab=new">Early Radar</a><a href="/?tab=watchlist">Watchlist</a><a href="/tokenomics">Tokenomics</a><a href="/whitepaper">Whitepaper</a><a href="https://x.com/agentmarketink" target="_blank" rel="noopener">X · @agentmarketink</a></div>
-<div><h4>LEGAL</h4><a href="/about">About</a><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a></div>
-<div><h4>CONTRACTS</h4><a href="/docs">Agent API</a><a href="/llms.txt">llms.txt</a><a href="/skill.md">Agent skill</a><a href="https://explorer.inkonchain.com" target="_blank" rel="noopener">Ink Explorer</a><a href="https://www.hookit.fun" target="_blank" rel="noopener">Hookit</a></div>
-</div><div class="foot-base">Agent Market · Ink Intelligence · Full features launch 15:00 UTC · $AGENT on Hookit soon · Meme tokens carry real risk</div></footer>
-<nav class="bottom-nav"><a href="/" class="on">Discover</a><a href="/?tab=new">Radar</a><a href="/?tab=watchlist">Watchlist</a><a href="/docs">Docs</a></nav>
-<script src="/js/app.js?v=4"></script></body></html>
+<div><a class="brand" href="/"><img src="/img/logo.png" width="42" height="42" alt="Agent Market logo"><span><b>Agent Market</b><small>X LAYER INTELLIGENCE</small></span></a>
+<p>X Layer intelligence terminal. Agent Verdict, Clone Shield and Exit Reality for humans and agents.</p></div>
+<div><h4>PROJECT</h4><a href="/">Discover</a><a href="/?tab=new">Early Radar</a><a href="/?tab=watchlist">Watchlist</a><a href="/roadmap">Roadmap</a><a href="/tokenomics">Tokenomics</a><a href="/whitepaper">Whitepaper</a><a href="https://x.com/agentmarketink" target="_blank" rel="noopener">X · @agentmarketink</a></div>
+<div><h4>LEGAL</h4><a href="/about">About</a><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a><a href="/cookies">Cookies</a></div>
+<div><h4>CONTRACTS</h4><a href="/docs">Agent API</a><a href="/swap">Swap</a><a href="/llms.txt">llms.txt</a><a href="/skill.md">Agent skill</a><a href="https://www.oklink.com/x-layer" target="_blank" rel="noopener">OKLink X Layer</a><a href="https://xeno.cash" target="_blank" rel="noopener">Xeno</a></div>
+</div><div class="foot-base">Agent Market · X Layer Intelligence · $AGENT launching on Xeno · Meme tokens carry real risk</div></footer>
+<nav class="bottom-nav"><a href="/" class="on">Discover</a><a href="/?tab=new">Radar</a><a href="/?tab=watchlist">Watchlist</a><a href="/roadmap">Roadmap</a><a href="/docs">Docs</a></nav>
+<script src="/js/app.js?v=5-20270101-2300"></script></body></html>
