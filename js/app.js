@@ -109,7 +109,7 @@ function sparkSVG(p){
  const s=(p.spark||[]).filter(x=>+x>0);if(s.length<2)return"";
  const min=Math.min(...s),max=Math.max(...s),range=(max-min)||1;
  const pts=s.map((v,i)=>`${(i/(s.length-1)*100).toFixed(1)},${(52-((v-min)/range)*46).toFixed(1)}`).join(" ");
- return`<svg class="spark" viewBox="0 0 100 56" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="#f0b90b" stroke-width="2.4"/></svg>`;
+ return`<svg class="spark" viewBox="0 0 100 56" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="#ffffff" stroke-width="2.4"/></svg>`;
 }
 function renderCards(){
  if(!pools.length)return;
