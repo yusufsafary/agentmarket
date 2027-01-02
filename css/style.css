@@ -377,3 +377,10 @@ main{max-width:1180px;padding:28px 22px 64px}
 @media(max-width:680px){.stats-line{gap:10px 16px;letter-spacing:.08em;font-size:10px}}
 @media(max-width:380px){.brand small{display:none}.brand{gap:8px}.nav{gap:8px}.actions{gap:6px}}
 @media(max-width:380px){.brand b{font-size:13px}.brand img{width:32px;height:32px}.lang-toggle{padding:6px 8px;font-size:11px}.connect{padding:7px 9px;font-size:11.5px}}
+
+.ca-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding:12px 14px;border:1px solid #333;border-radius:14px;background:rgba(255,255,255,.04)}
+.ca-live{font-weight:700;letter-spacing:.08em;font-size:12px;white-space:nowrap}
+.ca-bar code{font-size:12px;word-break:break-all;flex:1 1 220px;color:#fff}
+.ca-bar button,.ca-bar a{border:1px solid #444;background:#fff;color:#050505;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.ca-bar a{background:transparent;color:#fff}
+@media(max-width:680px){.ca-bar{gap:8px}.ca-bar code{flex-basis:100%;font-size:11.5px}}
