@@ -258,8 +258,8 @@ async function boot(){
  setInterval(async()=>{if(await loadFeed())render()},60000);
 }
 const I18N={
- en:{eyebrow:"X LAYER INTELLIGENCE TERMINAL · LIVE",h1:"Real, risky,<br>or <em>a clone?</em>",sub:"Paste any X Layer contract. One card answers real, risky, or clone, before any trade. Live Xeno launches and X Layer DEX pools, refreshed every 60 seconds.",bannerTitle:"$AGENT launching on Xeno",bannerSub:"Today Jan 2, 2027 · 08:00 UTC · Pair OKB · contract unpublished · ignore unofficial contracts",searchPh:"Contract, ticker, or name",verdictBtn:"Get verdict",statTokens:"TOKENS TRACKED",statVolume:"VOLUME 24H",statNew:"NEW IN 24H",radarH:"One card. One answer.",radarP:"Score, status and three plain reasons from live Xeno and X Layer DEX data, including quantum proof, migration, holders and creator history.",sigKicker:"LIVE SIGNALS",sigH:"Verdict, clone, exit.",sigP:"Three live reads from Xeno launches and X Layer DEX pools.",discKicker:"DISCOVER",discH:"Live X Layer flow.",discP:"Search, filter, sort. Open any row for a full verdict.",tab_trending:"Trending",tab_new:"New",tab_gainers:"Gainers",tab_volume:"Active",tab_watchlist:"Watchlist",srcAll:"All X Layer"},
- zh:{eyebrow:"X LAYER 智能终端 · 实时",h1:"真实、风险，<br>还是<em>仿盘？</em>",sub:"粘贴任意 X Layer 合约。一张卡回答真实、风险还是仿盘，交易前先看清。Xeno 新盘与 X Layer DEX 池实时数据，每 60 秒刷新。",bannerTitle:"$AGENT 即将登陆 Xeno",bannerSub:"今天 2027年1月2日 · 08:00 UTC · OKB 交易对 · 合约未公布 · 勿信非官方合约",searchPh:"合约、代币或名称",verdictBtn:"获取判定",statTokens:"追踪代币",statVolume:"24H 交易量",statNew:"24H 新盘",radarH:"一张卡。一个答案。",radarP:"评分、状态与三条 plain 理由，来自 Xeno 与 X Layer DEX 实时数据，包括量子证明、迁移、持有人与创建者历史。",sigKicker:"实时信号",sigH:"判定、仿盘、退出。",sigP:"三条实时读数，来自 Xeno 新盘与 X Layer DEX 池。",discKicker:"发现",discH:"X Layer 实时流量。",discP:"搜索、筛选、排序。点开任意一行看完整判定。",tab_trending:"热门",tab_new:"新盘",tab_gainers:"涨幅",tab_volume:"活跃",tab_watchlist:"自选",srcAll:"全部 X Layer"}
+ en:{eyebrow:"X LAYER INTELLIGENCE TERMINAL · LIVE",h1:"Real, risky,<br>or <em>a clone?</em>",sub:"Paste any X Layer contract. One card answers real, risky, or clone, before any trade. Live Xeno launches and X Layer DEX pools, refreshed every 60 seconds.",bannerTitle:"$AGENT launching on Xeno",bannerSub:"Today Jan 2, 2027 · 08:00 UTC · Pair OKB · contract unpublished · ignore unofficial contracts",searchPh:"Contract, ticker, or name",verdictBtn:"Get verdict",statTokens:"TOKENS TRACKED",statVolume:"VOLUME 24H",statNew:"NEW IN 24H",radarH:"One card. One answer.",radarP:"Score, status and three plain reasons from live Xeno and X Layer DEX data, including quantum proof, migration, holders and creator history.",sigKicker:"LIVE SIGNALS",sigH:"Verdict, clone, exit.",sigP:"Three live reads from Xeno launches and X Layer DEX pools.",discKicker:"DISCOVER",discH:"Live X Layer flow.",discP:"Search, filter, sort. Open any row for a full verdict.",tab_trending:"Trending",tab_new:"New",tab_gainers:"Gainers",tab_volume:"Active",tab_watchlist:"Watchlist",srcAll:"All X Layer",cookieTitle:"Cookies, kept minimal.",cookieBody:"Essential storage remembers language, watchlist and wallet address on your device. No advertising cookies. Optional analytics stays off unless you accept.",cookieLink:"Read cookie notice",cookieEssential:"Essential only",cookieAccept:"Accept all"},
+ zh:{eyebrow:"X LAYER 智能终端 · 实时",h1:"真实、风险，<br>还是<em>仿盘？</em>",sub:"粘贴任意 X Layer 合约。一张卡回答真实、风险还是仿盘，交易前先看清。Xeno 新盘与 X Layer DEX 池实时数据，每 60 秒刷新。",bannerTitle:"$AGENT 即将登陆 Xeno",bannerSub:"今天 2027年1月2日 · 08:00 UTC · OKB 交易对 · 合约未公布 · 勿信非官方合约",searchPh:"合约、代币或名称",verdictBtn:"获取判定",statTokens:"追踪代币",statVolume:"24H 交易量",statNew:"24H 新盘",radarH:"一张卡。一个答案。",radarP:"评分、状态与三条 plain 理由，来自 Xeno 与 X Layer DEX 实时数据，包括量子证明、迁移、持有人与创建者历史。",sigKicker:"实时信号",sigH:"判定、仿盘、退出。",sigP:"三条实时读数，来自 Xeno 新盘与 X Layer DEX 池。",discKicker:"发现",discH:"X Layer 实时流量。",discP:"搜索、筛选、排序。点开任意一行看完整判定。",tab_trending:"热门",tab_new:"新盘",tab_gainers:"涨幅",tab_volume:"活跃",tab_watchlist:"自选",srcAll:"全部 X Layer",cookieTitle:"Cookie，保持最少。",cookieBody:"必要存储只在您的设备上记住语言、自选与钱包地址。无广告 Cookie。可选分析默认关闭，接受后才开启。",cookieLink:"阅读 Cookie 说明",cookieEssential:"仅必要",cookieAccept:"全部接受"}
 };
 function applyLang(lang){
  const d=I18N[lang]||I18N.en;
@@ -281,4 +281,24 @@ function initChrome(){
   el.textContent="IN "+h+":"+m+":"+x};
  tick();setInterval(tick,1000);
 }
-document.addEventListener("DOMContentLoaded",()=>{initChrome();boot()});
+
+function paintCookie(){
+ const choice=localStorage.getItem("am_cookie_choice")||"";
+ const banner=$("#cookie-banner");
+ if(banner){banner.hidden=!!choice;document.body.classList.toggle("cookie-open",!choice)}
+ const status=$("#cookie-status");
+ if(status)status.textContent=choice==="all"?"Accept all":choice==="essential"?"Essential only":"not set";
+}
+function initCookies(){
+ paintCookie();
+ $$("[data-cookie-choice]").forEach(b=>b.addEventListener("click",()=>{
+  localStorage.setItem("am_cookie_choice",b.dataset.cookieChoice);paintCookie();
+ }));
+ $$("[data-cookie-open]").forEach(b=>b.addEventListener("click",()=>{
+  const banner=$("#cookie-banner");if(banner){banner.hidden=false;document.body.classList.add("cookie-open");banner.scrollIntoView({behavior:"smooth",block:"end"})}
+ }));
+ $$("[data-cookie-reset]").forEach(b=>b.addEventListener("click",()=>{
+  localStorage.removeItem("am_cookie_choice");paintCookie();
+ }));
+}
+document.addEventListener("DOMContentLoaded",()=>{initChrome();initCookies();boot()});
