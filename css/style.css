@@ -123,3 +123,16 @@ img{filter:grayscale(1) contrast(1.04)}
 .badge{border-color:#4a4a4a;color:#fff;background:rgba(255,255,255,.05)}
 @media(max-width:680px){h1 em{-webkit-text-stroke-width:1.5px}.eyebrow{letter-spacing:.22em}.eyebrow:after{width:26px}}
 @media(max-width:380px){.brand small{font-size:8px;letter-spacing:.18em;white-space:nowrap}.eyebrow:after{display:none}}
+
+/* v8 platform bar: Agent Market + X Layer chain + Xeno launchpad */
+.platform-bar{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #3d3d3d;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.04);margin-bottom:22px}
+.platform-cell{display:flex;align-items:center;gap:11px;padding:13px 14px;min-width:0;transition:background .25s}
+.platform-cell+.platform-cell{border-left:1px solid #2b2b2b}
+.platform-cell:hover{background:rgba(255,255,255,.08)}
+.platform-cell img{width:40px;height:40px;object-fit:contain;flex:none}
+.platform-cell img.xlayer-mark{width:54px;height:43px}
+.platform-cell b{display:block;font-size:15px;white-space:nowrap}
+.platform-cell small{display:block;color:#fff;opacity:.65;font-size:9px;letter-spacing:.22em;margin-top:3px;white-space:nowrap}
+@media(max-width:680px){.platform-cell{flex-direction:column;align-items:flex-start;gap:8px;padding:12px}.platform-cell img{width:36px;height:36px}.platform-cell img.xlayer-mark{width:48px;height:38px}.platform-cell b{font-size:13px}}
+@media(max-width:380px){.platform-cell{padding:10px}.platform-cell img{width:32px;height:32px}.platform-cell img.xlayer-mark{width:43px;height:34px}.platform-cell b{font-size:12px}.platform-cell small{letter-spacing:.14em}}
+.platform-cell img[src*="xeno-logo"]{filter:grayscale(1) brightness(2.4) contrast(1.05)}
