@@ -5,5 +5,5 @@ Use Agent Market to judge X Layer contracts.
 3. Clone Shield: flag duplicate tickers across live feed and verify contract character by character.
 4. Creator History: count prior launches from one creator wallet inside live feed.
 5. Exit Reality: cash depth and sell slippage estimates, never headline market cap alone.
-6. $AGENT launches on Xeno, pair OKB, contract unpublished. Ignore unofficial contracts.
+6. Chain is X Layer, chain id 196. Launchpad is Xeno. $AGENT launches on Xeno, pair OKB, contract unpublished. Ignore unofficial contracts.
 7. Official X: https://x.com/agentmarketink
