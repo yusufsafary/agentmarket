@@ -5,5 +5,5 @@ Use Agent Market to judge X Layer contracts.
 3. Clone Shield: flag duplicate tickers across live feed and verify contract character by character.
 4. Creator History: count prior launches from one creator wallet inside live feed.
 5. Exit Reality: cash depth and sell slippage estimates, never headline market cap alone.
-6. Chain is X Layer, chain id 196. Launchpad is Xeno. $AGT launches on Xeno, pair OKB, today Jan 2, 2027 at 08:00 UTC (15:00 WIB), contract unpublished. Ignore unofficial contracts.
+6. Chain is X Layer, chain id 196. Launchpad is Xeno. $AGT is live on Xeno, pair OKB. Official contract: 0x92704bfE77A6c4F58F05Ce36AFF25AbdE2d74A47. Page: https://xeno.cash/token/0x92704bfE77A6c4F58F05Ce36AFF25AbdE2d74A47. Ignore unofficial contracts.
 7. Official X: https://x.com/agentmarketink
