@@ -5,7 +5,7 @@
 - Features: Agent Verdict, Clone Shield, Creator History, Exit Reality, Early Radar, Watchlist
 - Live data: Xeno public API plus GeckoTerminal X Layer pools, refreshed every 60 seconds
 - Launchpad: Xeno (https://xeno.cash)
-- Token: $AGENT launching on Xeno launchpad, X Layer, pair OKB, contract unpublished. Ignore unofficial contracts.
+- Token: $AGENT launching on Xeno launchpad, X Layer, pair OKB, today Jan 2, 2027 at 08:00 UTC (15:00 WIB), contract unpublished. Ignore unofficial contracts.
 - Docs: https://agentmarket.exchange/docs
 - Roadmap: https://agentmarket.exchange/roadmap
 - Login: X Layer wallet connect read-only, no password, no custody.
