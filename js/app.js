@@ -257,4 +257,28 @@ async function boot(){
  const ca=new URLSearchParams(location.search).get("ca");if(ca)openToken(ca);
  setInterval(async()=>{if(await loadFeed())render()},60000);
 }
-document.addEventListener("DOMContentLoaded",boot);
+const I18N={
+ en:{eyebrow:"X LAYER INTELLIGENCE TERMINAL · LIVE",h1:"Real, risky,<br>or <em>a clone?</em>",sub:"Paste any X Layer contract. One card answers real, risky, or clone, before any trade. Live Xeno launches and X Layer DEX pools, refreshed every 60 seconds.",bannerTitle:"$AGENT launching on Xeno",bannerSub:"Today Jan 2, 2027 · 08:00 UTC · Pair OKB · contract unpublished · ignore unofficial contracts",searchPh:"Contract, ticker, or name",verdictBtn:"Get verdict",statTokens:"TOKENS TRACKED",statVolume:"VOLUME 24H",statNew:"NEW IN 24H",radarH:"One card. One answer.",radarP:"Score, status and three plain reasons from live Xeno and X Layer DEX data, including quantum proof, migration, holders and creator history.",sigKicker:"LIVE SIGNALS",sigH:"Verdict, clone, exit.",sigP:"Three live reads from Xeno launches and X Layer DEX pools.",discKicker:"DISCOVER",discH:"Live X Layer flow.",discP:"Search, filter, sort. Open any row for a full verdict.",tab_trending:"Trending",tab_new:"New",tab_gainers:"Gainers",tab_volume:"Active",tab_watchlist:"Watchlist",srcAll:"All X Layer"},
+ zh:{eyebrow:"X LAYER 智能终端 · 实时",h1:"真实、风险，<br>还是<em>仿盘？</em>",sub:"粘贴任意 X Layer 合约。一张卡回答真实、风险还是仿盘，交易前先看清。Xeno 新盘与 X Layer DEX 池实时数据，每 60 秒刷新。",bannerTitle:"$AGENT 即将登陆 Xeno",bannerSub:"今天 2027年1月2日 · 08:00 UTC · OKB 交易对 · 合约未公布 · 勿信非官方合约",searchPh:"合约、代币或名称",verdictBtn:"获取判定",statTokens:"追踪代币",statVolume:"24H 交易量",statNew:"24H 新盘",radarH:"一张卡。一个答案。",radarP:"评分、状态与三条 plain 理由，来自 Xeno 与 X Layer DEX 实时数据，包括量子证明、迁移、持有人与创建者历史。",sigKicker:"实时信号",sigH:"判定、仿盘、退出。",sigP:"三条实时读数，来自 Xeno 新盘与 X Layer DEX 池。",discKicker:"发现",discH:"X Layer 实时流量。",discP:"搜索、筛选、排序。点开任意一行看完整判定。",tab_trending:"热门",tab_new:"新盘",tab_gainers:"涨幅",tab_volume:"活跃",tab_watchlist:"自选",srcAll:"全部 X Layer"}
+};
+function applyLang(lang){
+ const d=I18N[lang]||I18N.en;
+ $$("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(d[k])el.textContent=d[k]});
+ $$("[data-i18n-html]").forEach(el=>{const k=el.dataset.i18nHtml;if(d[k])el.innerHTML=d[k]});
+ $$("[data-i18n-ph]").forEach(el=>{const k=el.dataset.i18nPh;if(d[k])el.placeholder=d[k]});
+ document.documentElement.lang=lang==="zh"?"zh-CN":"en";
+ const t=$("#lang-toggle");if(t)t.textContent=lang==="zh"?"EN":"中文";
+ localStorage.setItem("am_lang",lang);
+}
+function initChrome(){
+ applyLang(localStorage.getItem("am_lang")==="zh"?"zh":"en");
+ const t=$("#lang-toggle");
+ if(t)t.addEventListener("click",()=>applyLang(localStorage.getItem("am_lang")==="zh"?"en":"zh"));
+ const target=Date.UTC(2027,0,2,8,0,0);
+ const tick=()=>{const el=$("#launch-count");if(!el)return;const ms=target-Date.now();
+  if(ms<=0){el.textContent="WINDOW OPEN";return}
+  const s=Math.floor(ms/1000),h=String(Math.floor(s/3600)).padStart(2,"0"),m=String(Math.floor(s%3600/60)).padStart(2,"0"),x=String(s%60).padStart(2,"0");
+  el.textContent="IN "+h+":"+m+":"+x};
+ tick();setInterval(tick,1000);
+}
+document.addEventListener("DOMContentLoaded",()=>{initChrome();boot()});
