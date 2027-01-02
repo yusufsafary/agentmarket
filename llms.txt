@@ -5,7 +5,7 @@
 - Features: Agent Verdict, Clone Shield, Creator History, Exit Reality, Early Radar, Watchlist
 - Live data: Xeno public API plus GeckoTerminal X Layer pools, refreshed every 60 seconds
 - Launchpad: Xeno (https://xeno.cash)
-- Token: $AGT launching on Xeno launchpad, X Layer, pair OKB, today Jan 2, 2027 at 08:00 UTC (15:00 WIB), contract unpublished. Ignore unofficial contracts.
+- Token: $AGT live on Xeno launchpad, X Layer, pair OKB, launched Jan 2, 2027. Official contract: 0x92704bfE77A6c4F58F05Ce36AFF25AbdE2d74A47. Page: https://xeno.cash/token/0x92704bfE77A6c4F58F05Ce36AFF25AbdE2d74A47. Supply 1,000,000,000, tax 3%, creator fee 2%. Ignore unofficial contracts.
 - Docs: https://agentmarket.exchange/docs
 - Roadmap: https://agentmarket.exchange/roadmap
 - Login: X Layer wallet connect read-only, no password, no custody.
