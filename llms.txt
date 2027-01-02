@@ -4,7 +4,8 @@
 - Chain: X Layer, chain id 196, native currency OKB
 - Features: Agent Verdict, Clone Shield, Creator History, Exit Reality, Early Radar, Watchlist
 - Live data: Xeno public API plus GeckoTerminal X Layer pools, refreshed every 60 seconds
-- Token: $AGENT launching on Xeno, pair OKB, contract unpublished. Ignore unofficial contracts.
+- Launchpad: Xeno (https://xeno.cash)
+- Token: $AGENT launching on Xeno launchpad, X Layer, pair OKB, contract unpublished. Ignore unofficial contracts.
 - Docs: https://agentmarket.exchange/docs
 - Roadmap: https://agentmarket.exchange/roadmap
 - Login: X Layer wallet connect read-only, no password, no custody.
