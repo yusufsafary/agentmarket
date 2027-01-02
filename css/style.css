@@ -271,3 +271,69 @@ html[lang="zh-CN"] h1{letter-spacing:-.01em}
 html[lang="zh-CN"] h1 em{-webkit-text-stroke:0;color:#fff;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
 @media(max-width:680px){.brand b{font-size:16px}.brand small{font-size:7.5px;letter-spacing:.17em}.connect{padding:9px 13px;font-size:13.5px}}
 @media(max-width:380px){.brand b{font-size:14px}.brand small{font-size:6.8px;letter-spacing:.13em}.connect{padding:8px 10px;font-size:12px}}
+
+/* v10 cookies banner, legal ledger, anti-generic sections */
+.cookie-banner{position:fixed;left:18px;right:18px;bottom:18px;z-index:80;max-width:980px;margin:0 auto;display:flex;gap:16px;align-items:center;background:rgba(10,10,10,.96);border:1px solid #4a4a4a;border-radius:22px;padding:16px 18px;box-shadow:0 24px 70px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.1);backdrop-filter:blur(16px);animation:cookieUp .45s cubic-bezier(.2,.9,.25,1)}
+.cookie-banner[hidden]{display:none}
+@keyframes cookieUp{from{opacity:0;transform:translateY(24px)}}
+.cookie-banner img{border-radius:11px;flex:none}
+.cookie-copy{min-width:0;flex:1}.cookie-copy b{font-size:16px;letter-spacing:-.02em}
+.cookie-copy p{color:var(--muted);font-size:13.5px;line-height:1.5;margin:4px 0}
+.cookie-copy a{font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.cookie-actions{display:flex;gap:9px;flex:none}
+.cookie-actions button,.cookie-page-actions button{border-radius:999px;padding:11px 17px;font-weight:700;font-size:14px;white-space:nowrap;transition:transform .2s,background .2s}
+.cookie-accept,.cookie-page-actions button:first-child{background:#fff;color:#050505;border:1px solid #fff}
+.cookie-essential,.cookie-page-actions button{background:transparent;color:#fff;border:1px solid #4a4a4a}
+.cookie-actions button:hover,.cookie-page-actions button:hover{transform:translateY(-1px)}
+.foot-cookie{display:block;background:none;border:0;color:var(--muted);padding:5px 0;font-size:14px;text-align:left}
+.foot-cookie:hover{color:#fff}
+body.cookie-open .bottom-nav{display:none}
+.legal-kicker{display:inline-flex;align-items:center;gap:9px;color:#fff;opacity:.65;font-size:10px;letter-spacing:.28em;font-weight:700}
+.legal-kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.12)}
+.page .legal-updated{font-size:13px;letter-spacing:.06em;color:var(--dim);margin-top:-6px}
+.legal-nav{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 6px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.legal-nav a{border:1px solid #3d3d3d;border-radius:999px;padding:8px 14px;font-size:13.5px;color:var(--muted);transition:all .2s}
+.legal-nav a:hover{background:#fff;color:#050505;border-color:#fff}
+.page h2{padding-top:22px;border-top:1px solid #1e1e1e}
+.cookie-ledger{margin:24px 0;border:1px solid #333;border-radius:20px;overflow:hidden}
+.cookie-ledger div{display:grid;grid-template-columns:170px 1fr auto;gap:16px;align-items:center;padding:17px 19px;background:rgba(255,255,255,.03)}
+.cookie-ledger div+div{border-top:1px solid #242424}
+.cookie-ledger b{font-size:16px}.cookie-ledger span{color:var(--muted);font-size:14px;line-height:1.55}
+.cookie-ledger em{font-style:normal;font-size:10px;letter-spacing:.16em;border:1px solid #4a4a4a;border-radius:999px;padding:5px 10px;white-space:nowrap}
+.cookie-status{margin:18px 0 12px}.cookie-status b{color:#fff}
+.cookie-page-actions{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:8px}
+.section-no{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid #4a4a4a;border-radius:50%;font-size:11px;font-weight:700;margin-right:11px;vertical-align:middle;background:rgba(255,255,255,.05)}
+.verdict-card{position:relative;overflow:hidden}
+.verdict-card:before{content:"";position:absolute;inset:auto -30px -64px auto;width:150px;height:150px;border:1px solid rgba(255,255,255,.14);border-radius:50%;box-shadow:0 0 0 26px rgba(255,255,255,.025),0 0 0 52px rgba(255,255,255,.018);pointer-events:none}
+.verdict-card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative}
+.verdict-index{font-size:26px;font-weight:700;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.55);line-height:1}
+.verdict-card>*{position:relative}
+.method-head{margin-top:40px}
+.features{border-top:1px solid #333;border-bottom:1px solid #333;gap:0;margin-top:15px}
+.feature{background:transparent;border:0;border-radius:0;padding:22px 20px;position:relative}
+.feature+.feature{border-left:1px solid #242424}
+.feature:hover{transform:none;background:rgba(255,255,255,.035)}
+.feature-eye{position:absolute;right:18px;top:20px;width:26px;height:16px;border:1.5px solid rgba(255,255,255,.65);border-radius:50%}
+.feature-eye:after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
+.toolbar{padding:13px;border:1px solid #2c2c2c;border-radius:20px;background:rgba(255,255,255,.025)}
+.table-wrap{box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.radar{border-radius:24px 24px 24px 6px}
+.verdict-grid .verdict-card:nth-child(2){border-radius:6px 24px 24px 24px}
+@media(max-width:1020px){.features{grid-template-columns:1fr 1fr}.feature:nth-child(3){border-left:0}.feature:nth-child(n+3){border-top:1px solid #242424}}
+@media(max-width:680px){
+ .cookie-banner{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));flex-wrap:wrap;gap:11px;padding:14px;border-radius:19px}
+ .cookie-banner img{width:32px;height:32px}
+ .cookie-copy{flex:1 1 calc(100% - 48px)}
+ .cookie-actions{width:100%}.cookie-actions button{flex:1;padding:11px 10px}
+ .cookie-ledger div{grid-template-columns:1fr auto;gap:7px 12px;padding:15px}
+ .cookie-ledger span{grid-column:1/-1}
+ .features{grid-template-columns:1fr}
+ .feature+.feature{border-left:0;border-top:1px solid #242424}
+ .feature{padding:19px 4px}
+ .toolbar{padding:10px;border-radius:17px}
+ .method-head{margin-top:32px}
+ .section-no{width:26px;height:26px;margin-right:8px}
+}
+@media(prefers-reduced-motion:reduce){.cookie-banner{animation:none}}
+.cookie-ledger em{justify-self:start}
+.feature .num{letter-spacing:.06em}
